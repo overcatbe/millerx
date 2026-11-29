@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: millerx\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 17:31+0200\n"
+"POT-Creation-Date: 2026-11-29 10:05+0200\n"
 "PO-Revision-Date: 2026-11-23 10:15+0200\n"
 "Last-Translator: rizitis <elahistos@yahoo.gr>\n"
 "Language-Team: Greek\n"
@@ -75,52 +75,52 @@ msgstr ""
 "Μέσα σε φάκελο του κάδου: διαγράψτε ολόκληρο τον φάκελο ή επαναφέρετέ τον "
 "πρώτα"
 
-#: src/column.c:1125
+#: src/column.c:1131
 msgid "Couldn't make the link"
 msgstr "Δεν ήταν δυνατή η δημιουργία του συνδέσμου"
 
-#: src/column.c:1151
+#: src/column.c:1157
 msgid "Copy here"
 msgstr "Αντιγραφή εδώ"
 
-#: src/column.c:1151
+#: src/column.c:1157
 msgid "Move here"
 msgstr "Μετακίνηση εδώ"
 
-#: src/column.c:1151
+#: src/column.c:1157
 msgid "Link here"
 msgstr "Σύνδεσμος εδώ"
 
-#: src/column.c:1159 src/dialogs.c:27 src/dialogs.c:873 src/git.c:190
+#: src/column.c:1165 src/dialogs.c:27 src/dialogs.c:886 src/git.c:190
 #: src/udisks.c:561 src/window.c:306 src/window.c:317 src/window.c:899
-#: src/window.c:942 src/window.c:991 src/window.c:1669 src/window.c:1697
-#: src/window.c:2602
+#: src/window.c:942 src/window.c:991 src/window.c:1079 src/window.c:1755
+#: src/window.c:1783 src/window.c:2688
 msgid "Cancel"
 msgstr "Ακύρωση"
 
-#: src/column.c:1284 src/sorting.c:114
+#: src/column.c:1290 src/sorting.c:119
 msgid "name"
 msgstr "όνομα"
 
-#: src/column.c:1285
+#: src/column.c:1291
 msgid "size"
 msgstr "μέγεθος"
 
 #. largest first
-#: src/column.c:1286
+#: src/column.c:1292
 msgid "newest"
 msgstr "νεότερα"
 
 #. deleted last first
-#: src/column.c:1287
+#: src/column.c:1293
 msgid "oldest"
 msgstr "παλαιότερα"
 
-#: src/column.c:1315
+#: src/column.c:1321
 msgid "Sort:"
 msgstr "Ταξινόμηση:"
 
-#: src/column.c:1459 src/dialogs.c:1072
+#: src/column.c:1465 src/dialogs.c:1085
 msgid "Sort by name again"
 msgstr "Ξανά ταξινόμηση κατά όνομα"
 
@@ -191,7 +191,7 @@ msgstr "Χωρίς ιδιότητες"
 msgid "Properties: %s"
 msgstr "Ιδιότητες: %s"
 
-#: src/dialogs.c:238 src/dialogs.c:463 src/dialogs.c:646 src/dialogs.c:1225
+#: src/dialogs.c:238 src/dialogs.c:463 src/dialogs.c:646 src/dialogs.c:1242
 #: src/window.c:292
 msgid "Close"
 msgstr "Κλείσιμο"
@@ -201,7 +201,7 @@ msgid "Link to"
 msgstr "Σύνδεσμος προς"
 
 #. the folders' contents counted in the background, the files' added
-#: src/dialogs.c:282 src/dialogs.c:682 src/dialogs.c:694 src/dialogs.c:1394
+#: src/dialogs.c:282 src/dialogs.c:682 src/dialogs.c:694 src/dialogs.c:1416
 #: src/preview.c:1627 src/preview.c:1762
 msgid "Size"
 msgstr "Μέγεθος"
@@ -253,7 +253,7 @@ msgid_plural "Properties: %u items"
 msgstr[0] "Ιδιότητες: %u στοιχείο"
 msgstr[1] "Ιδιότητες: %u στοιχεία"
 
-#: src/dialogs.c:660 src/places.c:239 src/window.c:1703
+#: src/dialogs.c:660 src/places.c:239 src/window.c:1789
 #, c-format
 msgid "%u item"
 msgid_plural "%u items"
@@ -320,89 +320,89 @@ msgstr "Δεν σας ανήκουν όλα: μόνο για ανάγνωση."
 msgid "Permissions"
 msgstr "Δικαιώματα"
 
-#: src/dialogs.c:827
+#: src/dialogs.c:840
 msgid "Couldn't save the settings"
 msgstr "Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων"
 
-#: src/dialogs.c:872
+#: src/dialogs.c:885
 msgid "Add a language file"
 msgstr "Προσθήκη αρχείου γλώσσας"
 
-#: src/dialogs.c:873 src/git.c:475
+#: src/dialogs.c:886 src/git.c:475
 msgid "Add"
 msgstr "Προσθήκη"
 
-#: src/dialogs.c:875
+#: src/dialogs.c:888
 msgid "Language files (.po, .mo)"
 msgstr "Αρχεία γλώσσας (.po, .mo)"
 
-#: src/dialogs.c:893
+#: src/dialogs.c:906
 #, c-format
 msgid "Couldn't add “%s”"
 msgstr "Δεν ήταν δυνατή η προσθήκη του «%s»"
 
-#: src/dialogs.c:948
+#: src/dialogs.c:961
 msgid "video frames, music covers, AVIF and HEIC pictures"
 msgstr "καρέ βίντεο, εξώφυλλα μουσικής, εικόνες AVIF και HEIC"
 
-#: src/dialogs.c:949
+#: src/dialogs.c:962
 msgid "videos and music show their icon, AVIF/HEIC too"
 msgstr ""
 "τα βίντεο και η μουσική δείχνουν το εικονίδιό τους, το ίδιο και τα AVIF/HEIC"
 
-#: src/dialogs.c:949
+#: src/dialogs.c:962
 msgid "ffmpeg (Slackware: l/ffmpeg)"
 msgstr "ffmpeg (Slackware: l/ffmpeg)"
 
-#: src/dialogs.c:950
+#: src/dialogs.c:963
 msgid "the first page of PDFs"
 msgstr "η πρώτη σελίδα των PDF"
 
-#: src/dialogs.c:951
+#: src/dialogs.c:964
 msgid "PDFs show their icon"
 msgstr "τα PDF δείχνουν το εικονίδιό τους"
 
-#: src/dialogs.c:951
+#: src/dialogs.c:964
 msgid "poppler (Debian/Ubuntu: poppler-utils)"
 msgstr "poppler (Debian/Ubuntu: poppler-utils)"
 
-#: src/dialogs.c:952
+#: src/dialogs.c:965
 msgid "“Open as root”"
 msgstr "«Άνοιγμα ως root»"
 
-#: src/dialogs.c:953
+#: src/dialogs.c:966
 msgid "no root window"
 msgstr "χωρίς παράθυρο root"
 
-#: src/dialogs.c:953
+#: src/dialogs.c:966
 msgid "polkit, plus an authentication agent"
 msgstr "polkit, μαζί με έναν πράκτορα πιστοποίησης"
 
-#: src/dialogs.c:954
+#: src/dialogs.c:967
 msgid "the pictures saved in Blender (.blend) files"
 msgstr "οι εικόνες που είναι αποθηκευμένες σε αρχεία Blender (.blend)"
 
-#: src/dialogs.c:955
+#: src/dialogs.c:968
 msgid ".blend files show their icon"
 msgstr "τα αρχεία .blend δείχνουν το εικονίδιό τους"
 
-#: src/dialogs.c:955
+#: src/dialogs.c:968
 msgid "Blender (it comes with it; also found in /opt/blender*)"
 msgstr "Blender (το περιέχει· αναζητείται και στο /opt/blender*)"
 
-#: src/dialogs.c:956
+#: src/dialogs.c:969
 msgid "Git actions in the right-click menu (inside a repository)"
 msgstr "Ενέργειες Git στο μενού δεξιού κλικ (μέσα σε αποθετήριο)"
 
-#: src/dialogs.c:957
+#: src/dialogs.c:970
 msgid "no Git actions"
 msgstr "χωρίς ενέργειες Git"
 
-#: src/dialogs.c:957
+#: src/dialogs.c:970
 msgid "git"
 msgstr "git"
 
-#: src/dialogs.c:978
+#: src/dialogs.c:991
 #, c-format
 msgid ""
 "✗ not installed: %s.\n"
@@ -413,25 +413,25 @@ msgstr ""
 "<small>Εγκαταστήστε το %s\n"
 "για %s.</small>"
 
-#: src/dialogs.c:996
+#: src/dialogs.c:1009
 #, c-format
 msgid "%s in %u thumbnail (%u deleted)"
 msgid_plural "%s in %u thumbnails (%u deleted)"
 msgstr[0] "%s σε %u μικρογραφία (%u διαγράφηκαν)"
 msgstr[1] "%s σε %u μικρογραφίες (%u διαγράφηκαν)"
 
-#: src/dialogs.c:998
+#: src/dialogs.c:1011
 #, c-format
 msgid "%s in %u thumbnail"
 msgid_plural "%s in %u thumbnails"
 msgstr[0] "%s σε %u μικρογραφία"
 msgstr[1] "%s σε %u μικρογραφίες"
 
-#: src/dialogs.c:1008
+#: src/dialogs.c:1021
 msgid "Clear the thumbnail cache?"
 msgstr "Εκκαθάριση της προσωρινής μνήμης μικρογραφιών;"
 
-#: src/dialogs.c:1009
+#: src/dialogs.c:1022
 msgid ""
 "All thumbnails in ~/.cache/thumbnails are deleted. Thunar and file dialogs "
 "use them too; everything is made again when it's needed."
@@ -440,51 +440,51 @@ msgstr ""
 "διάλογοι αρχείων τις χρησιμοποιούν επίσης· όλες δημιουργούνται ξανά όταν "
 "χρειαστούν."
 
-#: src/dialogs.c:1010
+#: src/dialogs.c:1023
 msgid "Clear"
 msgstr "Εκκαθάριση"
 
-#: src/dialogs.c:1012
+#: src/dialogs.c:1025
 msgid "clearing…"
 msgstr "εκκαθάριση…"
 
-#: src/dialogs.c:1047
+#: src/dialogs.c:1060
 msgid "None. Right-click a folder → Sort … to give it its own order."
 msgstr ""
 "Κανένας. Δεξί κλικ σε φάκελο → Ταξινόμηση … για να έχει τη δική του σειρά."
 
-#: src/dialogs.c:1063 src/window.c:1965
+#: src/dialogs.c:1076 src/window.c:2051
 msgid "Name"
 msgstr "Όνομα"
 
-#: src/dialogs.c:1064
+#: src/dialogs.c:1077
 msgid "Date (newest first)"
 msgstr "Ημερομηνία (νεότερα πρώτα)"
 
-#: src/dialogs.c:1065 src/window.c:1965
+#: src/dialogs.c:1078 src/window.c:2051
 msgid "Size (largest first)"
 msgstr "Μέγεθος (μεγαλύτερα πρώτα)"
 
-#: src/dialogs.c:1066 src/preview.c:1759 src/window.c:1966
+#: src/dialogs.c:1079 src/preview.c:1759 src/window.c:2052
 msgid "Type"
 msgstr "Τύπος"
 
-#: src/dialogs.c:1068 src/window.c:1978
+#: src/dialogs.c:1081 src/window.c:2064
 msgid "Reversed"
 msgstr "Αντίστροφα"
 
-#: src/dialogs.c:1122
+#: src/dialogs.c:1135
 msgid ""
 "None. When millerX asks before running something, “Trusted” adds it here."
 msgstr ""
 "Κανένα. Όταν το millerX ρωτά πριν εκτελέσει κάτι, το «Έμπιστο» το προσθέτει "
 "εδώ."
 
-#: src/dialogs.c:1136
+#: src/dialogs.c:1149
 msgid "Not trusted any more: it asks again"
 msgstr "Όχι πια έμπιστο: θα ρωτά ξανά"
 
-#: src/dialogs.c:1198
+#: src/dialogs.c:1211
 #, c-format
 msgid ""
 "%s goes into ~/.config/gtk-3.0/gtk.css, in a block marked as millerX's; the "
@@ -496,7 +496,7 @@ msgstr ""
 "χρησιμοποιούν την επόμενη φορά που θα ξεκινήσουν. Μπορείτε να το αφαιρέσετε "
 "ξανά από εδώ."
 
-#: src/dialogs.c:1202
+#: src/dialogs.c:1215
 msgid ""
 "millerX's block is taken out of ~/.config/gtk-3.0/gtk.css; the rest of that "
 "file stays. GTK 3 programs use the theme's colour again the next time they "
@@ -506,116 +506,116 @@ msgstr ""
 "υπόλοιπο αρχείο μένει. Τα προγράμματα GTK 3 χρησιμοποιούν ξανά το χρώμα του "
 "θέματος την επόμενη φορά που θα ξεκινήσουν."
 
-#: src/dialogs.c:1205
+#: src/dialogs.c:1218
 msgid "Use this highlight in all GTK programs?"
 msgstr "Χρήση αυτής της επισήμανσης σε όλα τα προγράμματα GTK;"
 
-#: src/dialogs.c:1205
+#: src/dialogs.c:1218
 msgid "Remove it from all GTK programs?"
 msgstr "Αφαίρεση από όλα τα προγράμματα GTK;"
 
-#: src/dialogs.c:1206
+#: src/dialogs.c:1219
 msgid "Use it"
 msgstr "Χρήση"
 
-#: src/dialogs.c:1206
+#: src/dialogs.c:1219
 msgid "Remove"
 msgstr "Αφαίρεση"
 
-#: src/dialogs.c:1209
+#: src/dialogs.c:1222
 msgid "Couldn't write ~/.config/gtk-3.0/gtk.css"
 msgstr "Δεν ήταν δυνατή η εγγραφή στο ~/.config/gtk-3.0/gtk.css"
 
-#: src/dialogs.c:1225
+#: src/dialogs.c:1242
 msgid "millerX settings"
 msgstr "Ρυθμίσεις millerX"
 
-#: src/dialogs.c:1236
+#: src/dialogs.c:1253
 msgid "Look"
 msgstr "Εμφάνιση"
 
 #. TRANSLATORS: a tab of the settings: how millerX behaves (clicks and drags, updates)
-#: src/dialogs.c:1244
+#: src/dialogs.c:1261
 msgid "Unleash"
 msgstr "Unleash"
 
-#: src/dialogs.c:1245 src/dialogs.c:1373
+#: src/dialogs.c:1262 src/dialogs.c:1395
 msgid "Thumbnails"
 msgstr "Μικρογραφίες"
 
-#: src/dialogs.c:1246
+#: src/dialogs.c:1263
 msgid "Folders"
 msgstr "Φάκελοι"
 
-#: src/dialogs.c:1247
+#: src/dialogs.c:1264
 msgid "Programs"
 msgstr "Προγράμματα"
 
-#: src/dialogs.c:1248
+#: src/dialogs.c:1265
 msgid "Tools"
 msgstr "Εργαλεία"
 
-#: src/dialogs.c:1256
+#: src/dialogs.c:1278
 msgid "Column dividers"
 msgstr "Διαχωριστικά στηλών"
 
-#: src/dialogs.c:1257
+#: src/dialogs.c:1279
 msgid "Follow the theme (20 % lighter / darker)"
 msgstr "Σύμφωνα με το θέμα (20 % πιο φωτεινό / πιο σκούρο)"
 
-#: src/dialogs.c:1258 src/dialogs.c:1286
+#: src/dialogs.c:1280 src/dialogs.c:1308
 msgid "Own colour"
 msgstr "Δικό μου χρώμα"
 
-#: src/dialogs.c:1275
+#: src/dialogs.c:1297
 msgid "Colour"
 msgstr "Χρώμα"
 
-#: src/dialogs.c:1278
+#: src/dialogs.c:1300
 msgid "Width (px)"
 msgstr "Πλάτος (px)"
 
-#: src/dialogs.c:1280
+#: src/dialogs.c:1302
 msgid "Solid"
 msgstr "Συμπαγές"
 
-#: src/dialogs.c:1281
+#: src/dialogs.c:1303
 msgid "Fading at the ends"
 msgstr "Σβήνει στις άκρες"
 
-#: src/dialogs.c:1283
+#: src/dialogs.c:1305
 msgid "Style"
 msgstr "Στυλ"
 
-#: src/dialogs.c:1284
+#: src/dialogs.c:1306
 msgid "Highlight colour"
 msgstr "Χρώμα επισήμανσης"
 
-#: src/dialogs.c:1285
+#: src/dialogs.c:1307
 msgid "Follow the theme"
 msgstr "Σύμφωνα με το θέμα"
 
-#: src/dialogs.c:1302 src/window.c:2525
+#: src/dialogs.c:1324 src/window.c:2611
 msgid "millerX"
 msgstr "millerX"
 
-#: src/dialogs.c:1303
+#: src/dialogs.c:1325
 msgid "Use for all GTK programs…"
 msgstr "Χρήση σε όλα τα προγράμματα GTK…"
 
-#: src/dialogs.c:1304
+#: src/dialogs.c:1326
 msgid "Remove from all"
 msgstr "Αφαίρεση από όλα"
 
-#: src/dialogs.c:1310 src/dialogs.c:1325
+#: src/dialogs.c:1332 src/dialogs.c:1347
 msgid "System"
 msgstr "Σύστημα"
 
-#: src/dialogs.c:1312
+#: src/dialogs.c:1334
 msgid "Browsing"
 msgstr "Περιήγηση"
 
-#: src/dialogs.c:1315
+#: src/dialogs.c:1337
 msgid ""
 "Where new columns start. A column you drag keeps its own width; double-click "
 "its divider to bring it back to this one."
@@ -623,32 +623,32 @@ msgstr ""
 "Από πού ξεκινούν οι νέες στήλες. Μια στήλη που σύρετε κρατά το δικό της "
 "πλάτος· διπλό κλικ στο διαχωριστικό της την επαναφέρει σε αυτό."
 
-#: src/dialogs.c:1317
+#: src/dialogs.c:1339
 msgid "Column width (px)"
 msgstr "Πλάτος στήλης (px)"
 
-#: src/dialogs.c:1318
+#: src/dialogs.c:1340
 msgid "Folders first"
 msgstr "Πρώτα οι φάκελοι"
 
-#: src/dialogs.c:1320
+#: src/dialogs.c:1342
 msgid "Sort by name"
 msgstr "Ταξινόμηση κατά όνομα"
 
-#: src/dialogs.c:1321
+#: src/dialogs.c:1343
 msgid "Show hidden files when millerX starts"
 msgstr "Εμφάνιση κρυφών αρχείων κατά την εκκίνηση του millerX"
 
-#: src/dialogs.c:1323
+#: src/dialogs.c:1345
 msgid "Hidden files"
 msgstr "Κρυφά αρχεία"
 
-#: src/dialogs.c:1326
+#: src/dialogs.c:1348
 msgid "English"
 msgstr "Αγγλικά"
 
 #. its file is gone
-#: src/dialogs.c:1338
+#: src/dialogs.c:1360
 msgid ""
 "System: the language your computer is set to (English where there is no "
 "translation). Takes effect the next time millerX starts."
@@ -656,11 +656,11 @@ msgstr ""
 "Σύστημα: η γλώσσα στην οποία είναι ρυθμισμένος ο υπολογιστής σας (Αγγλικά "
 "όπου δεν υπάρχει μετάφραση). Ισχύει από την επόμενη εκκίνηση του millerX."
 
-#: src/dialogs.c:1343
+#: src/dialogs.c:1365
 msgid "Your own…"
 msgstr "Δική σας…"
 
-#: src/dialogs.c:1344
+#: src/dialogs.c:1366
 #, c-format
 msgid ""
 "Add a language file (.po or .mo), for example one from millerX's extras on "
@@ -671,48 +671,48 @@ msgstr ""
 "του millerX στο GitHub. Για να γράψετε τη δική σας, αντιγράψτε το %s και "
 "συμπληρώστε τις γραμμές msgstr· όσες μείνουν κενές παραμένουν στα Αγγλικά."
 
-#: src/dialogs.c:1352 src/dialogs.c:1354
+#: src/dialogs.c:1374 src/dialogs.c:1376
 msgid "Language"
 msgstr "Γλώσσα"
 
-#: src/dialogs.c:1358
+#: src/dialogs.c:1380
 msgid "Takes effect after a restart."
 msgstr "Ισχύει μετά από επανεκκίνηση."
 
-#: src/dialogs.c:1360 src/window.c:123
+#: src/dialogs.c:1382 src/window.c:123
 msgid "Restart now"
 msgstr "Επανεκκίνηση τώρα"
 
-#: src/dialogs.c:1365
+#: src/dialogs.c:1387
 msgid "Preview"
 msgstr "Προεπισκόπηση"
 
-#: src/dialogs.c:1368
+#: src/dialogs.c:1390
 msgid "Minimum width (px)"
 msgstr "Ελάχιστο πλάτος (px)"
 
 #. it takes the rest of the window
-#: src/dialogs.c:1369
+#: src/dialogs.c:1391
 msgid "Show names under thumbnails"
 msgstr "Εμφάνιση ονομάτων κάτω από τις μικρογραφίες"
 
-#: src/dialogs.c:1371
+#: src/dialogs.c:1393
 msgid "Gallery"
 msgstr "Συλλογή"
 
-#: src/dialogs.c:1375
+#: src/dialogs.c:1397
 msgid "Always"
 msgstr "Πάντα"
 
-#: src/dialogs.c:1376
+#: src/dialogs.c:1398
 msgid "Not in network folders"
 msgstr "Όχι σε φακέλους δικτύου"
 
-#: src/dialogs.c:1377
+#: src/dialogs.c:1399
 msgid "Never (plain icons)"
 msgstr "Ποτέ (απλά εικονίδια)"
 
-#: src/dialogs.c:1380
+#: src/dialogs.c:1402
 msgid ""
 "Pictures in the gallery under a folder. A file you click is always shown "
 "big. Network folders (NFS, Samba, sshfs) can be slow with them."
@@ -721,27 +721,27 @@ msgstr ""
 "εμφανίζεται πάντα μεγάλο. Οι φάκελοι δικτύου (NFS, Samba, sshfs) μπορεί να "
 "είναι αργοί με αυτές."
 
-#: src/dialogs.c:1382 src/places.c:976
+#: src/dialogs.c:1404 src/places.c:976
 msgid "Show"
 msgstr "Εμφάνιση"
 
-#: src/dialogs.c:1384
+#: src/dialogs.c:1406
 msgid "Tiny (about 64 px)"
 msgstr "Πολύ μικρές (περίπου 64 px)"
 
-#: src/dialogs.c:1385
+#: src/dialogs.c:1407
 msgid "Small (about 100 px)"
 msgstr "Μικρές (περίπου 100 px)"
 
-#: src/dialogs.c:1386
+#: src/dialogs.c:1408
 msgid "Medium (about 200 px)"
 msgstr "Μεσαίες (περίπου 200 px)"
 
-#: src/dialogs.c:1387
+#: src/dialogs.c:1409
 msgid "Large (about 400 px)"
 msgstr "Μεγάλες (περίπου 400 px)"
 
-#: src/dialogs.c:1391
+#: src/dialogs.c:1413
 msgid ""
 "How big the gallery's pictures are. Large ones are made again the first time "
 "(bigger thumbnails, a bigger cache); a wide pane gets more of them per row, "
@@ -751,61 +751,61 @@ msgstr ""
 "την πρώτη φορά (μεγαλύτερες μικρογραφίες, μεγαλύτερη προσωρινή μνήμη)· ένα "
 "φαρδύ πλαίσιο δείχνει περισσότερες ανά σειρά, όχι μεγαλύτερες."
 
-#: src/dialogs.c:1395
+#: src/dialogs.c:1417
 msgid "Cache (shared with Thunar)"
 msgstr "Προσωρινή μνήμη (κοινή με το Thunar)"
 
-#: src/dialogs.c:1396
+#: src/dialogs.c:1418
 msgid "measuring…"
 msgstr "μέτρηση…"
 
-#: src/dialogs.c:1398
+#: src/dialogs.c:1420
 msgid "Clear…"
 msgstr "Εκκαθάριση…"
 
-#: src/dialogs.c:1402
+#: src/dialogs.c:1424
 msgid "Now"
 msgstr "Τώρα"
 
-#: src/dialogs.c:1405
+#: src/dialogs.c:1427
 msgid "Keep at most (MB)"
 msgstr "Διατήρηση έως (MB)"
 
-#: src/dialogs.c:1408
+#: src/dialogs.c:1430
 msgid "Forget unused after (days)"
 msgstr "Διαγραφή αχρησιμοποίητων μετά από (ημέρες)"
 
-#: src/dialogs.c:1409
+#: src/dialogs.c:1431
 msgid "Once a day when millerX starts"
 msgstr "Μία φορά την ημέρα κατά την εκκίνηση του millerX"
 
-#: src/dialogs.c:1411
+#: src/dialogs.c:1433
 msgid "Clean up"
 msgstr "Καθαρισμός"
 
-#: src/dialogs.c:1413
+#: src/dialogs.c:1435
 msgid "Optional helpers (millerX works without them; untick to not use one)"
 msgstr ""
 "Προαιρετικά βοηθητικά προγράμματα (το millerX λειτουργεί και χωρίς αυτά· "
 "αποεπιλέξτε για να μη χρησιμοποιείται κάποιο)"
 
-#: src/dialogs.c:1416
+#: src/dialogs.c:1438
 msgid "Folders sorted their own way (all others: by name)"
 msgstr "Φάκελοι με δική τους ταξινόμηση (όλοι οι άλλοι: κατά όνομα)"
 
-#: src/dialogs.c:1426
+#: src/dialogs.c:1448
 msgid "Recognise files"
 msgstr "Αναγνώριση αρχείων"
 
-#: src/dialogs.c:1428
+#: src/dialogs.c:1450
 msgid "By name, like other file managers"
 msgstr "Από το όνομα, όπως άλλοι διαχειριστές αρχείων"
 
-#: src/dialogs.c:1429
+#: src/dialogs.c:1451
 msgid "By content, when you open a file"
 msgstr "Από το περιεχόμενο, όταν ανοίγετε ένα αρχείο"
 
-#: src/dialogs.c:1432
+#: src/dialogs.c:1454
 msgid ""
 "Other file managers go by the name: a “holiday.jpg” that is really a program "
 "shows as a picture and opens in the picture viewer. By content, millerX also "
@@ -825,20 +825,20 @@ msgstr ""
 "σύμφωνα με το όνομα. Δεν είναι πρόγραμμα προστασίας από ιούς: εντοπίζει "
 "μεταμφιεσμένα αρχεία, όχι κάθε κόλπο."
 
-#: src/dialogs.c:1437
+#: src/dialogs.c:1459
 msgid "Recognise"
 msgstr "Αναγνώριση"
 
-#: src/dialogs.c:1438 src/dialogs.c:1445 src/window.c:903 src/window.c:944
+#: src/dialogs.c:1460 src/dialogs.c:1467 src/window.c:903 src/window.c:944
 #: src/window.c:995
 msgid "Run"
 msgstr "Εκτέλεση"
 
-#: src/dialogs.c:1439
+#: src/dialogs.c:1461
 msgid "Ask before running programs, scripts and launchers"
 msgstr "Ερώτηση πριν την εκτέλεση προγραμμάτων, σεναρίων εντολών και εκκινητών"
 
-#: src/dialogs.c:1442
+#: src/dialogs.c:1464
 msgid ""
 "On: a double-click on a program, a script or a launcher (.desktop) says what "
 "it is and asks first; what you trusted runs at once. Off: everything runs at "
@@ -849,11 +849,11 @@ msgstr ""
 "αμέσως. Ανενεργό: όλα εκτελούνται αμέσως, χωρίς ερώτηση, ακόμα και ένα "
 "«διακοπές.jpg» που στην πραγματικότητα είναι πρόγραμμα."
 
-#: src/dialogs.c:1446
+#: src/dialogs.c:1468
 msgid "Trust system programs (owned by root)"
 msgstr "Εμπιστοσύνη στα προγράμματα του συστήματος (ανήκουν στο root)"
 
-#: src/dialogs.c:1449
+#: src/dialogs.c:1471
 msgid ""
 "On: what your distribution installed runs without asking, also after "
 "updates: a program, script or launcher that belongs to root, in folders that "
@@ -872,15 +872,15 @@ msgstr ""
 "USB sticks) ρωτούν ακόμα. Ανενεργό: ρωτούν κι αυτά, και το «Έμπιστο» τα "
 "θυμάται όσο παραμένουν το ίδιο αρχείο."
 
-#: src/dialogs.c:1457
+#: src/dialogs.c:1479
 msgid "Trusted (they run without asking while they stay the same file):"
 msgstr "Έμπιστα (εκτελούνται χωρίς ερώτηση όσο παραμένουν το ίδιο αρχείο):"
 
-#: src/dialogs.c:1463 src/dialogs.c:1759 src/window.c:2126 src/window.c:2188
+#: src/dialogs.c:1485 src/dialogs.c:1781 src/window.c:2212 src/window.c:2274
 msgid "Compare"
 msgstr "Σύγκριση"
 
-#: src/dialogs.c:1466
+#: src/dialogs.c:1488
 msgid ""
 "Two files selected → Compare. \"auto\": meld, kdiff3, kompare or diffuse, "
 "whichever is there; none: the differences as text. Or your own command (the "
@@ -890,11 +890,11 @@ msgstr ""
 "όποιο υπάρχει· αν κανένα: οι διαφορές ως κείμενο. Ή η δική σας εντολή (τα "
 "δύο αρχεία προστίθενται στο τέλος)."
 
-#: src/dialogs.c:1469
+#: src/dialogs.c:1491
 msgid "Compare with"
 msgstr "Σύγκριση με"
 
-#: src/dialogs.c:1471
+#: src/dialogs.c:1493
 msgid ""
 "Tools are part of millerX, not something added from outside. Each is off "
 "until you switch it on."
@@ -902,15 +902,15 @@ msgstr ""
 "Τα εργαλεία είναι μέρος του millerX, όχι κάτι που προστέθηκε απ' έξω. Το "
 "καθένα είναι ανενεργό μέχρι να το ενεργοποιήσετε."
 
-#: src/dialogs.c:1477 src/git.c:479
+#: src/dialogs.c:1499 src/git.c:479
 msgid "Git"
 msgstr "Git"
 
-#: src/dialogs.c:1480
+#: src/dialogs.c:1502
 msgid "Colour file names by their Git state"
 msgstr "Χρωματισμός ονομάτων αρχείων ανάλογα με την κατάστασή τους στο Git"
 
-#: src/dialogs.c:1484
+#: src/dialogs.c:1506
 msgid ""
 "Inside a repository: green for new files, red for changed ones; a folder "
 "shows what's in it. millerX asks git about the folder you look at, and again "
@@ -925,17 +925,17 @@ msgstr ""
 "να κάνουν το git να εκτελέσει προγράμματα (filters, includes) μένει χωρίς "
 "χρώματα."
 
-#: src/dialogs.c:1491
+#: src/dialogs.c:1513
 msgid "Devices"
 msgstr "Συσκευές"
 
-#: src/dialogs.c:1492
+#: src/dialogs.c:1514
 msgid "Automount: a stick plugged in mounts itself and opens a window"
 msgstr ""
 "Αυτόματη προσάρτηση: ένα στικάκι που συνδέεται προσαρτάται μόνο του και "
 "ανοίγει ένα παράθυρο"
 
-#: src/dialogs.c:1495
+#: src/dialogs.c:1517
 msgid ""
 "Off: millerX only tells you what was plugged in (its name, device, file "
 "system and size), with a button to mount it; you see where it was mounted, "
@@ -950,19 +950,19 @@ msgstr ""
 "δίσκοι προσαρτώνται μόνοι τους και ανοίγουν σε νέο παράθυρο. Τα "
 "κρυπτογραφημένα περιμένουν πάντα εσάς."
 
-#: src/dialogs.c:1505
+#: src/dialogs.c:1527
 msgid "Clicks and drags"
 msgstr "Κλικ και σύρσιμο"
 
-#: src/dialogs.c:1507
+#: src/dialogs.c:1529
 msgid "Classic: right-click selects"
 msgstr "Κλασικό: το δεξί κλικ επιλέγει"
 
-#: src/dialogs.c:1508
+#: src/dialogs.c:1530
 msgid "Unleashed: right-click and drag only hold"
 msgstr "Unleashed: το δεξί κλικ και το σύρσιμο μόνο κρατούν"
 
-#: src/dialogs.c:1511
+#: src/dialogs.c:1533
 msgid ""
 "Classic: a right-click selects what it is on (and opens a folder); a drag "
 "carries the selection. Also the way for touch screens. Unleashed: a right-"
@@ -979,15 +979,15 @@ msgstr ""
 "φάκελος πάνω στον οποίο σταματάτε για λίγο κατά το σύρσιμο ανοίγει, ώστε να "
 "κατεβείτε και να το αφήσετε μέσα."
 
-#: src/dialogs.c:1517
+#: src/dialogs.c:1539
 msgid "Updates"
 msgstr "Ενημερώσεις"
 
-#: src/dialogs.c:1518
+#: src/dialogs.c:1540
 msgid "Offer a restart when millerX was updated"
 msgstr "Πρόταση επανεκκίνησης όταν το millerX ενημερωθεί"
 
-#: src/dialogs.c:1521
+#: src/dialogs.c:1543
 msgid ""
 "After a package upgrade the running millerX is still the old one. On: a bar "
 "says so, with “Restart now”, and your windows come back where they were. "
@@ -998,46 +998,46 @@ msgstr ""
 "επιστρέφουν εκεί που ήταν. Ανενεργό: καμία μπάρα· η νέα έκδοση ξεκινά την "
 "επόμενη φορά που θα ανοίξετε το millerX."
 
-#: src/dialogs.c:1569
+#: src/dialogs.c:1591
 msgid "Files in Miller columns, from / to where you are."
 msgstr "Αρχεία σε στήλες Miller, από το / μέχρι εκεί που βρίσκεστε."
 
-#: src/dialogs.c:1656
+#: src/dialogs.c:1678
 msgid "✗ matches none of them"
 msgstr "✗ δεν ταιριάζει με κανένα"
 
-#: src/dialogs.c:1659
+#: src/dialogs.c:1681
 #, c-format
 msgid "✓ matches %s"
 msgstr "✓ ταιριάζει με το %s"
 
-#: src/dialogs.c:1663
+#: src/dialogs.c:1685
 msgid "…when the file is read"
 msgstr "…μόλις διαβαστεί το αρχείο"
 
-#: src/dialogs.c:1686
+#: src/dialogs.c:1708
 #, c-format
 msgid "✗ couldn't read the file: %s"
 msgstr "✗ δεν ήταν δυνατή η ανάγνωση του αρχείου: %s"
 
-#: src/dialogs.c:1729
+#: src/dialogs.c:1751
 #, c-format
 msgid "Checksums: %s"
 msgstr "Αθροίσματα ελέγχου: %s"
 
-#: src/dialogs.c:1732
+#: src/dialogs.c:1754
 msgid "_Close"
 msgstr "_Κλείσιμο"
 
-#: src/dialogs.c:1744
+#: src/dialogs.c:1766
 msgid "reading…"
 msgstr "ανάγνωση…"
 
-#: src/dialogs.c:1752 src/window.c:2097 src/window.c:2178 src/window.c:2225
+#: src/dialogs.c:1774 src/window.c:2183 src/window.c:2264 src/window.c:2311
 msgid "Copy"
 msgstr "Αντιγραφή"
 
-#: src/dialogs.c:1762
+#: src/dialogs.c:1784
 msgid "paste the checksum you were given"
 msgstr "επικολλήστε το άθροισμα ελέγχου που σας δόθηκε"
 
@@ -1289,19 +1289,19 @@ msgstr "μόνο τοπικά αρχεία μπορούν να αποσυμπι�
 msgid "the archive is empty"
 msgstr "το αρχείο συμπίεσης είναι κενό"
 
-#: src/job.c:558
+#: src/job.c:561
 msgid "only local files can be packed"
 msgstr "μόνο τοπικά αρχεία μπορούν να συμπιεστούν"
 
-#: src/job.c:623
+#: src/job.c:626
 msgid "Extracting"
 msgstr "Αποσυμπίεση"
 
-#: src/job.c:623
+#: src/job.c:626
 msgid "Moving"
 msgstr "Μετακίνηση"
 
-#: src/job.c:624
+#: src/job.c:627
 msgid "Copying"
 msgstr "Αντιγραφή"
 
@@ -1540,8 +1540,9 @@ msgstr "Απενεργοποιείται το %s …"
 msgid "%s (%s) is mounted at %s"
 msgstr "Το %s (%s) είναι προσαρτημένο στο %s"
 
-#: src/places.c:968 src/window.c:900 src/window.c:2080 src/window.c:2083
-#: src/window.c:2161 src/window.c:2163 src/window.c:2211 src/window.c:2214
+#: src/places.c:968 src/window.c:900 src/window.c:1081 src/window.c:2166
+#: src/window.c:2169 src/window.c:2247 src/window.c:2249 src/window.c:2297
+#: src/window.c:2300
 msgid "Open"
 msgstr "Άνοιγμα"
 
@@ -1563,7 +1564,7 @@ msgstr "Συνδέθηκε το %s (%s)."
 msgid "Mount"
 msgstr "Προσάρτηση"
 
-#: src/places.c:1057 src/window.c:2081 src/window.c:2212
+#: src/places.c:1057 src/window.c:2167 src/window.c:2298
 msgid "Open in new window"
 msgstr "Άνοιγμα σε νέο παράθυρο"
 
@@ -1730,83 +1731,108 @@ msgstr "Πίσω στις στήλες (Escape)"
 msgid "Search in “%s” and the folders in it"
 msgstr "Αναζήτηση στο «%s» και στους φακέλους του"
 
-#: src/settings.c:327
+#: src/settings.c:349
 msgid "Pick a language file: a .po or .mo file."
 msgstr "Επιλέξτε ένα αρχείο γλώσσας: αρχείο .po ή .mo."
 
-#: src/settings.c:334
+#: src/settings.c:356
 msgid ""
 "A .po file needs msgfmt (gettext) to be checked, and it isn't installed."
 msgstr ""
 "Ένα αρχείο .po χρειάζεται το msgfmt (gettext) για να ελεγχθεί, και αυτό δεν "
 "είναι εγκατεστημένο."
 
-#: src/settings.c:343
+#: src/settings.c:365
 msgid "Couldn't make a temporary file."
 msgstr "Δεν ήταν δυνατή η δημιουργία προσωρινού αρχείου."
 
-#: src/settings.c:630
+#: src/settings.c:652
 msgid "Drag to resize, double-click for the default width"
 msgstr "Σύρετε για αλλαγή μεγέθους, διπλό κλικ για το προεπιλεγμένο πλάτος"
 
-#: src/sorting.c:111
+#: src/sorting.c:116
 msgid "date, oldest first"
 msgstr "ημερομηνία, παλαιότερα πρώτα"
 
-#: src/sorting.c:111
+#: src/sorting.c:116
 msgid "date, newest first"
 msgstr "ημερομηνία, νεότερα πρώτα"
 
-#: src/sorting.c:112
+#: src/sorting.c:117
 msgid "size, smallest first"
 msgstr "μέγεθος, μικρότερα πρώτα"
 
-#: src/sorting.c:112
+#: src/sorting.c:117
 msgid "size, largest first"
 msgstr "μέγεθος, μεγαλύτερα πρώτα"
 
-#: src/sorting.c:113
+#: src/sorting.c:118
 msgid "type, Z to A"
 msgstr "τύπος, Ω έως Α"
 
-#: src/sorting.c:113
+#: src/sorting.c:118
 msgid "type"
 msgstr "τύπος"
 
-#: src/sorting.c:114
+#: src/sorting.c:119
 msgid "name, Z to A"
 msgstr "όνομα, Ω έως Α"
 
-#: src/trash.c:89
+#: src/trash.c:39
+msgid "It doesn't say where it came from."
+msgstr "Δεν αναφέρει από πού προήλθε."
+
+#: src/trash.c:47
+msgid "Where it says it came from leads somewhere else (. or ..)."
+msgstr "Η προέλευση που αναφέρει οδηγεί κάπου αλλού (. ή ..)."
+
+#: src/trash.c:49 src/trash.c:53
+msgid "Where it lies in the trash can't be found out."
+msgstr "Δεν μπορεί να βρεθεί πού βρίσκεται στον κάδο."
+
+#: src/trash.c:60 src/trash.c:68 src/trash.c:71 src/trash.c:74
+msgid "The trash it lies in isn't yours."
+msgstr "Ο κάδος στον οποίο βρίσκεται δεν είναι δικός σας."
+
+#: src/trash.c:78
+msgid "It says it came from another disk than the one its trash is on."
+msgstr ""
+"Αναφέρει ότι προήλθε από άλλο δίσκο από αυτόν όπου βρίσκεται ο κάδος του."
+
+#: src/trash.c:108
+msgid "Not put back"
+msgstr "Δεν επανήλθε"
+
+#: src/trash.c:163
 msgid "Couldn't put it back"
 msgstr "Δεν ήταν δυνατή η επαναφορά"
 
-#: src/trash.c:99
+#: src/trash.c:173
 #, c-format
 msgid "%u item put back where it was"
 msgid_plural "%u items put back where they were"
 msgstr[0] "Επαναφέρθηκε %u στοιχείο εκεί που ήταν"
 msgstr[1] "Επαναφέρθηκαν %u στοιχεία εκεί που ήταν"
 
-#: src/trash.c:134
+#: src/trash.c:208
 #, c-format
 msgid "Trash emptied: %u item deleted, %u couldn't be"
 msgid_plural "Trash emptied: %u items deleted, %u couldn't be"
 msgstr[0] "Ο κάδος άδειασε: διαγράφηκε %u στοιχείο, %u όχι"
 msgstr[1] "Ο κάδος αδειάστηκε: διαγράφηκαν %u στοιχεία, %u όχι"
 
-#: src/trash.c:138
+#: src/trash.c:212
 #, c-format
 msgid "Trash emptied: %u item deleted"
 msgid_plural "Trash emptied: %u items deleted"
 msgstr[0] "Ο κάδος άδειασε: διαγράφηκε %u στοιχείο"
 msgstr[1] "Ο κάδος αδειάστηκε: διαγράφηκαν %u στοιχεία"
 
-#: src/trash.c:153
+#: src/trash.c:227
 msgid "The trash is empty"
 msgstr "Ο κάδος είναι άδειος"
 
-#: src/trash.c:156
+#: src/trash.c:230
 #, c-format
 msgid ""
 "The %u item in the trash is deleted for good, on every disk. This can't be "
@@ -1821,27 +1847,27 @@ msgstr[1] ""
 "Όλα τα %u στοιχεία του κάδου διαγράφονται οριστικά, σε όλους τους δίσκους. "
 "Αυτό δεν αναιρείται."
 
-#: src/trash.c:160
+#: src/trash.c:234
 msgid "Empty the trash?"
 msgstr "Άδειασμα του κάδου;"
 
-#: src/trash.c:160
+#: src/trash.c:234
 msgid "Empty trash"
 msgstr "Άδειασμα κάδου"
 
-#: src/trash.c:166
+#: src/trash.c:240
 msgid "Emptying the trash…"
 msgstr "Άδειασμα του κάδου…"
 
-#: src/trash.c:242
+#: src/trash.c:316
 msgid "Put back"
 msgstr "Επαναφορά"
 
-#: src/trash.c:243 src/window.c:2110 src/window.c:2182 src/window.c:2236
+#: src/trash.c:317 src/window.c:2196 src/window.c:2268 src/window.c:2322
 msgid "Delete permanently…"
 msgstr "Οριστική διαγραφή…"
 
-#: src/trash.c:246
+#: src/trash.c:320
 msgid "Empty trash…"
 msgstr "Άδειασμα κάδου…"
 
@@ -1997,7 +2023,7 @@ msgstr ""
 "\n"
 "Χρειάζονται δικαιώματα root."
 
-#: src/window.c:293 src/window.c:2129 src/window.c:2242
+#: src/window.c:293 src/window.c:2215 src/window.c:2328
 msgid "Open as root…"
 msgstr "Άνοιγμα ως root…"
 
@@ -2121,15 +2147,43 @@ msgstr "(δεν δίνεται εντολή)"
 msgid "Open as text"
 msgstr "Άνοιγμα ως κείμενο"
 
-#: src/window.c:1128
+#: src/window.c:1072
+#, c-format
+msgid "“%s” is a Java program"
+msgstr "Το «%s» είναι πρόγραμμα Java"
+
+#: src/window.c:1072
+#, c-format
+msgid "“%s” is a Windows program"
+msgstr "Το «%s» είναι πρόγραμμα Windows"
+
+#: src/window.c:1075
+msgid ""
+"Opening it runs it (through Java, when it's installed) with your rights, and "
+"it can do anything you can. Open it only if you trust where it came from."
+msgstr ""
+"Αν το ανοίξετε, θα εκτελεστεί (μέσω Java, αν είναι εγκατεστημένη) με τα "
+"δικαιώματά σας και μπορεί να κάνει ό,τι μπορείτε κι εσείς. Ανοίξτε το μόνο "
+"αν εμπιστεύεστε την προέλευσή του."
+
+#: src/window.c:1077
+msgid ""
+"Opening it runs it (through Wine, when it's installed) with your rights, and "
+"it can do anything you can. Open it only if you trust where it came from."
+msgstr ""
+"Αν το ανοίξετε, θα εκτελεστεί (μέσω Wine, αν είναι εγκατεστημένο) με τα "
+"δικαιώματά σας και μπορεί να κάνει ό,τι μπορείτε κι εσείς. Ανοίξτε το μόνο "
+"αν εμπιστεύεστε την προέλευσή του."
+
+#: src/window.c:1214
 msgid "Couldn't run it"
 msgstr "Δεν ήταν δυνατή η εκτέλεση"
 
-#: src/window.c:1195 src/window.c:1269
+#: src/window.c:1281 src/window.c:1355
 msgid "No terminal found"
 msgstr "Δεν βρέθηκε τερματικό"
 
-#: src/window.c:1196 src/window.c:1270
+#: src/window.c:1282 src/window.c:1356
 msgid ""
 "Install a terminal (xterm, xfce4-terminal, konsole, …) or set the TERMINAL "
 "environment variable to the one you use."
@@ -2137,59 +2191,59 @@ msgstr ""
 "Εγκαταστήστε ένα τερματικό (xterm, xfce4-terminal, konsole, …) ή ορίστε τη "
 "μεταβλητή περιβάλλοντος TERMINAL σε αυτό που χρησιμοποιείτε."
 
-#: src/window.c:1277
+#: src/window.c:1363
 msgid "New folder"
 msgstr "Νέος φάκελος"
 
-#: src/window.c:1277
+#: src/window.c:1363
 msgid "New Folder"
 msgstr "Νέος φάκελος"
 
-#: src/window.c:1284 src/window.c:1286
+#: src/window.c:1370 src/window.c:1372
 msgid "Couldn't create the folder"
 msgstr "Δεν ήταν δυνατή η δημιουργία του φακέλου"
 
-#: src/window.c:1300
+#: src/window.c:1386
 msgid "New file"
 msgstr "Νέο αρχείο"
 
-#: src/window.c:1300
+#: src/window.c:1386
 msgid "New File"
 msgstr "Νέο αρχείο"
 
-#: src/window.c:1308 src/window.c:1310
+#: src/window.c:1394 src/window.c:1396
 msgid "Couldn't create the file"
 msgstr "Δεν ήταν δυνατή η δημιουργία του αρχείου"
 
-#: src/window.c:1330
+#: src/window.c:1416
 msgid "Rename"
 msgstr "Μετονομασία"
 
-#: src/window.c:1334
+#: src/window.c:1420
 #, c-format
 msgid "“%s” already exists."
 msgstr "Το «%s» υπάρχει ήδη."
 
-#: src/window.c:1335 src/window.c:1341
+#: src/window.c:1421 src/window.c:1427
 msgid "Couldn't rename"
 msgstr "Δεν ήταν δυνατή η μετονομασία"
 
-#: src/window.c:1399
+#: src/window.c:1485
 msgid "Some items couldn't be deleted"
 msgstr "Ορισμένα στοιχεία δεν διαγράφηκαν"
 
-#: src/window.c:1403
+#: src/window.c:1489
 #, c-format
 msgid "%u item deleted"
 msgid_plural "%u items deleted"
 msgstr[0] "Διαγράφηκε %u στοιχείο"
 msgstr[1] "Διαγράφηκαν %u στοιχεία"
 
-#: src/window.c:1479 src/window.c:1500
+#: src/window.c:1565 src/window.c:1586
 msgid "Can't move to trash"
 msgstr "Δεν είναι δυνατή η μετακίνηση στον κάδο"
 
-#: src/window.c:1488
+#: src/window.c:1574
 #, c-format
 msgid ""
 "%s: %s\n"
@@ -2209,15 +2263,15 @@ msgstr ""
 "\n"
 "Οριστική διαγραφή αντί γι' αυτό;"
 
-#: src/window.c:1492
+#: src/window.c:1578
 msgid "Root can't move this to a trash"
 msgstr "Το root δεν μπορεί να το μετακινήσει σε κάδο"
 
-#: src/window.c:1492 src/window.c:1500
+#: src/window.c:1578 src/window.c:1586
 msgid "Delete permanently"
 msgstr "Οριστική διαγραφή"
 
-#: src/window.c:1499
+#: src/window.c:1585
 #, c-format
 msgid ""
 "%s: %s\n"
@@ -2228,7 +2282,7 @@ msgstr ""
 "\n"
 "Οριστική διαγραφή αντί γι' αυτό;"
 
-#: src/window.c:1507
+#: src/window.c:1593
 #, c-format
 msgid "%u item moved to root's trash (/root/.local/share/Trash, not yours)"
 msgid_plural ""
@@ -2240,21 +2294,21 @@ msgstr[1] ""
 "%u στοιχεία μετακινήθηκαν στον κάδο του root (/root/.local/share/Trash, όχι "
 "στον δικό σας)"
 
-#: src/window.c:1511
+#: src/window.c:1597
 #, c-format
 msgid "%u item moved to the trash"
 msgid_plural "%u items moved to the trash"
 msgstr[0] "Μετακινήθηκε %u στοιχείο στον κάδο"
 msgstr[1] "Μετακινήθηκαν %u στοιχεία στον κάδο"
 
-#: src/window.c:1522
+#: src/window.c:1608
 #, c-format
 msgid "Delete %u item permanently?"
 msgid_plural "Delete %u items permanently?"
 msgstr[0] "Οριστική διαγραφή %u στοιχείου;"
 msgstr[1] "Οριστική διαγραφή %u στοιχείων;"
 
-#: src/window.c:1523
+#: src/window.c:1609
 #, c-format
 msgid ""
 "%s\n"
@@ -2265,293 +2319,227 @@ msgstr ""
 "\n"
 "Αυτό δεν αναιρείται."
 
-#: src/window.c:1524
+#: src/window.c:1610
 msgid "Delete"
 msgstr "Διαγραφή"
 
-#: src/window.c:1591
+#: src/window.c:1677
 #, c-format
 msgid "%u item cut"
 msgid_plural "%u items cut"
 msgstr[0] "Αποκόπηκε %u στοιχείο"
 msgstr[1] "Αποκόπηκαν %u στοιχεία"
 
-#: src/window.c:1593
+#: src/window.c:1679
 #, c-format
 msgid "%u item copied"
 msgid_plural "%u items copied"
 msgstr[0] "Αντιγράφηκε %u στοιχείο"
 msgstr[1] "Αντιγράφηκαν %u στοιχεία"
 
-#: src/window.c:1639
+#: src/window.c:1725
 msgid "Nothing to paste"
 msgstr "Τίποτα για επικόλληση"
 
-#: src/window.c:1668
+#: src/window.c:1754
 msgid "Extract to"
 msgstr "Αποσυμπίεση σε"
 
-#: src/window.c:1670
+#: src/window.c:1756
 msgid "Extract"
 msgstr "Αποσυμπίεση"
 
-#: src/window.c:1696 src/window.c:1697
+#: src/window.c:1782 src/window.c:1783
 msgid "Compress"
 msgstr "Συμπίεση"
 
-#: src/window.c:1704
+#: src/window.c:1790
 #, c-format
 msgid "Pack “%s” into an archive in the same folder:"
 msgstr "Συμπίεση του «%s» σε αρχείο στον ίδιο φάκελο:"
 
-#: src/window.c:1731
+#: src/window.c:1817
 #, c-format
 msgid "“%s” already exists. Pick another name."
 msgstr "Το «%s» υπάρχει ήδη. Επιλέξτε άλλο όνομα."
 
-#: src/window.c:1732
+#: src/window.c:1818
 msgid "Couldn't compress"
 msgstr "Δεν ήταν δυνατή η συμπίεση"
 
-#: src/window.c:1782
+#: src/window.c:1868
 msgid "Couldn't tell what kind of file this is"
 msgstr "Δεν ήταν δυνατό να αναγνωριστεί το είδος του αρχείου"
 
-#: src/window.c:1784
+#: src/window.c:1870
 msgid "Couldn't set the default program"
 msgstr "Δεν ήταν δυνατός ο ορισμός του προεπιλεγμένου προγράμματος"
 
-#: src/window.c:1788
+#: src/window.c:1874
 #, c-format
 msgid "%s opens with %s now"
 msgstr "Το %s ανοίγει τώρα με %s"
 
-#: src/window.c:1965
+#: src/window.c:2051
 msgid "Date modified (newest first)"
 msgstr "Ημερομηνία τροποποίησης (νεότερα πρώτα)"
 
-#: src/window.c:1984
+#: src/window.c:2070
 msgid "Back to name"
 msgstr "Πίσω στο όνομα"
 
-#: src/window.c:1990
+#: src/window.c:2076
 #, c-format
 msgid "Sort “%s”"
 msgstr "Ταξινόμηση «%s»"
 
-#: src/window.c:2035
+#: src/window.c:2121
 msgid "Set default"
 msgstr "Ορισμός ως προεπιλογή"
 
-#: src/window.c:2045
+#: src/window.c:2131
 msgid "Other application…"
 msgstr "Άλλη εφαρμογή…"
 
-#: src/window.c:2048
+#: src/window.c:2134
 msgid "Check file type"
 msgstr "Έλεγχος τύπου αρχείου"
 
-#: src/window.c:2051
+#: src/window.c:2137
 msgid "Open with"
 msgstr "Άνοιγμα με"
 
-#: src/window.c:2091 src/window.c:2172 src/window.c:2219
+#: src/window.c:2177 src/window.c:2258 src/window.c:2305
 msgid "Extract here"
 msgstr "Αποσυμπίεση εδώ"
 
-#: src/window.c:2092 src/window.c:2173 src/window.c:2220
+#: src/window.c:2178 src/window.c:2259 src/window.c:2306
 msgid "Extract to…"
 msgstr "Αποσυμπίεση σε…"
 
-#: src/window.c:2094 src/window.c:2175 src/window.c:2222
+#: src/window.c:2180 src/window.c:2261 src/window.c:2308
 msgid "Compress…"
 msgstr "Συμπίεση…"
 
-#: src/window.c:2096 src/window.c:2177 src/window.c:2224
+#: src/window.c:2182 src/window.c:2263 src/window.c:2310
 msgid "Cut"
 msgstr "Αποκοπή"
 
-#: src/window.c:2100 src/window.c:2228
+#: src/window.c:2186 src/window.c:2314
 #, c-format
 msgid "Paste into “%s”"
 msgstr "Επικόλληση στο «%s»"
 
-#: src/window.c:2105 src/window.c:2113
+#: src/window.c:2191 src/window.c:2199
 msgid "Paste"
 msgstr "Επικόλληση"
 
-#: src/window.c:2108 src/window.c:2180 src/window.c:2234
+#: src/window.c:2194 src/window.c:2266 src/window.c:2320
 msgid "Rename…"
 msgstr "Μετονομασία…"
 
-#: src/window.c:2109 src/window.c:2181 src/window.c:2235
+#: src/window.c:2195 src/window.c:2267 src/window.c:2321
 msgid "Move to trash"
 msgstr "Μετακίνηση στον κάδο"
 
-#: src/window.c:2116
+#: src/window.c:2202
 msgid "New folder…"
 msgstr "Νέος φάκελος…"
 
-#: src/window.c:2117
+#: src/window.c:2203
 msgid "New file…"
 msgstr "Νέο αρχείο…"
 
 #. the highlighted folder, else this column's own
-#: src/window.c:2119 src/window.c:2239
+#: src/window.c:2205 src/window.c:2325
 msgid "Open terminal here"
 msgstr "Άνοιγμα τερματικού εδώ"
 
 #. the held item, in its column's repository
-#: src/window.c:2122 src/window.c:2184 src/window.c:2247
+#: src/window.c:2208 src/window.c:2270 src/window.c:2333
 msgid "Copy path"
 msgstr "Αντιγραφή διαδρομής"
 
-#: src/window.c:2124 src/window.c:2186 src/window.c:2244
+#: src/window.c:2210 src/window.c:2272 src/window.c:2330
 msgid "Checksums…"
 msgstr "Αθροίσματα ελέγχου…"
 
-#: src/window.c:2127 src/window.c:2240
+#: src/window.c:2213 src/window.c:2326
 msgid "Add to bookmarks"
 msgstr "Προσθήκη στους σελιδοδείκτες"
 
-#: src/window.c:2131 src/window.c:2189 src/window.c:2249
+#: src/window.c:2217 src/window.c:2275 src/window.c:2335
 msgid "Properties…"
 msgstr "Ιδιότητες…"
 
-#: src/window.c:2133
+#: src/window.c:2219
 msgid "Show hidden files"
 msgstr "Εμφάνιση κρυφών αρχείων"
 
-#: src/window.c:2167
+#: src/window.c:2253
 msgid "Show in column"
 msgstr "Εμφάνιση σε στήλη"
 
-#: src/window.c:2184
+#: src/window.c:2270
 msgid "Copy paths"
 msgstr "Αντιγραφή διαδρομών"
 
-#: src/window.c:2534
+#: src/window.c:2620
 msgid "Parent folder (Backspace, Alt+Up)"
 msgstr "Γονικός φάκελος (Backspace, Alt+Πάνω)"
 
-#: src/window.c:2536
+#: src/window.c:2622
 msgid "Home (Alt+Home)"
 msgstr "Προσωπικός φάκελος (Alt+Home)"
 
-#: src/window.c:2538
+#: src/window.c:2624
 msgid "Computer: disks, USB sticks, network (Alt+/)"
 msgstr "Υπολογιστής: δίσκοι, USB, δίκτυο (Alt+/)"
 
-#: src/window.c:2542
+#: src/window.c:2628
 msgid "Bookmarks (Ctrl+D adds this folder)"
 msgstr "Σελιδοδείκτες (το Ctrl+D προσθέτει αυτόν τον φάκελο)"
 
-#: src/window.c:2546
+#: src/window.c:2632
 msgid "New window"
 msgstr "Νέο παράθυρο"
 
-#: src/window.c:2552
+#: src/window.c:2638
 msgid "Open this folder as root…"
 msgstr "Άνοιγμα αυτού του φακέλου ως root…"
 
-#: src/window.c:2558
+#: src/window.c:2644
 msgid "Search here…"
 msgstr "Αναζήτηση εδώ…"
 
-#: src/window.c:2562
+#: src/window.c:2648
 msgid "Settings…"
 msgstr "Ρυθμίσεις…"
 
-#: src/window.c:2565
+#: src/window.c:2651
 msgid "About millerX"
 msgstr "Σχετικά με το millerX"
 
-#: src/window.c:2615
+#: src/window.c:2701
 msgid ""
 "<b>You are root:</b> every change here is made as administrator. Be careful."
 msgstr "<b>Είστε root:</b> κάθε αλλαγή εδώ γίνεται ως διαχειριστής. Προσοχή."
 
-#: src/window.c:2705 src/window.c:2713
+#: src/window.c:2791 src/window.c:2799
 msgid "Not now"
 msgstr "Όχι τώρα"
 
-#: src/window.c:2705
+#: src/window.c:2791
 msgid ""
 "Files are still being copied, moved or packed. Restart when that is done."
 msgstr ""
 "Γίνεται ακόμα αντιγραφή, μετακίνηση ή συμπίεση αρχείων. Κάντε επανεκκίνηση "
 "όταν τελειώσει."
 
-#: src/window.c:2713
+#: src/window.c:2799
 msgid "Files are still being deleted. Restart when that is done."
 msgstr "Διαγράφονται ακόμα αρχεία. Κάντε επανεκκίνηση όταν τελειώσει αυτό."
 
-#: src/window.c:2753
+#: src/window.c:2839
 msgid "Couldn't restart millerX"
 msgstr "Δεν ήταν δυνατή η επανεκκίνηση του millerX"
-
-#~ msgid "Wizard (English, of a sort)"
-#~ msgstr "Μάγος (Αγγλικά, κατά κάποιον τρόπο)"
-
-#~ msgid "Wienerisch (Viennese slang)"
-#~ msgstr "Βιεννέζικα (αργκό της Βιέννης)"
-
-#: src/window.c
-#, fuzzy
-msgid "“%s” is a Java program"
-msgstr "Το «%s» είναι πρόγραμμα Java"
-
-#: src/window.c
-#, fuzzy
-msgid "“%s” is a Windows program"
-msgstr "Το «%s» είναι πρόγραμμα Windows"
-
-#: src/window.c
-#, fuzzy
-msgid ""
-"Opening it runs it (through Java, when it's installed) with your rights, and "
-"it can do anything you can. Open it only if you trust where it came from."
-msgstr ""
-"Αν το ανοίξετε, θα εκτελεστεί (μέσω Java, αν είναι εγκατεστημένη) με τα "
-"δικαιώματά σας και μπορεί να κάνει ό,τι μπορείτε κι εσείς. Ανοίξτε το μόνο "
-"αν εμπιστεύεστε την προέλευσή του."
-
-#: src/window.c
-#, fuzzy
-msgid ""
-"Opening it runs it (through Wine, when it's installed) with your rights, and "
-"it can do anything you can. Open it only if you trust where it came from."
-msgstr ""
-"Αν το ανοίξετε, θα εκτελεστεί (μέσω Wine, αν είναι εγκατεστημένο) με τα "
-"δικαιώματά σας και μπορεί να κάνει ό,τι μπορείτε κι εσείς. Ανοίξτε το μόνο "
-"αν εμπιστεύεστε την προέλευσή του."
-
-#: src/trash.c
-#, fuzzy
-msgid "Not put back"
-msgstr "Δεν επανήλθε"
-
-#: src/trash.c
-#, fuzzy
-msgid "It doesn't say where it came from."
-msgstr "Δεν αναφέρει από πού προήλθε."
-
-#: src/trash.c
-#, fuzzy
-msgid "Where it says it came from leads somewhere else (. or ..)."
-msgstr "Η προέλευση που αναφέρει οδηγεί κάπου αλλού (. ή ..)."
-
-#: src/trash.c
-#, fuzzy
-msgid "Where it lies in the trash can't be found out."
-msgstr "Δεν μπορεί να βρεθεί πού βρίσκεται στον κάδο."
-
-#: src/trash.c
-#, fuzzy
-msgid "The trash it lies in isn't yours."
-msgstr "Ο κάδος στον οποίο βρίσκεται δεν είναι δικός σας."
-
-#: src/trash.c
-#, fuzzy
-msgid "It says it came from another disk than the one its trash is on."
-msgstr "Αναφέρει ότι προήλθε από άλλο δίσκο από αυτόν όπου βρίσκεται ο κάδος του."

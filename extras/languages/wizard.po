@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: millerx\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 07:30+0200\n"
+"POT-Creation-Date: 2026-11-29 10:05+0200\n"
 "PO-Revision-Date: 2026-11-23 08:30+0200\n"
 "Last-Translator: overcatbe\n"
 "Language-Team: English (Wizard)\n"
@@ -30,7 +30,7 @@ msgstr "The spellbook refuses to open"
 msgid "Broken archive"
 msgstr "This spellbook is cursed"
 
-#: src/archive.c:153
+#: src/archive.c:162
 #, c-format
 msgid "%d item with an unsafe name (absolute or with “..”) was left out"
 msgid_plural "%d items with unsafe names (absolute or with “..”) were left out"
@@ -39,81 +39,87 @@ msgstr[0] ""
 msgstr[1] ""
 "%d trinkets with treacherous names (absolute, or with “..”) were cast aside"
 
-#: src/archive.c:197
+#: src/archive.c:206
 msgid "Can't write this format"
 msgstr "No spell of mine can write this format"
 
-#: src/archive.c:269
+#: src/archive.c:279
+#, c-format
+msgid "%s: it changed while it was packed"
+msgstr "%s: it was altered while being bound into the archive"
+
+#: src/archive.c:294
 msgid "Finishing the archive"
 msgstr "Sealing the spellbook"
 
-#: src/column.c:104 src/column.c:257 src/window.c:450
+#: src/column.c:172 src/column.c:325 src/window.c:578
 #, c-format
 msgid "%s: %d item"
 msgid_plural "%s: %d items"
 msgstr[0] "%s: %d curiosity"
 msgstr[1] "%s: %d curiosities"
 
-#: src/column.c:657
+#: src/column.c:813
 #, c-format
 msgid "Jump: %s"
 msgstr "Leaping to: %s"
 
-#: src/column.c:659
+#: src/column.c:815
 #, c-format
 msgid "Jump: %s (no match)"
 msgstr "Leaping to: %s (the void answers not)"
 
-#: src/column.c:715
+#: src/column.c:872
 msgid "Inside a trashed folder: delete the whole folder, or put it back first"
 msgstr ""
 "On a shelf in the Void: destroy the whole shelf, or summon it back first"
 
-#: src/column.c:834
+#: src/column.c:1131
 msgid "Couldn't make the link"
 msgstr "The binding would not take hold"
 
-#: src/column.c:860
+#: src/column.c:1157
 msgid "Copy here"
 msgstr "Conjure a copy here"
 
-#: src/column.c:860
+#: src/column.c:1157
 msgid "Move here"
 msgstr "Transport hither"
 
-#: src/column.c:860
+#: src/column.c:1157
 msgid "Link here"
 msgstr "Bind it here"
 
-#: src/column.c:868 src/dialogs.c:27 src/dialogs.c:866 src/git.c:182
-#: src/window.c:178 src/window.c:189 src/window.c:771 src/window.c:814
-#: src/window.c:863 src/window.c:1578 src/window.c:1606 src/window.c:2446
+#: src/column.c:1165 src/dialogs.c:27 src/dialogs.c:886 src/git.c:190
+#: src/udisks.c:561 src/window.c:306 src/window.c:317 src/window.c:899
+#: src/window.c:942 src/window.c:991 src/window.c:1079 src/window.c:1755
+#: src/window.c:1783 src/window.c:2688
 msgid "Cancel"
 msgstr "Retreat"
 
-#: src/column.c:992 src/sorting.c:114
+#: src/column.c:1290 src/sorting.c:119
 msgid "name"
 msgstr "name"
 
-#: src/column.c:993
+#: src/column.c:1291
 msgid "size"
 msgstr "girth"
 
 #. largest first
-#: src/column.c:994
+#: src/column.c:1292
 msgid "newest"
 msgstr "freshest"
 
 #. deleted last first
-#: src/column.c:995
+#: src/column.c:1293
 msgid "oldest"
 msgstr "most ancient"
 
-#: src/column.c:1023
+#: src/column.c:1321
 msgid "Sort:"
 msgstr "Order by:"
 
-#: src/column.c:1167 src/dialogs.c:1065
+#: src/column.c:1465 src/dialogs.c:1085
 msgid "Sort by name again"
 msgstr "Return to the alphabet of old"
 
@@ -151,249 +157,249 @@ msgstr "Pass it by"
 msgid "Keep both"
 msgstr "Keep both, as twins"
 
-#: src/dialogs.c:87 src/dialogs.c:668
+#: src/dialogs.c:87 src/dialogs.c:670
 #, c-format
 msgid "%llu file"
 msgid_plural "%llu files"
 msgstr[0] "%llu scroll"
 msgstr[1] "%llu scrolls"
 
-#: src/dialogs.c:89 src/dialogs.c:669
+#: src/dialogs.c:89 src/dialogs.c:671
 #, c-format
 msgid "%llu folder"
 msgid_plural "%llu folders"
 msgstr[0] "%llu shelf"
 msgstr[1] "%llu shelves"
 
-#: src/dialogs.c:186
+#: src/dialogs.c:187
 msgid "   (not yours, read only)"
 msgstr "   (not thine: thou mayest only look)"
 
-#: src/dialogs.c:199 src/dialogs.c:584
+#: src/dialogs.c:200 src/dialogs.c:586
 msgid "Couldn't change permissions"
 msgstr "The permissions resisted my spell"
 
-#: src/dialogs.c:228
+#: src/dialogs.c:229
 msgid "No properties"
 msgstr "It reveals nothing"
 
-#: src/dialogs.c:236
+#: src/dialogs.c:237
 #, c-format
 msgid "Properties: %s"
 msgstr "Secrets of %s"
 
-#: src/dialogs.c:237 src/dialogs.c:462 src/dialogs.c:644 src/dialogs.c:1212
-#: src/window.c:164
+#: src/dialogs.c:238 src/dialogs.c:463 src/dialogs.c:646 src/dialogs.c:1242
+#: src/window.c:292
 msgid "Close"
 msgstr "Close"
 
-#: src/dialogs.c:276
+#: src/dialogs.c:277
 msgid "Link to"
 msgstr "A portal to"
 
 #. the folders' contents counted in the background, the files' added
-#: src/dialogs.c:281 src/dialogs.c:680 src/dialogs.c:692 src/dialogs.c:1381
-#: src/preview.c:1623 src/preview.c:1758
+#: src/dialogs.c:282 src/dialogs.c:682 src/dialogs.c:694 src/dialogs.c:1416
+#: src/preview.c:1627 src/preview.c:1762
 msgid "Size"
 msgstr "Girth"
 
-#: src/dialogs.c:281 src/dialogs.c:680
+#: src/dialogs.c:282 src/dialogs.c:682
 msgid "counting …"
 msgstr "counting the grains of sand …"
 
-#: src/dialogs.c:298
+#: src/dialogs.c:299
 msgid "Free space"
 msgstr "Space left in this vault"
 
-#: src/dialogs.c:426
+#: src/dialogs.c:427
 msgid "The two are the same."
 msgstr "The two are as twins."
 
-#: src/dialogs.c:427
+#: src/dialogs.c:428
 msgid "diff found nothing to show."
 msgstr "diff found naught to show."
 
-#: src/dialogs.c:454 src/dialogs.c:486 src/dialogs.c:497 src/dialogs.c:526
+#: src/dialogs.c:455 src/dialogs.c:487 src/dialogs.c:498 src/dialogs.c:527
 msgid "Couldn't compare"
 msgstr "The comparison failed"
 
-#: src/dialogs.c:461
+#: src/dialogs.c:462
 #, c-format
 msgid "%s and %s"
 msgstr "%s and %s"
 
-#: src/dialogs.c:474
+#: src/dialogs.c:475
 msgid "Comparing…"
 msgstr "Weighing the two…"
 
-#: src/dialogs.c:486
+#: src/dialogs.c:487
 msgid "Only files on this computer can be compared."
 msgstr "Only scrolls within this tower can be compared."
 
-#: src/dialogs.c:582
+#: src/dialogs.c:584
 #, c-format
 msgid "%d item wasn't changed: %s"
 msgid_plural "%d items weren't changed: %s"
 msgstr[0] "%d thing resisted the spell: %s"
 msgstr[1] "%d things resisted the spell: %s"
 
-#: src/dialogs.c:643
+#: src/dialogs.c:645
 #, c-format
 msgid "Properties: %u item"
 msgid_plural "Properties: %u items"
 msgstr[0] "Secrets of %u thing"
 msgstr[1] "Secrets of %u things"
 
-#: src/dialogs.c:658 src/places.c:236 src/window.c:1612
+#: src/dialogs.c:660 src/places.c:239 src/window.c:1789
 #, c-format
 msgid "%u item"
 msgid_plural "%u items"
 msgstr[0] "%u lost thing"
 msgstr[1] "%u lost things"
 
-#: src/dialogs.c:671
+#: src/dialogs.c:673
 msgid "Kind"
 msgstr "Kind"
 
-#: src/dialogs.c:676
+#: src/dialogs.c:678
 msgid "Location"
 msgstr "Dwelling"
 
-#: src/dialogs.c:676
+#: src/dialogs.c:678
 msgid "several folders"
 msgstr "several chambers"
 
-#: src/dialogs.c:696 src/dialogs.c:704
+#: src/dialogs.c:698 src/dialogs.c:706
 msgid "Owner"
 msgstr "Master"
 
-#: src/dialogs.c:696
+#: src/dialogs.c:698
 msgid "mixed"
 msgstr "mingled"
 
-#: src/dialogs.c:702
+#: src/dialogs.c:704
 msgid "Enter"
 msgstr "Enter"
 
-#: src/dialogs.c:702
+#: src/dialogs.c:704
 msgid "Exec"
 msgstr "Invoke"
 
-#: src/dialogs.c:702
+#: src/dialogs.c:704
 msgid "Exec / Enter"
 msgstr "Invoke / Enter"
 
-#: src/dialogs.c:703
+#: src/dialogs.c:705
 msgid "Read"
 msgstr "Read"
 
-#: src/dialogs.c:703
+#: src/dialogs.c:705
 msgid "Write"
 msgstr "Inscribe"
 
-#: src/dialogs.c:704
+#: src/dialogs.c:706
 msgid "Group"
 msgstr "Circle"
 
-#: src/dialogs.c:704
+#: src/dialogs.c:706
 msgid "Others"
 msgstr "Strangers"
 
-#: src/dialogs.c:725
+#: src/dialogs.c:727
 msgid "A dash: some have it, some don't. A click sets it for all of them."
 msgstr ""
 "A dash: some possess it, some do not. One click and all shall be alike."
 
-#: src/dialogs.c:726
+#: src/dialogs.c:728
 msgid "Not all of them are yours: read only."
 msgstr "Not all of them answer to you: look, but touch not."
 
-#: src/dialogs.c:731 src/preview.c:1782
+#: src/dialogs.c:733 src/preview.c:1786
 msgid "Permissions"
 msgstr "Who may"
 
-#: src/dialogs.c:820
+#: src/dialogs.c:840
 msgid "Couldn't save the settings"
 msgstr "The settings would not be inscribed"
 
-#: src/dialogs.c:865
+#: src/dialogs.c:885
 msgid "Add a language file"
 msgstr "Bestow a new tongue"
 
-#: src/dialogs.c:866 src/git.c:467
+#: src/dialogs.c:886 src/git.c:475
 msgid "Add"
 msgstr "Bestow"
 
-#: src/dialogs.c:868
+#: src/dialogs.c:888
 msgid "Language files (.po, .mo)"
 msgstr "Tongue scrolls (.po, .mo)"
 
-#: src/dialogs.c:886
+#: src/dialogs.c:906
 #, c-format
 msgid "Couldn't add “%s”"
 msgstr "“%s” could not be bestowed"
 
-#: src/dialogs.c:941
+#: src/dialogs.c:961
 msgid "video frames, music covers, AVIF and HEIC pictures"
 msgstr "frames of moving pictures, music covers, AVIF and HEIC paintings"
 
-#: src/dialogs.c:942
+#: src/dialogs.c:962
 msgid "videos and music show their icon, AVIF/HEIC too"
 msgstr "moving pictures and music bear only their sigil, AVIF/HEIC too"
 
-#: src/dialogs.c:942
+#: src/dialogs.c:962
 msgid "ffmpeg (Slackware: l/ffmpeg)"
 msgstr "ffmpeg (in Slackware: l/ffmpeg)"
 
-#: src/dialogs.c:943
+#: src/dialogs.c:963
 msgid "the first page of PDFs"
 msgstr "the first page of PDF tomes"
 
-#: src/dialogs.c:944
+#: src/dialogs.c:964
 msgid "PDFs show their icon"
 msgstr "PDF tomes bear only their sigil"
 
-#: src/dialogs.c:944
+#: src/dialogs.c:964
 msgid "poppler (Debian/Ubuntu: poppler-utils)"
 msgstr "poppler (Debian/Ubuntu: poppler-utils)"
 
-#: src/dialogs.c:945
+#: src/dialogs.c:965
 msgid "“Open as root”"
 msgstr "“Open as the High Sorcerer”"
 
-#: src/dialogs.c:946
+#: src/dialogs.c:966
 msgid "no root window"
 msgstr "no window of the High Sorcerer"
 
-#: src/dialogs.c:946
+#: src/dialogs.c:966
 msgid "polkit, plus an authentication agent"
 msgstr "polkit, and a guardian spirit to ask for the password"
 
-#: src/dialogs.c:947
+#: src/dialogs.c:967
 msgid "the pictures saved in Blender (.blend) files"
 msgstr "the paintings hidden inside Blender (.blend) files"
 
-#: src/dialogs.c:948
+#: src/dialogs.c:968
 msgid ".blend files show their icon"
 msgstr ".blend files bear only their sigil"
 
-#: src/dialogs.c:948
+#: src/dialogs.c:968
 msgid "Blender (it comes with it; also found in /opt/blender*)"
 msgstr "Blender (it carries one inside; also sought in /opt/blender*)"
 
-#: src/dialogs.c:949
+#: src/dialogs.c:969
 msgid "Git actions in the right-click menu (inside a repository)"
-msgstr ""
+msgstr "Git rites in the right-click menu (within a repository)"
 
-#: src/dialogs.c:950
+#: src/dialogs.c:970
 msgid "no Git actions"
-msgstr ""
+msgstr "no Git rites"
 
-#: src/dialogs.c:950
+#: src/dialogs.c:970
 msgid "git"
-msgstr ""
+msgstr "git"
 
-#: src/dialogs.c:971
+#: src/dialogs.c:991
 #, c-format
 msgid ""
 "✗ not installed: %s.\n"
@@ -404,25 +410,25 @@ msgstr ""
 "<small>Summon %s\n"
 "for %s.</small>"
 
-#: src/dialogs.c:989
+#: src/dialogs.c:1009
 #, c-format
 msgid "%s in %u thumbnail (%u deleted)"
 msgid_plural "%s in %u thumbnails (%u deleted)"
 msgstr[0] "%s in %u little painting (%u burned)"
 msgstr[1] "%s in %u little paintings (%u burned)"
 
-#: src/dialogs.c:991
+#: src/dialogs.c:1011
 #, c-format
 msgid "%s in %u thumbnail"
 msgid_plural "%s in %u thumbnails"
 msgstr[0] "%s in %u little painting"
 msgstr[1] "%s in %u little paintings"
 
-#: src/dialogs.c:1001
+#: src/dialogs.c:1021
 msgid "Clear the thumbnail cache?"
 msgstr "Burn the gallery of little paintings?"
 
-#: src/dialogs.c:1002
+#: src/dialogs.c:1022
 msgid ""
 "All thumbnails in ~/.cache/thumbnails are deleted. Thunar and file dialogs "
 "use them too; everything is made again when it's needed."
@@ -430,48 +436,48 @@ msgstr ""
 "Every painting in ~/.cache/thumbnails is thrown into the fire. Thunar and "
 "the file dialogs gaze upon them too; all shall be painted anew when needed."
 
-#: src/dialogs.c:1003
+#: src/dialogs.c:1023
 msgid "Clear"
 msgstr "Burn them"
 
-#: src/dialogs.c:1005
+#: src/dialogs.c:1025
 msgid "clearing…"
 msgstr "burning…"
 
-#: src/dialogs.c:1040
+#: src/dialogs.c:1060
 msgid "None. Right-click a folder → Sort … to give it its own order."
 msgstr "None yet. Right-click a shelf → Order … to bend it to thy will."
 
-#: src/dialogs.c:1056 src/window.c:1874
+#: src/dialogs.c:1076 src/window.c:2051
 msgid "Name"
 msgstr "Name"
 
-#: src/dialogs.c:1057
+#: src/dialogs.c:1077
 msgid "Date (newest first)"
 msgstr "Date (freshest first)"
 
-#: src/dialogs.c:1058 src/window.c:1874
+#: src/dialogs.c:1078 src/window.c:2051
 msgid "Size (largest first)"
 msgstr "Girth (mightiest first)"
 
-#: src/dialogs.c:1059 src/preview.c:1755 src/window.c:1875
+#: src/dialogs.c:1079 src/preview.c:1759 src/window.c:2052
 msgid "Type"
 msgstr "Kind"
 
-#: src/dialogs.c:1061 src/window.c:1887
+#: src/dialogs.c:1081 src/window.c:2064
 msgid "Reversed"
 msgstr "Turned upon its head"
 
-#: src/dialogs.c:1115
+#: src/dialogs.c:1135
 msgid ""
 "None. When millerX asks before running something, “Trusted” adds it here."
-msgstr ""
+msgstr "None. When millerX asks ere casting something, “Trusted” adds it here."
 
-#: src/dialogs.c:1129
+#: src/dialogs.c:1149
 msgid "Not trusted any more: it asks again"
-msgstr ""
+msgstr "No longer trusted: it shall ask again"
 
-#: src/dialogs.c:1191
+#: src/dialogs.c:1211
 #, c-format
 msgid ""
 "%s goes into ~/.config/gtk-3.0/gtk.css, in a block marked as millerX's; the "
@@ -482,7 +488,7 @@ msgstr ""
 "millerX's seal; the rest of that scroll stays untouched. GTK 3 programs "
 "behold it the next time they awaken. Thou mayest unweave it here again."
 
-#: src/dialogs.c:1195
+#: src/dialogs.c:1215
 msgid ""
 "millerX's block is taken out of ~/.config/gtk-3.0/gtk.css; the rest of that "
 "file stays. GTK 3 programs use the theme's colour again the next time they "
@@ -492,111 +498,116 @@ msgstr ""
 "scroll remains. GTK 3 programs return to the theme's hue when next they "
 "awaken."
 
-#: src/dialogs.c:1198
+#: src/dialogs.c:1218
 msgid "Use this highlight in all GTK programs?"
 msgstr "Bestow this glow upon all GTK programs?"
 
-#: src/dialogs.c:1198
+#: src/dialogs.c:1218
 msgid "Remove it from all GTK programs?"
 msgstr "Take it from all GTK programs?"
 
-#: src/dialogs.c:1199
+#: src/dialogs.c:1219
 msgid "Use it"
 msgstr "Bestow it"
 
-#: src/dialogs.c:1199
+#: src/dialogs.c:1219
 msgid "Remove"
 msgstr "Take it away"
 
-#: src/dialogs.c:1202
+#: src/dialogs.c:1222
 msgid "Couldn't write ~/.config/gtk-3.0/gtk.css"
 msgstr "The scroll ~/.config/gtk-3.0/gtk.css refused my quill"
 
-#: src/dialogs.c:1212
+#: src/dialogs.c:1242
 msgid "millerX settings"
 msgstr "The grimoire of millerX"
 
-#: src/dialogs.c:1223
+#: src/dialogs.c:1253
 msgid "Look"
 msgstr "Appearance"
 
-#: src/dialogs.c:1230 src/dialogs.c:1360
+#. TRANSLATORS: a tab of the settings: how millerX behaves (clicks and drags, updates)
+#: src/dialogs.c:1261
+msgid "Unleash"
+msgstr "Unleash"
+
+#: src/dialogs.c:1262 src/dialogs.c:1395
 msgid "Thumbnails"
 msgstr "Little paintings"
 
-#: src/dialogs.c:1231
+#: src/dialogs.c:1263
 msgid "Folders"
 msgstr "Shelves"
 
-#: src/dialogs.c:1232
+#: src/dialogs.c:1264
 msgid "Programs"
-msgstr ""
+msgstr "Programs"
 
-#: src/dialogs.c:1233
+#: src/dialogs.c:1265
 msgid "Tools"
-msgstr ""
+msgstr "Tools"
 
-#: src/dialogs.c:1241
+#: src/dialogs.c:1278
 msgid "Column dividers"
 msgstr "Walls between the columns"
 
-#: src/dialogs.c:1242
+#: src/dialogs.c:1279
 msgid "Follow the theme (20 % lighter / darker)"
 msgstr "Follow the theme (20 % brighter / darker)"
 
-#: src/dialogs.c:1243 src/dialogs.c:1271
+#: src/dialogs.c:1280 src/dialogs.c:1308
 msgid "Own colour"
 msgstr "A hue of mine own"
 
-#: src/dialogs.c:1260
+#: src/dialogs.c:1297
 msgid "Colour"
 msgstr "Hue"
 
-#: src/dialogs.c:1263
+#: src/dialogs.c:1300
 msgid "Width (px)"
 msgstr "Thickness (px)"
 
-#: src/dialogs.c:1265
+#: src/dialogs.c:1302
 msgid "Solid"
 msgstr "Solid as stone"
 
-#: src/dialogs.c:1266
+#: src/dialogs.c:1303
 msgid "Fading at the ends"
 msgstr "Fading into the mist"
 
-#: src/dialogs.c:1268
+#: src/dialogs.c:1305
 msgid "Style"
 msgstr "Manner"
 
-#: src/dialogs.c:1269
+#: src/dialogs.c:1306
 msgid "Highlight colour"
 msgstr "The glow of the chosen"
 
-#: src/dialogs.c:1270
+#: src/dialogs.c:1307
 msgid "Follow the theme"
 msgstr "Follow the theme"
 
-#: src/dialogs.c:1287 src/window.c:2369
+#: src/dialogs.c:1324 src/window.c:2611
 msgid "millerX"
 msgstr "millerX"
 
-#: src/dialogs.c:1288
+#: src/dialogs.c:1325
 msgid "Use for all GTK programs…"
 msgstr "Bestow upon all GTK programs…"
 
-#: src/dialogs.c:1289
+#: src/dialogs.c:1326
 msgid "Remove from all"
 msgstr "Take from all"
 
-#: src/dialogs.c:1295 src/dialogs.c:1310
+#: src/dialogs.c:1332 src/dialogs.c:1347
 msgid "System"
 msgstr "The whole realm"
 
-#: src/dialogs.c:1297
+#: src/dialogs.c:1334
 msgid "Browsing"
 msgstr "Wandering"
 
-#: src/dialogs.c:1300
+#: src/dialogs.c:1337
 msgid ""
 "Where new columns start. A column you drag keeps its own width; double-click "
 "its divider to bring it back to this one."
@@ -604,40 +615,32 @@ msgstr ""
 "Where new columns are born. A column thou hast dragged keeps its own width; "
 "double-click its wall to restore it to this one."
 
-#: src/dialogs.c:1302
+#: src/dialogs.c:1339
 msgid "Column width (px)"
 msgstr "Column width (px)"
 
-#: src/dialogs.c:1303
+#: src/dialogs.c:1340
 msgid "Folders first"
 msgstr "Shelves first"
 
-#: src/dialogs.c:1305
+#: src/dialogs.c:1342
 msgid "Sort by name"
 msgstr "In order of name"
 
-#: src/dialogs.c:1306
+#: src/dialogs.c:1343
 msgid "Show hidden files when millerX starts"
 msgstr "Reveal hidden scrolls when millerX awakens"
 
-#: src/dialogs.c:1308
+#: src/dialogs.c:1345
 msgid "Hidden files"
 msgstr "Hidden scrolls"
 
-#: src/dialogs.c:1311
+#: src/dialogs.c:1348
 msgid "English"
 msgstr "The Common Tongue"
 
-#: src/dialogs.c:1312
-msgid "Wizard (English, of a sort)"
-msgstr "The Tongue of Wizards"
-
-#: src/dialogs.c:1313
-msgid "Wienerisch (Viennese slang)"
-msgstr "The Tongue of Vienna (Viennese slang)"
-
 #. its file is gone
-#: src/dialogs.c:1325
+#: src/dialogs.c:1360
 msgid ""
 "System: the language your computer is set to (English where there is no "
 "translation). Takes effect the next time millerX starts."
@@ -645,11 +648,11 @@ msgstr ""
 "System: the tongue thy machine was taught (the Common Tongue where no "
 "translation exists). It takes hold when millerX next awakens."
 
-#: src/dialogs.c:1330
+#: src/dialogs.c:1365
 msgid "Your own…"
 msgstr "Thine own tongue…"
 
-#: src/dialogs.c:1331
+#: src/dialogs.c:1366
 #, c-format
 msgid ""
 "Add a language file (.po or .mo), for example one from millerX's extras on "
@@ -660,48 +663,48 @@ msgstr ""
 "on GitHub. To conjure thine own, copy %s and fill in the msgstr lines; lines "
 "left empty stay plain English."
 
-#: src/dialogs.c:1339 src/dialogs.c:1341
+#: src/dialogs.c:1374 src/dialogs.c:1376
 msgid "Language"
 msgstr "Tongue"
 
-#: src/dialogs.c:1345
+#: src/dialogs.c:1380
 msgid "Takes effect after a restart."
 msgstr "The spell takes hold once millerX is reborn."
 
-#: src/dialogs.c:1347
+#: src/dialogs.c:1382 src/window.c:123
 msgid "Restart now"
 msgstr "Be reborn now"
 
-#: src/dialogs.c:1352
+#: src/dialogs.c:1387
 msgid "Preview"
 msgstr "The scrying glass"
 
-#: src/dialogs.c:1355
+#: src/dialogs.c:1390
 msgid "Minimum width (px)"
 msgstr "Narrowest it may be (px)"
 
 #. it takes the rest of the window
-#: src/dialogs.c:1356
+#: src/dialogs.c:1391
 msgid "Show names under thumbnails"
 msgstr "Inscribe names beneath the paintings"
 
-#: src/dialogs.c:1358
+#: src/dialogs.c:1393
 msgid "Gallery"
 msgstr "Gallery"
 
-#: src/dialogs.c:1362
+#: src/dialogs.c:1397
 msgid "Always"
 msgstr "Always"
 
-#: src/dialogs.c:1363
+#: src/dialogs.c:1398
 msgid "Not in network folders"
 msgstr "Not on far-off network shelves"
 
-#: src/dialogs.c:1364
+#: src/dialogs.c:1399
 msgid "Never (plain icons)"
 msgstr "Never (bare sigils)"
 
-#: src/dialogs.c:1367
+#: src/dialogs.c:1402
 msgid ""
 "Pictures in the gallery under a folder. A file you click is always shown "
 "big. Network folders (NFS, Samba, sshfs) can be slow with them."
@@ -709,27 +712,27 @@ msgstr ""
 "Paintings in the gallery beneath a shelf. A scroll thou clickest is always "
 "shown large. Network shelves (NFS, Samba, sshfs) may be sluggish with them."
 
-#: src/dialogs.c:1369
+#: src/dialogs.c:1404 src/places.c:976
 msgid "Show"
 msgstr "Show"
 
-#: src/dialogs.c:1371
+#: src/dialogs.c:1406
 msgid "Tiny (about 64 px)"
 msgstr "Tiny (some 64 px)"
 
-#: src/dialogs.c:1372
+#: src/dialogs.c:1407
 msgid "Small (about 100 px)"
 msgstr "Small (some 100 px)"
 
-#: src/dialogs.c:1373
+#: src/dialogs.c:1408
 msgid "Medium (about 200 px)"
 msgstr "Middling (some 200 px)"
 
-#: src/dialogs.c:1374
+#: src/dialogs.c:1409
 msgid "Large (about 400 px)"
 msgstr "Grand (some 400 px)"
 
-#: src/dialogs.c:1378
+#: src/dialogs.c:1413
 msgid ""
 "How big the gallery's pictures are. Large ones are made again the first time "
 "(bigger thumbnails, a bigger cache); a wide pane gets more of them per row, "
@@ -739,59 +742,59 @@ msgstr ""
 "first time (bigger paintings, a bigger hoard); a wide glass holds more of "
 "them in a row, not bigger ones."
 
-#: src/dialogs.c:1382
+#: src/dialogs.c:1417
 msgid "Cache (shared with Thunar)"
 msgstr "Hoard of paintings (shared with Thunar)"
 
-#: src/dialogs.c:1383
+#: src/dialogs.c:1418
 msgid "measuring…"
 msgstr "weighing the hoard…"
 
-#: src/dialogs.c:1385
+#: src/dialogs.c:1420
 msgid "Clear…"
 msgstr "Burn…"
 
-#: src/dialogs.c:1389
+#: src/dialogs.c:1424
 msgid "Now"
 msgstr "Now"
 
-#: src/dialogs.c:1392
+#: src/dialogs.c:1427
 msgid "Keep at most (MB)"
 msgstr "Hoard no more than (MB)"
 
-#: src/dialogs.c:1395
+#: src/dialogs.c:1430
 msgid "Forget unused after (days)"
 msgstr "Forget the unloved after (days)"
 
-#: src/dialogs.c:1396
+#: src/dialogs.c:1431
 msgid "Once a day when millerX starts"
 msgstr "Sweep once a day when millerX awakens"
 
-#: src/dialogs.c:1398
+#: src/dialogs.c:1433
 msgid "Clean up"
 msgstr "Sweeping"
 
-#: src/dialogs.c:1400
+#: src/dialogs.c:1435
 msgid "Optional helpers (millerX works without them; untick to not use one)"
 msgstr "Familiars (millerX needs them not; untick to dismiss one)"
 
-#: src/dialogs.c:1403
+#: src/dialogs.c:1438
 msgid "Folders sorted their own way (all others: by name)"
 msgstr "Shelves ordered in their own way (all others: by name)"
 
-#: src/dialogs.c:1413
+#: src/dialogs.c:1448
 msgid "Recognise files"
 msgstr "Unmasking curiosities"
 
-#: src/dialogs.c:1415
+#: src/dialogs.c:1450
 msgid "By name, like other file managers"
 msgstr "By name, as other shelf-keepers do"
 
-#: src/dialogs.c:1416
+#: src/dialogs.c:1451
 msgid "By content, when you open a file"
 msgstr "By what lies within, when you open a curiosity"
 
-#: src/dialogs.c:1419
+#: src/dialogs.c:1454
 msgid ""
 "Other file managers go by the name: a “holiday.jpg” that is really a program "
 "shows as a picture and opens in the picture viewer. By content, millerX also "
@@ -809,31 +812,35 @@ msgstr ""
 "opens it. The faces on the shelves stay by name. No ward against curses: it "
 "unmasks curiosities in disguise, not every trick."
 
-#: src/dialogs.c:1424
+#: src/dialogs.c:1459
 msgid "Recognise"
 msgstr "Unmask"
 
-#: src/dialogs.c:1425 src/dialogs.c:1432 src/window.c:775 src/window.c:816
-#: src/window.c:867
+#: src/dialogs.c:1460 src/dialogs.c:1467 src/window.c:903 src/window.c:944
+#: src/window.c:995
 msgid "Run"
 msgstr "Cast"
 
-#: src/dialogs.c:1426
+#: src/dialogs.c:1461
 msgid "Ask before running programs, scripts and launchers"
-msgstr ""
+msgstr "Ask ere casting programs, scripts and launchers"
 
-#: src/dialogs.c:1429
+#: src/dialogs.c:1464
 msgid ""
 "On: a double-click on a program, a script or a launcher (.desktop) says what "
 "it is and asks first; what you trusted runs at once. Off: everything runs at "
 "once, without a question, also a “holiday.jpg” that is really a program."
 msgstr ""
+"On: a double-click on a program, a script or a launcher (.desktop) declares "
+"what it is and asks first; what thou trustest is cast at once. Off: all is "
+"cast at once, unquestioned, even a “holiday.jpg” that is truly a program in "
+"disguise."
 
-#: src/dialogs.c:1433
+#: src/dialogs.c:1468
 msgid "Trust system programs (owned by root)"
-msgstr ""
+msgstr "Trust the realm’s programs (owned by root)"
 
-#: src/dialogs.c:1436
+#: src/dialogs.c:1471
 msgid ""
 "On: what your distribution installed runs without asking, also after "
 "updates: a program, script or launcher that belongs to root, in folders that "
@@ -843,16 +850,24 @@ msgid ""
 "sticks) still ask. Off: those ask too, and “Trusted” remembers them while "
 "they stay the same file."
 msgstr ""
+"On: what thy distribution installed is cast without asking, also after "
+"updates: a program, script or launcher that belongs to root, on shelves that "
+"belong to root, which only root may alter (/usr, /opt…), on Linux’s own disk "
+"file systems. Whoever can alter those already rules the machine, so asking "
+"guards nothing there. Thine own files (thy home, downloads, USB sticks) "
+"still ask. Off: those ask too, and “Trusted” remembers them while they "
+"remain the same file."
 
-#: src/dialogs.c:1444
+#: src/dialogs.c:1479
 msgid "Trusted (they run without asking while they stay the same file):"
 msgstr ""
+"Trusted (they are cast without asking while they remain the same file):"
 
-#: src/dialogs.c:1450 src/dialogs.c:1710 src/window.c:2035 src/window.c:2097
+#: src/dialogs.c:1485 src/dialogs.c:1781 src/window.c:2212 src/window.c:2274
 msgid "Compare"
 msgstr "Compare"
 
-#: src/dialogs.c:1453
+#: src/dialogs.c:1488
 msgid ""
 "Two files selected → Compare. \"auto\": meld, kdiff3, kompare or diffuse, "
 "whichever is there; none: the differences as text. Or your own command (the "
@@ -862,25 +877,27 @@ msgstr ""
 "whichever dwells here; none: the differences as plain runes. Or thine own "
 "incantation (the two scrolls go at its end)."
 
-#: src/dialogs.c:1456
+#: src/dialogs.c:1491
 msgid "Compare with"
 msgstr "Compare with"
 
-#: src/dialogs.c:1458
+#: src/dialogs.c:1493
 msgid ""
 "Tools are part of millerX, not something added from outside. Each is off "
 "until you switch it on."
 msgstr ""
+"Tools are part of millerX, not something summoned from outside. Each "
+"slumbers until thou wakest it."
 
-#: src/dialogs.c:1464 src/git.c:471
+#: src/dialogs.c:1499 src/git.c:479
 msgid "Git"
-msgstr ""
+msgstr "Git"
 
-#: src/dialogs.c:1467
+#: src/dialogs.c:1502
 msgid "Colour file names by their Git state"
-msgstr ""
+msgstr "Colour file names by their Git state"
 
-#: src/dialogs.c:1471
+#: src/dialogs.c:1506
 msgid ""
 "Inside a repository: green for new files, red for changed ones; a folder "
 "shows what's in it. millerX asks git about the folder you look at, and again "
@@ -888,149 +905,222 @@ msgid ""
 "very big ones. A repository whose own settings could make git run programs "
 "(filters, includes) stays uncoloured."
 msgstr ""
+"Within a repository: green for new files, red for altered ones; a shelf "
+"shows what lies on it. millerX asks git about the shelf thou lookest at, and "
+"again a moment after something changes. Swift in small repositories, "
+"noticeable in very great ones. A repository whose own settings could make "
+"git cast programs (filters, includes) stays uncoloured."
 
-#: src/dialogs.c:1520
+#: src/dialogs.c:1513
+msgid "Devices"
+msgstr "Devices"
+
+#: src/dialogs.c:1514
+msgid "Automount: a stick plugged in mounts itself and opens a window"
+msgstr "Automount: a stick plugged in mounts itself and opens a window"
+
+#: src/dialogs.c:1517
+msgid ""
+"Off: millerX only tells you what was plugged in (its name, device, file "
+"system and size), with a button to mount it; you see where it was mounted, "
+"and “Safe to remove” in the Computer column writes out what is left, "
+"unmounts it and switches it off. On: sticks, cards and discs mount by "
+"themselves and open in a new window. Encrypted ones always wait for you."
+msgstr ""
+"Off: millerX only tells thee what was plugged in (its name, device, file "
+"system and size), with a button to mount it; thou seest where it was "
+"mounted, and “Safe to remove” in the Computer column writes out what "
+"remains, unmounts it and puts it to sleep. On: sticks, cards and discs mount "
+"themselves and open in a new window. Encrypted ones always await thee."
+
+#: src/dialogs.c:1527
+msgid "Clicks and drags"
+msgstr "Clicks and drags"
+
+#: src/dialogs.c:1529
+msgid "Classic: right-click selects"
+msgstr "Classic: right-click selects"
+
+#: src/dialogs.c:1530
+msgid "Unleashed: right-click and drag only hold"
+msgstr "Unleashed: right-click and drag only hold"
+
+#: src/dialogs.c:1533
+msgid ""
+"Classic: a right-click selects what it is on (and opens a folder); a drag "
+"carries the selection. Also the way for touch screens. Unleashed: a right-"
+"click on something not selected only holds it (bold, underlined): its menu "
+"acts on it and the columns stay where they are. A drag carries what you "
+"picked up without selecting it, and a folder held still under a drag opens, "
+"so you can go down and drop inside."
+msgstr ""
+"Classic: a right-click selects what it is on (and opens a shelf); a drag "
+"carries the selection. Also the way for touch screens. Unleashed: a right-"
+"click on something not selected only holds it (bold, underlined): its menu "
+"acts upon it and the columns stay where they are. A drag carries what thou "
+"hast picked up without selecting it, and a shelf held still under a drag "
+"opens, so thou canst descend and drop within."
+
+#: src/dialogs.c:1539
+msgid "Updates"
+msgstr "Updates"
+
+#: src/dialogs.c:1540
+msgid "Offer a restart when millerX was updated"
+msgstr "Offer a restart when millerX was updated"
+
+#: src/dialogs.c:1543
+msgid ""
+"After a package upgrade the running millerX is still the old one. On: a bar "
+"says so, with “Restart now”, and your windows come back where they were. "
+"Off: no bar; the new version starts the next time you start millerX."
+msgstr ""
+"After a package upgrade the running millerX is still the old one. On: a bar "
+"proclaims it, with “Restart now”, and thy windows return where they were. "
+"Off: no bar; the new version awakens the next time thou startest millerX."
+
+#: src/dialogs.c:1591
 msgid "Files in Miller columns, from / to where you are."
 msgstr ""
 "Scrolls in Miller columns, from the root of the world to where thou standest."
 
-#: src/dialogs.c:1607
+#: src/dialogs.c:1678
 msgid "✗ matches none of them"
 msgstr "✗ it matches none of them, beware"
 
-#: src/dialogs.c:1610
+#: src/dialogs.c:1681
 #, c-format
 msgid "✓ matches %s"
 msgstr "✓ it matches %s, the omens are good"
 
-#: src/dialogs.c:1614
+#: src/dialogs.c:1685
 msgid "…when the file is read"
 msgstr "…once the scroll is read"
 
-#: src/dialogs.c:1637
+#: src/dialogs.c:1708
 #, c-format
 msgid "✗ couldn't read the file: %s"
 msgstr "✗ the scroll could not be read: %s"
 
-#: src/dialogs.c:1680
+#: src/dialogs.c:1751
 #, c-format
 msgid "Checksums: %s"
 msgstr "Runes of %s"
 
-#: src/dialogs.c:1683
+#: src/dialogs.c:1754
 msgid "_Close"
 msgstr "_Close"
 
-#: src/dialogs.c:1695
+#: src/dialogs.c:1766
 msgid "reading…"
 msgstr "reading the runes…"
 
-#: src/dialogs.c:1703 src/window.c:2006 src/window.c:2087
+#: src/dialogs.c:1774 src/window.c:2183 src/window.c:2264 src/window.c:2311
 msgid "Copy"
 msgstr "Copy"
 
-#: src/dialogs.c:1713
+#: src/dialogs.c:1784
 msgid "paste the checksum you were given"
 msgstr "paste the runes thou wert given"
 
 #. git says why: no name set, a hook said no, nothing to commit …
-#: src/git.c:109 src/git.c:264 src/git.c:290 src/git.c:338
+#: src/git.c:117 src/git.c:272 src/git.c:298 src/git.c:346
 msgid "git didn't say why."
-msgstr ""
+msgstr "git did not say why."
 
-#: src/git.c:171
+#: src/git.c:179
 msgid "Nothing to commit: no changes in this repository."
-msgstr ""
+msgstr "Nothing to commit: no changes in this repository."
 
-#: src/git.c:181 src/git.c:183
+#: src/git.c:189 src/git.c:191
 msgid "Commit"
-msgstr ""
+msgstr "Commit"
 
-#: src/git.c:188
+#: src/git.c:196
 #, c-format
 msgid "<b>Commit to “%s”</b> (branch %s)"
-msgstr ""
+msgstr "<b>Commit to “%s”</b> (branch %s)"
 
-#: src/git.c:189
+#: src/git.c:197
 #, c-format
 msgid "<b>Commit to “%s”</b>"
-msgstr ""
+msgstr "<b>Commit to “%s”</b>"
 
-#: src/git.c:195
+#: src/git.c:203
 msgid ""
 "The first line is the title; a blank line, then the details if you like."
 msgstr ""
+"The first line is the title; a blank line, then the details if thou wilt."
 
-#: src/git.c:208
+#: src/git.c:216
 msgid "Goes in:"
-msgstr ""
+msgstr "Goes in:"
 
-#: src/git.c:208
+#: src/git.c:216
 msgid "Nothing added yet."
-msgstr ""
+msgstr "Nothing added yet."
 
-#: src/git.c:227
+#: src/git.c:235
 #, c-format
 msgid "Also add the other changed file (%d)"
 msgid_plural "Also add the other changed files (%d)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Also add the other changed file (%d)"
+msgstr[1] "Also add the other changed files (%d)"
 
-#: src/git.c:231
+#: src/git.c:239
 msgid ""
 "Changed, new and deleted files that aren't added yet go in too (git add -A). "
 "Files your .gitignore names stay out."
 msgstr ""
+"Changed, new and deleted files not yet added go in too (git add -A). Files "
+"thy .gitignore names stay out."
 
-#: src/git.c:264
-#, fuzzy
+#: src/git.c:272
 msgid "Couldn't add the changed files"
-msgstr "The scroll would not be written"
+msgstr "Could not add the changed files"
 
-#: src/git.c:277 src/git.c:291
-#, fuzzy
+#: src/git.c:285 src/git.c:299
 msgid "Couldn't commit"
-msgstr "The comparison failed"
+msgstr "Could not commit"
 
-#: src/git.c:277
-#, fuzzy
+#: src/git.c:285
 msgid "The message couldn't be written to a temporary file."
-msgstr "No scratch parchment could be conjured."
+msgstr "The message could not be written to a temporary scroll."
 
-#: src/git.c:286
-#, fuzzy, c-format
+#: src/git.c:294
+#, c-format
 msgid "Committed: %s"
-msgstr "Awakened: %s"
+msgstr "Committed: %s"
 
-#: src/git.c:338 src/git.c:357
-#, fuzzy
+#: src/git.c:346 src/git.c:365
 msgid "Couldn't revert"
-msgstr "The name would not change"
+msgstr "Could not revert"
 
-#: src/git.c:361
+#: src/git.c:369
 msgid "Reverted to the last commit"
-msgstr ""
+msgstr "Reverted to the last commit"
 
-#: src/git.c:393
-#, fuzzy
+#: src/git.c:401
 msgid "Couldn't add to Git"
-msgstr "The incantation failed"
+msgstr "Could not add to Git"
 
-#: src/git.c:394
-#, fuzzy, c-format
+#: src/git.c:402
+#, c-format
 msgid "Added to Git: %u item"
 msgid_plural "Added to Git: %u items"
-msgstr[0] "Secrets of %u thing"
-msgstr[1] "Secrets of %u things"
+msgstr[0] "Added to Git: %u item"
+msgstr[1] "Added to Git: %u items"
 
-#: src/git.c:404
+#: src/git.c:412
 #, c-format
 msgid ""
 "Your changes to “%s” are thrown away: Git puts back the last committed "
 "version. This can't be undone."
 msgstr ""
+"Thy changes to “%s” are cast away: Git restores the last committed version. "
+"This cannot be undone."
 
-#: src/git.c:406
+#: src/git.c:414
 #, c-format
 msgid ""
 "Your changes to %u item are thrown away: Git puts back the last committed "
@@ -1039,106 +1129,159 @@ msgid_plural ""
 "Your changes to %u items are thrown away: Git puts back the last committed "
 "version. This can't be undone."
 msgstr[0] ""
+"Thy changes to %u item are cast away: Git restores the last committed "
+"version. This cannot be undone."
 msgstr[1] ""
+"Thy changes to %u items are cast away: Git restores the last committed "
+"version. This cannot be undone."
 
-#: src/git.c:411
+#: src/git.c:419
 msgid ""
 "A file that was only added, never committed, stays as it is: it is just "
 "taken out of Git again."
 msgstr ""
+"A file that was only added, never committed, remains as it is: it is merely "
+"taken out of Git again."
 
-#: src/git.c:413
+#: src/git.c:421
 msgid "Revert to the last commit?"
-msgstr ""
+msgstr "Revert to the last commit?"
 
-#: src/git.c:413
-#, fuzzy
+#: src/git.c:421
 msgid "Revert"
-msgstr "Turned upon its head"
+msgstr "Revert"
 
-#: src/git.c:463
+#: src/git.c:471
 msgid "Status"
-msgstr ""
+msgstr "Status"
 
-#: src/git.c:464
+#: src/git.c:472
 msgid "Log"
-msgstr ""
+msgstr "Chronicle"
 
-#: src/git.c:465
+#: src/git.c:473
 msgid "Diff"
-msgstr ""
+msgstr "Diff"
 
-#: src/git.c:468
+#: src/git.c:476
 msgid "Commit…"
-msgstr ""
+msgstr "Commit…"
 
-#: src/git.c:470
+#: src/git.c:478
 msgid "Revert…"
-msgstr ""
+msgstr "Revert…"
 
-#: src/job.c:87
+#: src/job.c:98
 #, c-format
 msgid "Done with %u error(s)"
 msgstr "Done, with %u misfortune(s)"
 
-#: src/job.c:91
+#: src/job.c:102
 msgid "Some items failed"
 msgstr "Some things resisted"
 
-#: src/job.c:94
+#: src/job.c:105
 msgid "Cancelled"
 msgstr "Abandoned"
 
-#: src/job.c:98
+#: src/job.c:109
 #, c-format
 msgid "Packed %u item into %s"
 msgid_plural "Packed %u items into %s"
 msgstr[0] "Bound %u thing into %s"
 msgstr[1] "Bound %u things into %s"
 
-#: src/job.c:101
+#: src/job.c:112
 #, c-format
 msgid "Extracted %u archive"
 msgid_plural "Extracted %u archives"
 msgstr[0] "Unbound %u spellbook"
 msgstr[1] "Unbound %u spellbooks"
 
-#: src/job.c:106
+#: src/job.c:117
 #, c-format
 msgid "Moved %u item to %s"
 msgid_plural "Moved %u items to %s"
 msgstr[0] "Teleported %u thing to %s"
 msgstr[1] "Teleported %u things to %s"
 
-#: src/job.c:108
+#: src/job.c:119
 #, c-format
 msgid "Copied %u item to %s"
 msgid_plural "Copied %u items to %s"
 msgstr[0] "Duplicated %u thing into %s by arcane means"
 msgstr[1] "Duplicated %u things into %s by arcane means"
 
-#: src/job.c:164
+#: src/job.c:189
+msgid "Counting what to copy …"
+msgstr "Counting what to copy …"
+
+#. TRANSLATORS: "Copying name (2/5) · 1.2 GB of 4.0 GB"
+#: src/job.c:216
+#, c-format
+msgid "%s · %s of %s"
+msgstr "%s · %s of %s"
+
+#: src/job.c:255
 #, c-format
 msgid ""
 "root may not read it: it is on a mount that only its own user may open "
 "(sshfs, a phone, a network share). Copy it in a normal millerX window."
 msgstr ""
+"root may not read it: it lies on a mount only its own user may open (sshfs, "
+"a phone, a network share). Copy it in a common millerX window."
 
-#: src/job.c:243
+#: src/job.c:268
+#, c-format
+msgid ""
+"You may not read it: %s belongs to root. Copy it in a millerX window opened "
+"as root."
+msgstr ""
+"Thou mayst not read it: %s belongs to root. Copy it in a millerX window "
+"opened as root."
+
+#: src/job.c:272
+#, c-format
+msgid "You may not read it: %s is yours, but its permissions shut you out."
+msgstr ""
+"Thou mayst not read it: %s is thine, but its permissions shut thee out."
+
+#: src/job.c:275
+#, c-format
+msgid "You may not read it: %s belongs to %s."
+msgstr "Thou mayst not read it: %s belongs to %s."
+
+#: src/job.c:276
+msgid "another user"
+msgstr "another user"
+
+#: src/job.c:360
 msgid "can't put a folder into itself"
 msgstr "a shelf cannot be placed within itself, that way lies madness"
 
-#: src/job.c:340
+#: src/job.c:458
 msgid "only local files can be extracted"
 msgstr "only spellbooks of this realm can be unbound"
 
-#: src/job.c:371
+#: src/job.c:496
 msgid "the archive is empty"
 msgstr "the spellbook is empty"
 
-#: src/job.c:427
+#: src/job.c:561
 msgid "only local files can be packed"
 msgstr "only scrolls of this realm can be bound"
+
+#: src/job.c:626
+msgid "Extracting"
+msgstr "Unbinding"
+
+#: src/job.c:626
+msgid "Moving"
+msgstr "Moving"
+
+#: src/job.c:627
+msgid "Copying"
+msgstr "Copying"
 
 #: src/mocheck.c:32
 msgid "too many arguments"
@@ -1215,166 +1358,227 @@ msgstr "realm-bound runes, which millerX cannot check"
 msgid "the file is damaged"
 msgstr "the scroll is torn"
 
-#: src/mocheck.c:251
+#: src/mocheck.c:255
 #, c-format
 msgid "the translation of “%s”: %s"
 msgstr "the rendering of “%s”: %s"
 
 #. writes a temp file, then renames
-#: src/places.c:59
+#: src/places.c:62
 msgid "Couldn't save the bookmarks"
 msgstr "The sacred texts would not be inscribed"
 
-#: src/places.c:75
+#: src/places.c:78
 #, c-format
 msgid "Already bookmarked: %s"
 msgstr "Already among the sacred texts: %s"
 
-#: src/places.c:82
+#: src/places.c:85
 #, c-format
 msgid "Bookmarked: %s"
 msgstr "Added to the sacred texts: %s"
 
-#: src/places.c:101
+#: src/places.c:104
 #, c-format
 msgid "Bookmark removed: %s"
 msgstr "Struck from the sacred texts: %s"
 
-#: src/places.c:118 src/window.c:553
+#: src/places.c:121 src/window.c:681
 #, c-format
 msgid "Not found: %s"
 msgstr "Lost to the mists: %s"
 
-#: src/places.c:157 src/places.c:216
+#: src/places.c:160 src/places.c:219
 msgid "No bookmarks yet"
 msgstr "The sacred texts are still blank"
 
-#: src/places.c:223
+#: src/places.c:226
 #, c-format
 msgid "Remove “%s”"
 msgstr "Strike “%s” from the sacred texts"
 
-#: src/places.c:223
+#: src/places.c:226
 #, c-format
 msgid "Bookmark “%s”"
 msgstr "Add “%s” to the sacred texts"
 
-#: src/places.c:235 src/window.c:269
+#: src/places.c:238 src/window.c:397
 msgid "Trash"
 msgstr "The Void"
 
-#: src/places.c:236
+#: src/places.c:239
 msgid "empty"
 msgstr "empty as a vacant tomb"
 
-#: src/places.c:353
+#: src/places.c:370
 msgid "File System"
 msgstr "The Foundation of All"
 
-#: src/places.c:439 src/places.c:774
+#: src/places.c:480 src/places.c:1074
 msgid "Connect to server…"
 msgstr "Reach out to a distant tower…"
 
-#: src/places.c:508
+#: src/places.c:572
 msgid "Not mounted: click to mount it."
 msgstr "Slumbering: click to awaken it."
 
-#: src/places.c:509
+#: src/places.c:573
+msgid "Encrypted: click to unlock it."
+msgstr "Encrypted: click to unseal it."
+
+#: src/places.c:574
 msgid ""
 "sftp://, smb://, ftp://, dav:// … through GVfs. Click to enter an address."
 msgstr ""
 "sftp://, smb://, ftp://, dav:// … through GVfs. Click to whisper an address."
 
-#: src/places.c:529
+#: src/places.c:594
 #, c-format
 msgid "Couldn't connect to %s"
 msgstr "No answer from the tower %s"
 
-#: src/places.c:553
+#: src/places.c:618
 msgid "Connect to server"
 msgstr "Reach out to a distant tower"
 
-#: src/places.c:562
+#: src/places.c:627
 msgid "Not a server address"
 msgstr "That is no tower’s address"
 
-#: src/places.c:562
+#: src/places.c:627
 msgid "Use sftp://, smb://, ftp://, dav:// or nfs:// in front of the server."
 msgstr ""
 "Speak sftp://, smb://, ftp://, dav:// or nfs:// before the tower’s name."
 
-#: src/places.c:564
+#: src/places.c:629
 #, c-format
 msgid "Connecting to %s …"
 msgstr "Reaching out to %s …"
 
-#: src/places.c:642
+#: src/places.c:715 src/places.c:812
 #, c-format
 msgid "Couldn't mount %s"
 msgstr "%s would not awaken"
 
-#: src/places.c:652 src/places.c:793
+#: src/places.c:725 src/places.c:1102
 #, c-format
 msgid "Mounted: %s"
 msgstr "Awakened: %s"
 
-#: src/places.c:667
+#: src/places.c:740 src/places.c:834
 #, c-format
 msgid "Mounting %s …"
 msgstr "Awakening %s …"
 
-#: src/places.c:681
+#: src/places.c:754
 #, c-format
 msgid "Couldn't eject %s"
 msgstr "%s would not be cast out"
 
-#: src/places.c:681
+#: src/places.c:754 src/places.c:843
 #, c-format
 msgid "Couldn't unmount %s"
 msgstr "%s would not be put to sleep"
 
-#: src/places.c:686
+#: src/places.c:759 src/places.c:848
 #, c-format
 msgid "%s: safe to remove"
 msgstr "%s: it may now leave in peace"
 
-#: src/places.c:688
+#: src/places.c:761 src/places.c:848
 #, c-format
 msgid "%s unmounted"
 msgstr "%s sleeps"
 
-#: src/places.c:765 src/window.c:1990
+#: src/places.c:819
+#, c-format
+msgid "Mounted %s at %s"
+msgstr "Mounted %s at %s"
+
+#: src/places.c:843
+#, c-format
+msgid "Couldn't make %s safe to remove"
+msgstr "Could not make %s safe to remove"
+
+#: src/places.c:871
+#, c-format
+msgid "Writing what is left to %s and unmounting …"
+msgstr "Writing what remains to %s and unmounting …"
+
+#: src/places.c:873
+#, c-format
+msgid "Switching %s off …"
+msgstr "Putting %s to sleep …"
+
+#: src/places.c:966
+#, c-format
+msgid "%s (%s) is mounted at %s"
+msgstr "%s (%s) is mounted at %s"
+
+#: src/places.c:968 src/window.c:900 src/window.c:1081 src/window.c:2166
+#: src/window.c:2169 src/window.c:2247 src/window.c:2249 src/window.c:2297
+#: src/window.c:2300
+msgid "Open"
+msgstr "Open"
+
+#: src/places.c:970
+#, c-format
+msgid "%s plugged in (%s). It is encrypted."
+msgstr "%s plugged in (%s). It is sealed (encrypted)."
+
+#: src/places.c:971 src/places.c:1067
+msgid "Unlock…"
+msgstr "Unseal…"
+
+#: src/places.c:973
+#, c-format
+msgid "%s plugged in (%s)."
+msgstr "%s plugged in (%s)."
+
+#: src/places.c:974 src/places.c:1065
+msgid "Mount"
+msgstr "Mount"
+
+#: src/places.c:1057 src/window.c:2167 src/window.c:2298
 msgid "Open in new window"
 msgstr "Open in a new window"
 
-#: src/places.c:775
+#: src/places.c:1069
+msgid "Unmount"
+msgstr "Unmount"
+
+#: src/places.c:1071
+msgid "Safe to remove"
+msgstr "Safe to remove"
+
+#: src/places.c:1075
 msgid "Refresh (F5)"
 msgstr "Look again (F5)"
 
-#: src/places.c:801
+#: src/places.c:1115
 #, c-format
 msgid "Drive connected: %s (drive button to open)"
 msgstr "A drive appeared: %s (the drive button opens it)"
-
-#: src/preview.c:1476
-#, c-format
-msgid ""
-"%llu entry:\n"
-"%s… and %llu more"
-msgid_plural ""
-"%llu entries:\n"
-"%s… and %llu more"
-msgstr[0] ""
-"%llu thing within:\n"
-"%s… and %llu more"
-msgstr[1] ""
-"%llu things within:\n"
-"%s… and %llu more"
 
 #: src/preview.c:1480
 #, c-format
 msgid ""
 "%llu entry:\n"
+"%s… and %llu more"
+msgid_plural ""
+"%llu entries:\n"
+"%s… and %llu more"
+msgstr[0] ""
+"%llu thing within:\n"
+"%s… and %llu more"
+msgstr[1] ""
+"%llu things within:\n"
+"%s… and %llu more"
+
+#: src/preview.c:1484
+#, c-format
+msgid ""
+"%llu entry:\n"
 "%s"
 msgid_plural ""
 "%llu entries:\n"
@@ -1386,69 +1590,69 @@ msgstr[1] ""
 "%llu things within:\n"
 "%s"
 
-#: src/preview.c:1502
+#: src/preview.c:1506
 #, c-format
 msgid "%llu here, %llu file in total%s"
 msgid_plural "%llu here, %llu files in total%s"
 msgstr[0] "%llu here, %llu scroll in all%s"
 msgstr[1] "%llu here, %llu scrolls in all%s"
 
-#: src/preview.c:1505
+#: src/preview.c:1509
 #, c-format
 msgid "%llu file in total%s"
 msgid_plural "%llu files in total%s"
 msgstr[0] "%llu scroll in all%s"
 msgstr[1] "%llu scrolls in all%s"
 
-#: src/preview.c:1619
+#: src/preview.c:1623
 #, c-format
 msgid "<b>%u item selected</b>"
 msgid_plural "<b>%u items selected</b>"
 msgstr[0] "<b>%u thing chosen</b>"
 msgstr[1] "<b>%u things chosen</b>"
 
-#: src/preview.c:1624
+#: src/preview.c:1628
 msgid "Files"
 msgstr "Scrolls"
 
-#: src/preview.c:1675 src/preview.c:1802
+#: src/preview.c:1679 src/preview.c:1806
 msgid "Where"
 msgstr "Where it dwells"
 
-#: src/preview.c:1677
+#: src/preview.c:1681
 msgid "Device"
 msgstr "Device"
 
-#: src/preview.c:1679
+#: src/preview.c:1683
 msgid "File system"
 msgstr "Kind of vault"
 
-#: src/preview.c:1688
+#: src/preview.c:1692
 #, c-format
 msgid "%s free of %s"
 msgstr "%s free of %s"
 
-#: src/preview.c:1689
+#: src/preview.c:1693
 msgid "Space"
 msgstr "Room"
 
-#: src/preview.c:1692
+#: src/preview.c:1696
 msgid "Used"
 msgstr "Filled"
 
-#: src/preview.c:1760
+#: src/preview.c:1764
 msgid "Items"
 msgstr "Things"
 
-#: src/preview.c:1765
+#: src/preview.c:1769
 msgid "Modified"
 msgstr "Last touched"
 
-#: src/preview.c:1790
+#: src/preview.c:1794
 msgid "Deleted from"
 msgstr "Banished from"
 
-#: src/preview.c:1795
+#: src/preview.c:1799
 msgid "Deleted"
 msgstr "Banished on"
 
@@ -1500,83 +1704,107 @@ msgstr "Back to the columns (Escape)"
 msgid "Search in “%s” and the folders in it"
 msgstr "Seek on “%s” and every shelf below it"
 
-#: src/settings.c:245
+#: src/settings.c:349
 msgid "Pick a language file: a .po or .mo file."
 msgstr "Choose a tongue scroll: a .po or .mo file."
 
-#: src/settings.c:252
+#: src/settings.c:356
 msgid ""
 "A .po file needs msgfmt (gettext) to be checked, and it isn't installed."
 msgstr ""
 "A .po scroll must be examined by msgfmt (gettext), and it dwelleth not on "
 "this machine."
 
-#: src/settings.c:261
+#: src/settings.c:365
 msgid "Couldn't make a temporary file."
 msgstr "No scratch parchment could be conjured."
 
-#: src/settings.c:548
+#: src/settings.c:652
 msgid "Drag to resize, double-click for the default width"
 msgstr "Drag to stretch, double-click for the width of old"
 
-#: src/sorting.c:111
+#: src/sorting.c:116
 msgid "date, oldest first"
 msgstr "date, most ancient first"
 
-#: src/sorting.c:111
+#: src/sorting.c:116
 msgid "date, newest first"
 msgstr "date, freshest first"
 
-#: src/sorting.c:112
+#: src/sorting.c:117
 msgid "size, smallest first"
 msgstr "girth, smallest first"
 
-#: src/sorting.c:112
+#: src/sorting.c:117
 msgid "size, largest first"
 msgstr "girth, mightiest first"
 
-#: src/sorting.c:113
+#: src/sorting.c:118
 msgid "type, Z to A"
 msgstr "kind, from Z to A"
 
-#: src/sorting.c:113
+#: src/sorting.c:118
 msgid "type"
 msgstr "kind"
 
-#: src/sorting.c:114
+#: src/sorting.c:119
 msgid "name, Z to A"
 msgstr "name, from Z to A"
 
-#: src/trash.c:70
+#: src/trash.c:39
+msgid "It doesn't say where it came from."
+msgstr "It does not say whence it came."
+
+#: src/trash.c:47
+msgid "Where it says it came from leads somewhere else (. or ..)."
+msgstr "Whence it claims to have come leads elsewhere (. or ..)."
+
+#: src/trash.c:49 src/trash.c:53
+msgid "Where it lies in the trash can't be found out."
+msgstr "Where it lies in the Void cannot be found out."
+
+#: src/trash.c:60 src/trash.c:68 src/trash.c:71 src/trash.c:74
+msgid "The trash it lies in isn't yours."
+msgstr "The Void it lies in is not thine."
+
+#: src/trash.c:78
+msgid "It says it came from another disk than the one its trash is on."
+msgstr "It claims to have come from another disk than the one its Void is on."
+
+#: src/trash.c:108
+msgid "Not put back"
+msgstr "Not brought back"
+
+#: src/trash.c:163
 msgid "Couldn't put it back"
 msgstr "It refused to return"
 
-#: src/trash.c:80
+#: src/trash.c:173
 #, c-format
 msgid "%u item put back where it was"
 msgid_plural "%u items put back where they were"
 msgstr[0] "%u thing summoned back from the Void"
 msgstr[1] "%u things summoned back from the Void"
 
-#: src/trash.c:115
+#: src/trash.c:208
 #, c-format
 msgid "Trash emptied: %u item deleted, %u couldn't be"
 msgid_plural "Trash emptied: %u items deleted, %u couldn't be"
 msgstr[0] "Void emptied: %u thing destroyed, %u resisted"
 msgstr[1] "Void emptied: %u things destroyed, %u resisted"
 
-#: src/trash.c:119
+#: src/trash.c:212
 #, c-format
 msgid "Trash emptied: %u item deleted"
 msgid_plural "Trash emptied: %u items deleted"
 msgstr[0] "Void emptied: %u thing destroyed"
 msgstr[1] "Void emptied: %u things destroyed"
 
-#: src/trash.c:134
+#: src/trash.c:227
 msgid "The trash is empty"
 msgstr "The Void is empty. How disappointing."
 
-#: src/trash.c:137
+#: src/trash.c:230
 #, c-format
 msgid ""
 "The %u item in the trash is deleted for good, on every disk. This can't be "
@@ -1591,29 +1819,79 @@ msgstr[1] ""
 "All %u things in the Void shall be destroyed forever, on every disk. No "
 "spell can undo this."
 
-#: src/trash.c:141
+#: src/trash.c:234
 msgid "Empty the trash?"
 msgstr "Empty the Void?"
 
-#: src/trash.c:141
+#: src/trash.c:234
 msgid "Empty trash"
 msgstr "Empty the Void"
 
-#: src/trash.c:147
+#: src/trash.c:240
 msgid "Emptying the trash…"
 msgstr "Emptying the Void…"
 
-#: src/trash.c:223
+#: src/trash.c:316
 msgid "Put back"
 msgstr "Summon back"
 
-#: src/trash.c:224 src/window.c:2019 src/window.c:2091
+#: src/trash.c:317 src/window.c:2196 src/window.c:2268 src/window.c:2322
 msgid "Delete permanently…"
 msgstr "Destroy forever…"
 
-#: src/trash.c:227
+#: src/trash.c:320
 msgid "Empty trash…"
 msgstr "Empty the Void…"
+
+#: src/udisks.c:199
+#, c-format
+msgid "%s Encrypted"
+msgstr "%s Encrypted"
+
+#: src/udisks.c:200
+#, c-format
+msgid "%s Volume"
+msgstr "%s Volume"
+
+#: src/udisks.c:265
+#, c-format
+msgid "%s, encrypted"
+msgstr "%s, encrypted"
+
+#: src/udisks.c:367
+msgid ""
+"Something still uses it (a program, or a terminal open in it). Close that "
+"and try again."
+msgstr ""
+"Something still uses it (a program, or a terminal open in it). Close that "
+"and try again."
+
+#: src/udisks.c:370
+#, c-format
+msgid "Not allowed: %s"
+msgstr "Not allowed: %s"
+
+#: src/udisks.c:543
+msgid "Wrong passphrase."
+msgstr "Wrong passphrase."
+
+#. not destroyed with its window: the code below still touches it after gtk_dialog_run
+#: src/udisks.c:560 src/udisks.c:561
+msgid "Unlock"
+msgstr "Unseal"
+
+#: src/udisks.c:565
+#, c-format
+msgid "%s is encrypted. Its passphrase:"
+msgstr "%s is sealed. Its passphrase:"
+
+#: src/udisks.c:590 src/udisks.c:621 src/udisks.c:653
+msgid "It isn't there any more."
+msgstr "It is no longer there."
+
+#: src/udisks.c:670
+msgid "The system runs from this disk: it can't be switched off."
+msgstr "The realm runs from this disk: it cannot be put to sleep."
 
 #: src/util.c:47
 #, c-format
@@ -1630,12 +1908,20 @@ msgstr "%s (twin %d)%s"
 msgid "%s (%s bytes)"
 msgstr "%s (%s grains of sand)"
 
-#: src/window.c:96 src/window.c:104 src/window.c:108 src/window.c:125
-#: src/window.c:131 src/window.c:134 src/window.c:140
+#: src/window.c:122
+msgid ""
+"millerX was updated. Restart to use the new version (your windows come back "
+"where they are)."
+msgstr ""
+"millerX was updated. Restart to use the new version (thy windows return "
+"where they are)."
+
+#: src/window.c:224 src/window.c:232 src/window.c:236 src/window.c:253
+#: src/window.c:259 src/window.c:262 src/window.c:268
 msgid "Can't open as root"
 msgstr "The High Sorcerer’s door stays shut"
 
-#: src/window.c:97
+#: src/window.c:225
 msgid ""
 "No polkit authentication agent is running, so nothing can ask for the root "
 "password.\n"
@@ -1651,15 +1937,15 @@ msgstr ""
 "gnome-authentication-agent-1), lxpolkit, mate-polkit or polkit-kde-agent, "
 "and try again."
 
-#: src/window.c:102
+#: src/window.c:230
 msgid "Open as root: cancelled"
 msgstr "Opening as the High Sorcerer: abandoned"
 
-#: src/window.c:104
+#: src/window.c:232
 msgid "Not authorized."
 msgstr "Thou art not worthy."
 
-#: src/window.c:106
+#: src/window.c:234
 #, c-format
 msgid ""
 "The root window couldn't reach the display. Is millerX's polkit policy "
@@ -1668,11 +1954,11 @@ msgstr ""
 "The High Sorcerer’s window could not reach the display. Is millerX’s polkit "
 "policy inscribed (%s)?"
 
-#: src/window.c:111
+#: src/window.c:239
 msgid "Root window closed"
 msgstr "The High Sorcerer’s window has closed"
 
-#: src/window.c:126
+#: src/window.c:254
 msgid ""
 "This needs polkit (the pkexec program), which isn't installed. Install "
 "polkit and a polkit authentication agent, then try again."
@@ -1680,7 +1966,7 @@ msgstr ""
 "This needs polkit (the pkexec program), which is nowhere to be found. Summon "
 "polkit and a guardian spirit, then try again."
 
-#: src/window.c:129
+#: src/window.c:257
 #, c-format
 msgid ""
 "millerX's polkit policy isn't installed (%s). Install millerX as a package "
@@ -1689,15 +1975,15 @@ msgstr ""
 "millerX’s polkit policy is not inscribed (%s). Install millerX as a package "
 "or with “ninja install”."
 
-#: src/window.c:134
+#: src/window.c:262
 msgid "Only local folders can be opened as root."
 msgstr "Only shelves of this realm may be opened as the High Sorcerer."
 
-#: src/window.c:143
+#: src/window.c:271
 msgid "Asking for the root password …"
 msgstr "Asking for the High Sorcerer’s password …"
 
-#: src/window.c:163
+#: src/window.c:291
 #, c-format
 msgid ""
 "%s\n"
@@ -1708,91 +1994,90 @@ msgstr ""
 "\n"
 "This demands the High Sorcerer’s powers."
 
-#: src/window.c:165 src/window.c:2038
+#: src/window.c:293 src/window.c:2215 src/window.c:2328
 msgid "Open as root…"
 msgstr "Open as the High Sorcerer…"
 
-#: src/window.c:189
+#: src/window.c:317
 msgid "OK"
 msgstr "So be it"
 
-#: src/window.c:257
+#: src/window.c:385
 msgid "ROOT: Computer"
 msgstr "HIGH SORCERER: The Realm"
 
-#: src/window.c:257
+#: src/window.c:385
 msgid "Computer"
 msgstr "The Realm"
 
-#: src/window.c:275
+#: src/window.c:403
 #, c-format
 msgid "ROOT: %s"
 msgstr "HIGH SORCERER: %s"
 
-#: src/window.c:405
+#: src/window.c:533
 msgid "Computer: click a disk to open it, right-click to eject"
 msgstr "The Realm: click a disk to enter, right-click to cast it out"
 
 #. TRANSLATORS: "/boot: 28 items, 3 selected" (the plural goes by the 28)
-#: src/window.c:448
-#, fuzzy, c-format
+#: src/window.c:576
+#, c-format
 msgid "%s: %d item, %d selected"
 msgid_plural "%s: %d items, %d selected"
-msgstr[0] "%d thing chosen"
-msgstr[1] "%d things chosen"
+msgstr[0] "%s: %d item, %d selected"
+msgstr[1] "%s: %d items, %d selected"
 
-#: src/window.c:579
+#: src/window.c:707
 msgid "Hidden files shown"
 msgstr "Hidden scrolls are revealed"
 
-#: src/window.c:579
+#: src/window.c:707
 msgid "Hidden files hidden"
 msgstr "Hidden scrolls are concealed once more"
 
-#: src/window.c:735
+#: src/window.c:863
 msgid "Trusted"
-msgstr ""
+msgstr "Trusted"
 
-#: src/window.c:736
+#: src/window.c:864
 msgid ""
 "Run it, and from now on without asking, as long as it stays the same file. "
 "Settings → Programs lists what you trusted."
 msgstr ""
+"Cast it, and henceforth without asking, as long as it remains the same file. "
+"Settings → Programs lists what thou trustest."
 
-#: src/window.c:744
+#: src/window.c:872
 msgid ""
 "You trusted it before, but it has changed since: an update, or another file "
 "under the same name."
 msgstr ""
+"Thou didst trust it before, but it has changed since: an update, or another "
+"file under the same name."
 
-#: src/window.c:754
+#: src/window.c:882
 msgid "Couldn't remember it as trusted."
-msgstr ""
+msgstr "Could not remember it as trusted."
 
-#: src/window.c:769
+#: src/window.c:897
 #, c-format
 msgid "“%s” is a script"
 msgstr "“%s” is an incantation"
 
-#: src/window.c:770
+#: src/window.c:898
 msgid "Run it, or open it to read what it does?"
 msgstr "Cast it, or merely read what it would do?"
 
-#: src/window.c:772 src/window.c:1989 src/window.c:1992 src/window.c:2070
-#: src/window.c:2072
-msgid "Open"
-msgstr "Open"
-
-#: src/window.c:773
+#: src/window.c:901
 msgid "Run in terminal"
 msgstr "Cast in the Crucible"
 
-#: src/window.c:810
+#: src/window.c:938
 #, c-format
 msgid "“%s” is a program"
 msgstr "“%s” is a golem"
 
-#: src/window.c:812
+#: src/window.c:940
 msgid ""
 "Whatever its name says, this file is a program. It runs with your rights and "
 "can do anything you can. Run it only if you trust where it came from."
@@ -1800,16 +2085,16 @@ msgstr ""
 "Whatever name it wears, this is a golem. It wakes with all your powers and "
 "can do anything you can. Wake it only if you trust the hand that made it."
 
-#: src/window.c:834
+#: src/window.c:962
 msgid "No program for text files is set."
 msgstr "No scribe is appointed for plain scrolls."
 
-#: src/window.c:858
+#: src/window.c:986
 #, c-format
 msgid "“%s” is a launcher"
 msgstr "“%s” is a summoning sigil"
 
-#: src/window.c:859
+#: src/window.c:987
 #, c-format
 msgid ""
 "It calls itself “%s” and runs:\n"
@@ -1824,23 +2109,49 @@ msgstr ""
 "\n"
 "Invoke it only if you trust the hand that drew it."
 
-#: src/window.c:860
+#: src/window.c:988
 msgid "(no command given)"
 msgstr "(no spell inscribed)"
 
-#: src/window.c:864
+#: src/window.c:992
 msgid "Open as text"
 msgstr "Read the sigil"
 
-#: src/window.c:955
+#: src/window.c:1072
+#, c-format
+msgid "“%s” is a Java program"
+msgstr "“%s” is a Java program"
+
+#: src/window.c:1072
+#, c-format
+msgid "“%s” is a Windows program"
+msgstr "“%s” is a Windows program"
+
+#: src/window.c:1075
+msgid ""
+"Opening it runs it (through Java, when it's installed) with your rights, and "
+"it can do anything you can. Open it only if you trust where it came from."
+msgstr ""
+"Opening it casts it (through Java, if it dwells here) with thy powers, and "
+"it may do all that thou canst. Open it only if thou trustest whence it came."
+
+#: src/window.c:1077
+msgid ""
+"Opening it runs it (through Wine, when it's installed) with your rights, and "
+"it can do anything you can. Open it only if you trust where it came from."
+msgstr ""
+"Opening it casts it (through Wine, if it dwells here) with thy powers, and "
+"it may do all that thou canst. Open it only if thou trustest whence it came."
+
+#: src/window.c:1214
 msgid "Couldn't run it"
 msgstr "The incantation failed"
 
-#: src/window.c:1009 src/window.c:1068 src/window.c:1126 src/window.c:1182
+#: src/window.c:1281 src/window.c:1355
 msgid "No terminal found"
 msgstr "No terminal found. An impressive omission."
 
-#: src/window.c:1010 src/window.c:1069 src/window.c:1127 src/window.c:1183
+#: src/window.c:1282 src/window.c:1356
 msgid ""
 "Install a terminal (xterm, xfce4-terminal, konsole, …) or set the TERMINAL "
 "environment variable to the one you use."
@@ -1848,59 +2159,59 @@ msgstr ""
 "Summon a terminal (xterm, xfce4-terminal, konsole, …) for the Crucible, or "
 "name thine own in the TERMINAL environment variable."
 
-#: src/window.c:1190
+#: src/window.c:1363
 msgid "New folder"
 msgstr "New shelf"
 
-#: src/window.c:1190
+#: src/window.c:1363
 msgid "New Folder"
 msgstr "New chamber"
 
-#: src/window.c:1197 src/window.c:1199
+#: src/window.c:1370 src/window.c:1372
 msgid "Couldn't create the folder"
 msgstr "The shelf would not be built"
 
-#: src/window.c:1213
+#: src/window.c:1386
 msgid "New file"
 msgstr "New scroll"
 
-#: src/window.c:1213
+#: src/window.c:1386
 msgid "New File"
 msgstr "New Scroll"
 
-#: src/window.c:1221 src/window.c:1223
+#: src/window.c:1394 src/window.c:1396
 msgid "Couldn't create the file"
 msgstr "The scroll would not be written"
 
-#: src/window.c:1243
+#: src/window.c:1416
 msgid "Rename"
 msgstr "Rename"
 
-#: src/window.c:1247
+#: src/window.c:1420
 #, c-format
 msgid "“%s” already exists."
 msgstr "“%s” already dwells here."
 
-#: src/window.c:1248 src/window.c:1254
+#: src/window.c:1421 src/window.c:1427
 msgid "Couldn't rename"
 msgstr "The name would not change"
 
-#: src/window.c:1310
+#: src/window.c:1485
 msgid "Some items couldn't be deleted"
 msgstr "Some things refused to be destroyed"
 
-#: src/window.c:1314
+#: src/window.c:1489
 #, c-format
 msgid "%u item deleted"
 msgid_plural "%u items deleted"
 msgstr[0] "%u thing destroyed"
 msgstr[1] "%u things destroyed"
 
-#: src/window.c:1388 src/window.c:1409
+#: src/window.c:1565 src/window.c:1586
 msgid "Can't move to trash"
 msgstr "It will not go into the Void"
 
-#: src/window.c:1397
+#: src/window.c:1574
 #, c-format
 msgid ""
 "%s: %s\n"
@@ -1911,17 +2222,23 @@ msgid ""
 "\n"
 "Delete permanently instead?"
 msgstr ""
+"%s: %s\n"
+"\n"
+"This window runs as root, and root’s Void is its own (/root/.local/share/"
+"Trash), not thine. It only takes files from the disk /root is on; for /"
+"home, /boot, /var or another disk, root has no Void.\n"
+"\n"
+"Destroy it forever instead?"
 
-#: src/window.c:1401
-#, fuzzy
+#: src/window.c:1578
 msgid "Root can't move this to a trash"
-msgstr "It will not go into the Void"
+msgstr "Root cannot cast this into a Void"
 
-#: src/window.c:1401 src/window.c:1409
+#: src/window.c:1578 src/window.c:1586
 msgid "Delete permanently"
 msgstr "Destroy forever"
 
-#: src/window.c:1408
+#: src/window.c:1585
 #, c-format
 msgid ""
 "%s: %s\n"
@@ -1932,29 +2249,30 @@ msgstr ""
 "\n"
 "Destroy it forever instead?"
 
-#: src/window.c:1416
+#: src/window.c:1593
 #, c-format
 msgid "%u item moved to root's trash (/root/.local/share/Trash, not yours)"
 msgid_plural ""
 "%u items moved to root's trash (/root/.local/share/Trash, not yours)"
-msgstr[0] ""
+msgstr[0] "%u item cast into root’s Void (/root/.local/share/Trash, not thine)"
 msgstr[1] ""
+"%u items cast into root’s Void (/root/.local/share/Trash, not thine)"
 
-#: src/window.c:1420
+#: src/window.c:1597
 #, c-format
 msgid "%u item moved to the trash"
 msgid_plural "%u items moved to the trash"
 msgstr[0] "%u thing banished to the Void"
 msgstr[1] "%u things banished to the Void"
 
-#: src/window.c:1431
+#: src/window.c:1608
 #, c-format
 msgid "Delete %u item permanently?"
 msgid_plural "Delete %u items permanently?"
 msgstr[0] "Destroy %u thing forever?"
 msgstr[1] "Destroy %u things forever?"
 
-#: src/window.c:1432
+#: src/window.c:1609
 #, c-format
 msgid ""
 "%s\n"
@@ -1965,224 +2283,229 @@ msgstr ""
 "\n"
 "No spell can undo this."
 
-#: src/window.c:1433
+#: src/window.c:1610
 msgid "Delete"
 msgstr "Destroy"
 
-#: src/window.c:1500
+#: src/window.c:1677
 #, c-format
 msgid "%u item cut"
 msgid_plural "%u items cut"
 msgstr[0] "%u thing severed"
 msgstr[1] "%u things severed"
 
-#: src/window.c:1502
+#: src/window.c:1679
 #, c-format
 msgid "%u item copied"
 msgid_plural "%u items copied"
 msgstr[0] "%u thing duplicated"
 msgstr[1] "%u things duplicated"
 
-#: src/window.c:1548
+#: src/window.c:1725
 msgid "Nothing to paste"
 msgstr "Nothing awaits to be conjured"
 
-#: src/window.c:1577
+#: src/window.c:1754
 msgid "Extract to"
 msgstr "Unbind onto a shelf"
 
-#: src/window.c:1579
+#: src/window.c:1756
 msgid "Extract"
 msgstr "Unbind"
 
-#: src/window.c:1605 src/window.c:1606
+#: src/window.c:1782 src/window.c:1783
 msgid "Compress"
 msgstr "Bind"
 
-#: src/window.c:1613
+#: src/window.c:1790
 #, c-format
 msgid "Pack “%s” into an archive in the same folder:"
 msgstr "Bind “%s” into a spellbook on the same shelf:"
 
-#: src/window.c:1640
+#: src/window.c:1817
 #, c-format
 msgid "“%s” already exists. Pick another name."
 msgstr "“%s” already dwells here. Choose another name."
 
-#: src/window.c:1641
+#: src/window.c:1818
 msgid "Couldn't compress"
 msgstr "The binding failed"
 
-#: src/window.c:1691
+#: src/window.c:1868
 msgid "Couldn't tell what kind of file this is"
 msgstr "Its nature is a mystery"
 
-#: src/window.c:1693
+#: src/window.c:1870
 msgid "Couldn't set the default program"
 msgstr "The default program would not obey"
 
-#: src/window.c:1697
+#: src/window.c:1874
 #, c-format
 msgid "%s opens with %s now"
 msgstr "%s now answers to %s"
 
-#: src/window.c:1874
+#: src/window.c:2051
 msgid "Date modified (newest first)"
 msgstr "Date last touched (freshest first)"
 
-#: src/window.c:1893
+#: src/window.c:2070
 msgid "Back to name"
 msgstr "Back to the alphabet"
 
-#: src/window.c:1899
+#: src/window.c:2076
 #, c-format
 msgid "Sort “%s”"
 msgstr "Order “%s”"
 
-#: src/window.c:1944
+#: src/window.c:2121
 msgid "Set default"
 msgstr "Make it the default"
 
-#: src/window.c:1954
+#: src/window.c:2131
 msgid "Other application…"
 msgstr "Another hand…"
 
-#: src/window.c:1957
+#: src/window.c:2134
 msgid "Check file type"
 msgstr "Reveal its true nature"
 
-#: src/window.c:1960
+#: src/window.c:2137
 msgid "Open with"
 msgstr "Open with"
 
-#: src/window.c:2000 src/window.c:2081
+#: src/window.c:2177 src/window.c:2258 src/window.c:2305
 msgid "Extract here"
 msgstr "Unbind here"
 
-#: src/window.c:2001 src/window.c:2082
+#: src/window.c:2178 src/window.c:2259 src/window.c:2306
 msgid "Extract to…"
 msgstr "Unbind onto a shelf…"
 
-#: src/window.c:2003 src/window.c:2084
+#: src/window.c:2180 src/window.c:2261 src/window.c:2308
 msgid "Compress…"
 msgstr "Bind into a spellbook…"
 
-#: src/window.c:2005 src/window.c:2086
+#: src/window.c:2182 src/window.c:2263 src/window.c:2310
 msgid "Cut"
 msgstr "Sever"
 
-#: src/window.c:2009
+#: src/window.c:2186 src/window.c:2314
 #, c-format
 msgid "Paste into “%s”"
 msgstr "Conjure into “%s”"
 
-#: src/window.c:2014 src/window.c:2022
+#: src/window.c:2191 src/window.c:2199
 msgid "Paste"
 msgstr "Conjure here"
 
-#: src/window.c:2017 src/window.c:2089
+#: src/window.c:2194 src/window.c:2266 src/window.c:2320
 msgid "Rename…"
 msgstr "Rename…"
 
-#: src/window.c:2018 src/window.c:2090
+#: src/window.c:2195 src/window.c:2267 src/window.c:2321
 msgid "Move to trash"
 msgstr "Banish to the Void"
 
-#: src/window.c:2025
+#: src/window.c:2202
 msgid "New folder…"
 msgstr "New shelf…"
 
-#: src/window.c:2026
+#: src/window.c:2203
 msgid "New file…"
 msgstr "New scroll…"
 
 #. the highlighted folder, else this column's own
-#: src/window.c:2028
+#: src/window.c:2205 src/window.c:2325
 msgid "Open terminal here"
 msgstr "Open the Crucible here"
 
-#: src/window.c:2031 src/window.c:2093
+#. the held item, in its column's repository
+#: src/window.c:2208 src/window.c:2270 src/window.c:2333
 msgid "Copy path"
 msgstr "Copy the path"
 
-#: src/window.c:2033 src/window.c:2095
+#: src/window.c:2210 src/window.c:2272 src/window.c:2330
 msgid "Checksums…"
 msgstr "Read the runes…"
 
-#: src/window.c:2036
+#: src/window.c:2213 src/window.c:2326
 msgid "Add to bookmarks"
 msgstr "Add to sacred texts"
 
-#: src/window.c:2040 src/window.c:2098
+#: src/window.c:2217 src/window.c:2275 src/window.c:2335
 msgid "Properties…"
 msgstr "Secrets…"
 
-#: src/window.c:2042
+#: src/window.c:2219
 msgid "Show hidden files"
 msgstr "Reveal hidden scrolls"
 
-#: src/window.c:2076
+#: src/window.c:2253
 msgid "Show in column"
 msgstr "Show in the column"
 
-#: src/window.c:2093
+#: src/window.c:2270
 msgid "Copy paths"
 msgstr "Copy the paths"
 
-#: src/window.c:2378
+#: src/window.c:2620
 msgid "Parent folder (Backspace, Alt+Up)"
 msgstr "Up to the shelf above (Backspace, Alt+Up)"
 
-#: src/window.c:2380
+#: src/window.c:2622
 msgid "Home (Alt+Home)"
 msgstr "Home, sweet tower (Alt+Home)"
 
-#: src/window.c:2382
+#: src/window.c:2624
 msgid "Computer: disks, USB sticks, network (Alt+/)"
 msgstr "The Realm: disks, USB sticks, network (Alt+/)"
 
-#: src/window.c:2386
+#: src/window.c:2628
 msgid "Bookmarks (Ctrl+D adds this folder)"
 msgstr "Sacred texts (Ctrl+D adds this shelf)"
 
-#: src/window.c:2390
+#: src/window.c:2632
 msgid "New window"
 msgstr "A new window"
 
-#: src/window.c:2396
+#: src/window.c:2638
 msgid "Open this folder as root…"
 msgstr "Open this shelf as the High Sorcerer…"
 
-#: src/window.c:2402
+#: src/window.c:2644
 msgid "Search here…"
 msgstr "Seek here…"
 
-#: src/window.c:2406
+#: src/window.c:2648
 msgid "Settings…"
 msgstr "The grimoire…"
 
-#: src/window.c:2409
+#: src/window.c:2651
 msgid "About millerX"
 msgstr "Of millerX"
 
-#: src/window.c:2459
+#: src/window.c:2701
 msgid ""
 "<b>You are root:</b> every change here is made as administrator. Be careful."
 msgstr ""
 "<b>Thou art the High Sorcerer:</b> every change here is made with the "
 "highest powers. Tread carefully."
 
-#: src/window.c:2540
+#: src/window.c:2791 src/window.c:2799
 msgid "Not now"
 msgstr "Not yet, impatient one"
 
-#: src/window.c:2540
+#: src/window.c:2791
 msgid ""
 "Files are still being copied, moved or packed. Restart when that is done."
 msgstr ""
 "Scrolls are still being copied, moved or bound. Seek rebirth once the work "
 "is done."
 
-#: src/window.c:2572
+#: src/window.c:2799
+msgid "Files are still being deleted. Restart when that is done."
+msgstr "Files are still being destroyed. Restart when that is done."
+
+#: src/window.c:2839
 msgid "Couldn't restart millerX"
 msgstr "millerX could not be reborn"
