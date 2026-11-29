@@ -495,8 +495,12 @@ void git_menu_add(GtkWidget *menu, Win *w, GList *files, GFile *folder)
  * gets no colours. status itself runs with fsmonitor and hooks off and without submodules (they have
  * configs of their own). Never as root. The review that found the holes this closes: 0.8.8. */
 
+/* protocol.allow=never (and GIT_NO_LAZY_FETCH=1, set in git_safe): a "partial clone" config can make
+ * status fetch missing objects through a command of its own (remote.*.uploadpack, an ssh command),
+ * a way past the risky-config check (shown with git 2.56) */
 static const char *const GIT_SAFE[] = { "git", "--no-optional-locks", "--literal-pathspecs", "-c", "safe.bareRepository=explicit",
-                                        "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", NULL };
+                                        "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null",
+                                        "-c", "protocol.allow=never", NULL };
 
 static gboolean colours_on(void)
 {
@@ -579,8 +583,10 @@ static GBytes *git_safe(const char *dir, const char *const *args)
     for (int i = 0; args[i]; i++)
         g_ptr_array_add(a, (char *) args[i]);
     g_ptr_array_add(a, NULL);
-    GSubprocess *sp = g_subprocess_newv((const char *const *) a->pdata,
-                                        G_SUBPROCESS_FLAGS_STDOUT_PIPE | G_SUBPROCESS_FLAGS_STDERR_SILENCE, NULL);
+    GSubprocessLauncher *l = g_subprocess_launcher_new(G_SUBPROCESS_FLAGS_STDOUT_PIPE | G_SUBPROCESS_FLAGS_STDERR_SILENCE);
+    g_subprocess_launcher_setenv(l, "GIT_NO_LAZY_FETCH", "1", TRUE);     /* never fetch what's missing */
+    GSubprocess *sp = g_subprocess_launcher_spawnv(l, (const char *const *) a->pdata, NULL);
+    g_object_unref(l);
     g_ptr_array_free(a, TRUE);
     GBytes *out = NULL;
     if (sp && (!g_subprocess_communicate(sp, NULL, NULL, &out, NULL, NULL)
