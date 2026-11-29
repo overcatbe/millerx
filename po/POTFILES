@@ -6,6 +6,10 @@ src/highlight.c
 src/job.c
 src/main.c
 src/mocheck.c
+src/mount/millerx-mount.c
+src/net.c
+src/netset.c
+src/netstore.c
 src/places.c
 src/preview.c
 src/search.c

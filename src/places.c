@@ -353,6 +353,16 @@ static void add_row(Column *c, int group, int kind, const char *name, GIcon *ico
     g_free(key);
 }
 
+/* a network row (net.c): connected, it is a folder like any mount; not yet, a click connects */
+static void add_net_row(Column *c, const char *name, const char *mount, GObject *obj, const char *info)
+{
+    GFile *root = mount ? g_file_new_for_path(mount) : NULL;
+    GIcon *icon = g_themed_icon_new(mount ? "folder-remote" : "network-server");
+    add_row(c, 3, K_NET, name, icon, root, obj, info);
+    g_object_unref(icon);
+    g_clear_object(&root);
+}
+
 static void fill_disks(Column *c, GHashTable *gio_paths, gboolean want_net)
 {
     FILE *f = setmntent("/proc/self/mounts", "r");
@@ -363,7 +373,7 @@ static void fill_disks(Column *c, GHashTable *gio_paths, gboolean want_net)
     while ((e = getmntent(f))) {
         gboolean net;
         if (!is_disk_mount(e, &net) || net != want_net || g_hash_table_contains(gio_paths, e->mnt_dir) ||
-            g_hash_table_contains(done, e->mnt_dir))
+            g_hash_table_contains(done, e->mnt_dir) || net_is_ours(e->mnt_dir))   /* millerx-mount's: net rows */
             continue;
         g_hash_table_add(done, g_strdup(e->mnt_dir));
         GFile *root = g_file_new_for_path(e->mnt_dir);
@@ -453,10 +463,11 @@ void computer_fill(Column *c)
         GVolume *v = g_mount_get_volume(mnt);
         GFile *root = g_mount_get_root(mnt);
         char *uri = g_file_get_uri(root);
-        char *native = ud ? g_file_get_path(root) : NULL;
-        gboolean device = native && is_dev_mount(native);   /* udisks2's (or the mount table's) */
+        char *native = g_file_get_path(root);
+        gboolean device = ud && native && is_dev_mount(native);   /* udisks2's (or the mount table's) */
+        gboolean ours = native && net_is_ours(native);            /* millerx-mount's: its own rows */
         g_free(native);
-        if (!v && !device && !g_mount_is_shadowed(mnt) && !g_hash_table_contains(seen, uri)) {
+        if (!v && !device && !ours && !g_mount_is_shadowed(mnt) && !g_hash_table_contains(seen, uri)) {
             char *name = g_mount_get_name(mnt);
             GIcon *icon = g_mount_get_icon(mnt);
             char *where = file_path(root);
@@ -476,6 +487,7 @@ void computer_fill(Column *c)
     GHashTable *none = g_hash_table_new(g_str_hash, g_str_equal);
     fill_disks(c, none, TRUE);                          /* NFS / Samba / sshfs from fstab */
     g_hash_table_unref(none);
+    net_fill_computer(c, add_net_row);                  /* your connections and ~/.ssh/config's servers */
     GIcon *plus = g_themed_icon_new("network-server");
     add_row(c, 9, K_CONNECT, _("Connect to server…"), plus, NULL, NULL, NULL);
     g_object_unref(plus);
@@ -498,12 +510,15 @@ static char *row_key(Column *c, GtkTreeIter *it)
     GFile *root = NULL;
     gtk_tree_model_get(GTK_TREE_MODEL(c->store), it, C_MTIME, &kind, C_SIZE, &idx, C_NAME, &name, C_FILE, &root, -1);
     gboolean has_obj = kind == K_MOUNT || kind == K_VOLUME || kind == K_UD_MOUNTED || kind == K_UD_UNMOUNTED ||
-                       kind == K_UD_LOCKED;
+                       kind == K_UD_LOCKED || kind == K_NET;
     gpointer obj = has_obj && idx < c->objs->len ? g_ptr_array_index(c->objs, idx) : NULL;
     char *uri = root ? g_file_get_uri(root) : NULL;
     /* a stick's row changes kind when it is mounted: its object stays, so the object decides */
-    char *key = obj ? g_strdup_printf("o%p", obj) : g_strdup_printf("%" G_GINT64_FORMAT "|%s|%s", kind, uri ? uri : "",
-                                                                    name ? name : "");
+    char *key = kind == K_NET && obj   /* made new on every refresh: its address and mount say which */
+                ? g_strdup_printf("net|%s|%s", (char *) g_object_get_data(obj, "net-url"),
+                                  (char *) g_object_get_data(obj, "net-mount"))
+                : obj ? g_strdup_printf("o%p", obj) : g_strdup_printf("%" G_GINT64_FORMAT "|%s|%s", kind, uri ? uri : "",
+                                                                     name ? name : "");
     g_free(uri);
     g_clear_object(&root);
     g_free(name);
@@ -550,7 +565,7 @@ static int selected_row(Column *c, GtkTreeIter *it, GObject **obj, char **info, 
     guint64 idx;
     gtk_tree_model_get(m, it, C_MTIME, &kind, C_SIZE, &idx, C_EXT, info, C_NAME, name, -1);
     gboolean has_obj = kind == K_MOUNT || kind == K_VOLUME || kind == K_UD_MOUNTED || kind == K_UD_UNMOUNTED ||
-                       kind == K_UD_LOCKED;
+                       kind == K_UD_LOCKED || kind == K_NET;
     *obj = has_obj && idx < c->objs->len ? g_ptr_array_index(c->objs, idx) : NULL;
     return (int) kind;
 }
@@ -571,7 +586,9 @@ void computer_preview(Column *c)
     const char *where = f[0] ? f[0] : "", *dev = f[0] && f[1] ? f[1] : "", *fs = f[0] && f[1] && f[2] ? f[2] : "";
     const char *note = kind == K_VOLUME || kind == K_UD_UNMOUNTED ? _("Not mounted: click to mount it.")
                      : kind == K_UD_LOCKED ? _("Encrypted: click to unlock it.")
-                     : kind == K_CONNECT ? _("sftp://, smb://, ftp://, dav:// … through GVfs. Click to enter an address.")
+                     : kind == K_CONNECT ? _("sftp://, smb:// and rsh:// through millerx-mount; your saved connections are in "
+                                             "Settings → Network. Click to enter an address.")
+                     : kind == K_NET && !root ? _("Not connected: click to connect.")
                      : NULL;
     preview_show_disk(c->win->preview, name, icon, root, where, dev, fs, note);
     g_strfreev(f);
@@ -613,12 +630,10 @@ static void connect_done(GObject *src, GAsyncResult *res, gpointer data)
     win_unref(w);
 }
 
-static void connect_to_server(Win *w)
+/* ftp://, dav:// and the like: still through GVfs, where it is installed (millerx-mount does sftp,
+ * smb and rsh) */
+void places_gvfs_connect(Win *w, const char *addr)
 {
-    char *addr = win_ask_name(w, _("Connect to server"), "sftp://", FALSE);
-    if (!addr)
-        return;
-    g_strstrip(addr);
     GFile *f = g_file_new_for_uri(addr);
     if (!g_file_has_uri_scheme(f, "sftp") && !g_file_has_uri_scheme(f, "smb") &&
         !g_file_has_uri_scheme(f, "ftp") && !g_file_has_uri_scheme(f, "ftps") &&
@@ -632,7 +647,11 @@ static void connect_to_server(Win *w)
         g_object_unref(op);
     }
     g_object_unref(f);
-    g_free(addr);
+}
+
+static void connect_to_server(Win *w)
+{
+    net_connect_window(w);
 }
 
 static void mount_volume(Win *w, GVolume *v);
@@ -651,6 +670,8 @@ void computer_activate(Column *c)
         mount_ud(c->win, obj, FALSE);
     else if (kind == K_CONNECT)
         connect_to_server(c->win);
+    else if (kind == K_NET && obj)
+        net_row_activate(c->win, obj);
     g_free(info);
     g_free(name);
 }
@@ -989,6 +1010,33 @@ void places_device_gone(const char *path)
     }
 }
 
+/* every window's Computer column (a server connected or let go of, a connection saved) */
+void computer_refresh_all(void)
+{
+    places_devices_changed();
+}
+
+/* in the Computer column, select the row of the mount at path; FALSE if it isn't there */
+gboolean computer_select_path(Win *w, const char *path)
+{
+    GFile *f = g_file_new_for_path(path);
+    gboolean r = computer_select_root(w, f);
+    g_object_unref(f);
+    return r;
+}
+
+/* a server is let go of: every window inside it steps out, so nothing of ours keeps it busy */
+void net_leave_everywhere(const char *mount_dir)
+{
+    GFile *root = g_file_new_for_path(mount_dir);
+    for (GList *l = APP ? gtk_application_get_windows(APP) : NULL; l; l = l->next) {
+        Win *w = g_object_get_data(G_OBJECT(l->data), "millerx-win");
+        if (w && !w->dead)
+            leave_root(w, root);
+    }
+    g_object_unref(root);
+}
+
 void places_devices_changed(void)
 {
     for (GList *l = APP ? gtk_application_get_windows(APP) : NULL; l; l = l->next) {
@@ -999,7 +1047,8 @@ void places_devices_changed(void)
 }
 
 /* ---- right-click in the Computer column ---- */
-enum { CM_OPEN_NEW, CM_MOUNT, CM_UNMOUNT, CM_CONNECT, CM_REFRESH, CM_UD_MOUNT, CM_UD_UNMOUNT, CM_UD_REMOVE };
+enum { CM_OPEN_NEW, CM_MOUNT, CM_UNMOUNT, CM_CONNECT, CM_REFRESH, CM_UD_MOUNT, CM_UD_UNMOUNT, CM_UD_REMOVE,
+       CM_NET_CONNECT, CM_NET_DISCONNECT, CM_NET_HIDE, CM_NET_SETTINGS };
 
 static void cm_run(GtkMenuItem *mi, Win *w)
 {
@@ -1015,6 +1064,19 @@ static void cm_run(GtkMenuItem *mi, Win *w)
     case CM_UD_MOUNT: if (obj) mount_ud(w, obj, FALSE); break;
     case CM_UD_UNMOUNT: if (obj) unmount_ud(w, obj, FALSE); break;
     case CM_UD_REMOVE: if (obj) unmount_ud(w, obj, TRUE); break;
+    case CM_NET_CONNECT: if (obj) net_row_activate(w, obj); break;
+    case CM_NET_DISCONNECT:
+        if (obj && g_object_get_data(obj, "net-mount"))
+            net_disconnect(w, g_object_get_data(obj, "net-mount"));
+        break;
+    case CM_NET_HIDE:
+        if (obj && g_object_get_data(obj, "net-host")) {
+            net_host_set_hidden(g_object_get_data(obj, "net-host"), TRUE);
+            computer_refresh_all();
+            win_status(w, _("Hidden. Settings → Network shows it again."));
+        }
+        break;
+    case CM_NET_SETTINGS: dialog_settings_at(w, "network"); break;
     }
 }
 
@@ -1069,6 +1131,16 @@ void computer_menu(Win *w, Column *c, GdkEventButton *ev)
         cm_item(menu, w, _("Unmount"), CM_UD_UNMOUNT, obj, NULL, obj != NULL);
     if ((kind == K_UD_MOUNTED || kind == K_UD_UNMOUNTED || kind == K_UD_LOCKED) && obj && ud_removable(obj))
         cm_item(menu, w, _("Safe to remove"), CM_UD_REMOVE, obj, NULL, TRUE);
+    if (kind == K_NET && obj) {
+        if (root)
+            cm_item(menu, w, _("Disconnect"), CM_NET_DISCONNECT, obj, NULL, TRUE);
+        else
+            cm_item(menu, w, _("Connect"), CM_NET_CONNECT, obj, NULL, TRUE);
+        if (g_object_get_data(obj, "net-host") && !g_object_get_data(obj, "net-id"))
+            cm_item(menu, w, _("Hide"), CM_NET_HIDE, obj, NULL, TRUE);
+        if (g_object_get_data(obj, "net-id"))
+            cm_item(menu, w, _("Edit connections…"), CM_NET_SETTINGS, NULL, NULL, TRUE);
+    }
     if (kind >= 0)
         gtk_menu_shell_append(GTK_MENU_SHELL(menu), gtk_separator_menu_item_new());
     cm_item(menu, w, _("Connect to server…"), CM_CONNECT, NULL, NULL, TRUE);

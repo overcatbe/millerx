@@ -1,5 +1,47 @@
 # Changelog
 
+## 0.9.1 (2026-11-29)
+
+Network places without GVfs, and three fixes.
+
+- **sftp://, smb:// and rsh:// as folders every program can open**, through `millerx-mount`, a
+  small program that comes with millerX (plain C, libc only). It doesn't speak the protocols
+  itself: sftp goes through sshfs, smb through the kernel's own cifs client (its one root part,
+  `millerx-mount-root`, runs through pkexec and polkit and mounts only into your own runtime
+  folder), rsh as sftp over rsh for trusted networks (thanks, SCerovec). They are mounted under
+  `$XDG_RUNTIME_DIR/millerx/net`, one folder per server.
+- **Settings → Network**, a new tab: your connections, each with its own page: name, kind
+  (sftp, smb, rsh), server, port, user, password or SSH key (and its key file), share and domain
+  for smb, the folder to open; **Test**, **Connect**, **Save**, **Delete**. Below: the master
+  password, and which servers of `~/.ssh/config` show in the Computer column.
+- **Remembered passwords in one encrypted file** behind a master password, asked once per run
+  (`~/.config/millerx/servers.pw`; libsodium does the cryptography: Argon2id, XChaCha20-Poly1305).
+  Change master password; Forget all passwords for a forgotten one (the connections stay). No
+  keyring needed, none pushed on anybody. A password goes to millerx-mount on a pipe, never on a
+  command line or into a plain file.
+- **The Computer column** lists your connections and the servers `~/.ssh/config` names (git hosts
+  hidden; right-click → Hide for others). One click connects; connected, it opens like a disk;
+  right-click → Disconnect (windows inside it step out first).
+- **The location bar, the title, the status line and the preview** say `sftp://server/folder`,
+  not the folder it is mounted on. Typing an address connects; a saved connection's address uses
+  its stored password. Bookmarks to sftp://, smb:// and rsh:// connect the same way.
+- **A server seen for the first time** shows its fingerprint and asks; a wrong stored password
+  is asked for again and replaced once the new one works.
+- **Fixed: "Connect to server…" didn't take any address** (the name check refused the slashes in
+  "sftp://"). It is a window of its own now, with your saved connections as suggestions. ftp://,
+  dav:// and the like still go to GVfs where it is installed.
+- New dependency: **libsodium** (stock Slackware, Debian, Arch). For network places: sshfs (sftp),
+  pkexec + a polkit agent (smb), rsh (rsh).
+- **Windows and Java programs ask first**, like any program: a double-click on a .exe, .msi,
+  .bat, .lnk, .jar … (or a file that starts with Windows' MZ, whatever its name) no longer goes
+  straight to Wine or Java. Cancel / Trusted / Open, Cancel the default.
+- **Put back only from a trash that is yours**: a stick can bring a `.Trash-1000` that isn't
+  yours, or a `.trashinfo` pointing at `~/.config/autostart`. millerX now checks the trash folder
+  (yours, no link, 0700, or a sticky `.Trash`) and the original place (no `..`, on that disk).
+- **Git colours never fetch**: a browsed folder's `.git/config` could say it is a partial clone
+  with its own fetch command, and `git status` ran it. Fetching is off for the colours now.
+- All seven languages complete again.
+
 ## 0.9.0 (2026-11-28)
 
 One millerX again, wishes from the LinuxQuestions thread, and sticks without GVfs. (0.8.9 was

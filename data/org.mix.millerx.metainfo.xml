@@ -22,6 +22,7 @@
       <li>Search through a folder and every folder below it</li>
       <li>Trash: put back, delete permanently, empty</li>
       <li>A Computer column with all disks, USB sticks and network shares</li>
+      <li>Network places without GVfs: sftp, smb and rsh servers as folders, with an encrypted password file behind a master password</li>
       <li>Archives: extract and compress</li>
       <li>Checksums, sorting per folder, your own highlight colour</li>
     </ul>
@@ -65,6 +66,11 @@
   </keywords>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.9.1" date="2026-11-29">
+      <description>
+        <p>Network places without GVfs: sftp, smb and rsh as folders every program can open, through millerx-mount. Settings, Network: a page per connection, remembered passwords in one encrypted file behind a master password. Connect to server works again. Windows and Java programs ask before they run; Put back only from a trash that is yours.</p>
+      </description>
+    </release>
     <release version="0.9.0" date="2026-11-28">
       <description>
         <p>One millerX again: millerX Unleashed is a setting (Settings, Unleash, Clicks and drags: Classic or Unleashed). USB sticks straight from udisks2, with a notice when one is plugged in, Safe to remove and optional Automount. Restart now after an update. The copy bar counts bytes. Many fixes from a review of the whole program.</p>

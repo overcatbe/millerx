@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: millerx\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:05+0200\n"
+"POT-Creation-Date: 2026-11-29 15:43+0200\n"
 "PO-Revision-Date: 2026-11-23 08:30+0200\n"
 "Last-Translator: overcatbe\n"
 "Language-Team: German\n"
@@ -52,7 +52,7 @@ msgstr "%s: Die Datei hat sich beim Packen verändert"
 msgid "Finishing the archive"
 msgstr "Archiv wird abgeschlossen"
 
-#: src/column.c:172 src/column.c:325 src/window.c:578
+#: src/column.c:172 src/column.c:325 src/window.c:599
 #, c-format
 msgid "%s: %d item"
 msgid_plural "%s: %d items"
@@ -92,9 +92,10 @@ msgid "Link here"
 msgstr "Hier verknüpfen"
 
 #: src/column.c:1165 src/dialogs.c:27 src/dialogs.c:886 src/git.c:190
-#: src/udisks.c:561 src/window.c:306 src/window.c:317 src/window.c:899
-#: src/window.c:942 src/window.c:991 src/window.c:1079 src/window.c:1755
-#: src/window.c:1783 src/window.c:2688
+#: src/net.c:506 src/net.c:901 src/netset.c:45 src/netset.c:215
+#: src/netset.c:651 src/netstore.c:222 src/udisks.c:561 src/window.c:306
+#: src/window.c:317 src/window.c:925 src/window.c:968 src/window.c:1017
+#: src/window.c:1105 src/window.c:1781 src/window.c:1809 src/window.c:2714
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -199,7 +200,7 @@ msgid "Link to"
 msgstr "Verknüpfung zu"
 
 #. the folders' contents counted in the background, the files' added
-#: src/dialogs.c:282 src/dialogs.c:682 src/dialogs.c:694 src/dialogs.c:1416
+#: src/dialogs.c:282 src/dialogs.c:682 src/dialogs.c:694 src/dialogs.c:1419
 #: src/preview.c:1627 src/preview.c:1762
 msgid "Size"
 msgstr "Größe"
@@ -251,14 +252,14 @@ msgid_plural "Properties: %u items"
 msgstr[0] "Eigenschaften: %u Element"
 msgstr[1] "Eigenschaften: %u Elemente"
 
-#: src/dialogs.c:660 src/places.c:239 src/window.c:1789
+#: src/dialogs.c:660 src/places.c:239 src/window.c:1815
 #, c-format
 msgid "%u item"
 msgid_plural "%u items"
 msgstr[0] "%u Eintrag"
 msgstr[1] "%u Einträge"
 
-#: src/dialogs.c:673
+#: src/dialogs.c:673 src/netset.c:236
 msgid "Kind"
 msgstr "Art"
 
@@ -451,7 +452,7 @@ msgstr ""
 "Keine. Rechtsklick auf einen Ordner → Sortieren … gibt ihm eine eigene "
 "Reihenfolge."
 
-#: src/dialogs.c:1076 src/window.c:2051
+#: src/dialogs.c:1076 src/netset.c:231 src/window.c:2077
 msgid "Name"
 msgstr "Name"
 
@@ -459,15 +460,15 @@ msgstr "Name"
 msgid "Date (newest first)"
 msgstr "Datum (neueste zuerst)"
 
-#: src/dialogs.c:1078 src/window.c:2051
+#: src/dialogs.c:1078 src/window.c:2077
 msgid "Size (largest first)"
 msgstr "Größe (größte zuerst)"
 
-#: src/dialogs.c:1079 src/preview.c:1759 src/window.c:2052
+#: src/dialogs.c:1079 src/preview.c:1759 src/window.c:2078
 msgid "Type"
 msgstr "Typ"
 
-#: src/dialogs.c:1081 src/window.c:2064
+#: src/dialogs.c:1081 src/window.c:2090
 msgid "Reversed"
 msgstr "Umgekehrt"
 
@@ -535,7 +536,7 @@ msgstr "Aussehen"
 msgid "Unleash"
 msgstr "Unleash"
 
-#: src/dialogs.c:1262 src/dialogs.c:1395
+#: src/dialogs.c:1262 src/dialogs.c:1398
 msgid "Thumbnails"
 msgstr "Vorschaubilder"
 
@@ -551,67 +552,72 @@ msgstr "Programme"
 msgid "Tools"
 msgstr "Werkzeuge"
 
-#: src/dialogs.c:1278
+#. TRANSLATORS: a tab of the settings: servers (sftp, smb, rsh) and their passwords
+#: src/dialogs.c:1267
+msgid "Network"
+msgstr "Netzwerk"
+
+#: src/dialogs.c:1281
 msgid "Column dividers"
 msgstr "Spaltentrenner"
 
-#: src/dialogs.c:1279
+#: src/dialogs.c:1282
 msgid "Follow the theme (20 % lighter / darker)"
 msgstr "Dem Theme folgen (20 % heller / dunkler)"
 
-#: src/dialogs.c:1280 src/dialogs.c:1308
+#: src/dialogs.c:1283 src/dialogs.c:1311
 msgid "Own colour"
 msgstr "Eigene Farbe"
 
-#: src/dialogs.c:1297
+#: src/dialogs.c:1300
 msgid "Colour"
 msgstr "Farbe"
 
-#: src/dialogs.c:1300
+#: src/dialogs.c:1303
 msgid "Width (px)"
 msgstr "Breite (px)"
 
-#: src/dialogs.c:1302
+#: src/dialogs.c:1305
 msgid "Solid"
 msgstr "Durchgehend"
 
-#: src/dialogs.c:1303
+#: src/dialogs.c:1306
 msgid "Fading at the ends"
 msgstr "An den Enden ausblendend"
 
-#: src/dialogs.c:1305
+#: src/dialogs.c:1308
 msgid "Style"
 msgstr "Stil"
 
-#: src/dialogs.c:1306
+#: src/dialogs.c:1309
 msgid "Highlight colour"
 msgstr "Hervorhebungsfarbe"
 
-#: src/dialogs.c:1307
+#: src/dialogs.c:1310
 msgid "Follow the theme"
 msgstr "Dem Theme folgen"
 
-#: src/dialogs.c:1324 src/window.c:2611
+#: src/dialogs.c:1327 src/window.c:2637
 msgid "millerX"
 msgstr "millerX"
 
-#: src/dialogs.c:1325
+#: src/dialogs.c:1328
 msgid "Use for all GTK programs…"
 msgstr "Für alle GTK-Programme verwenden …"
 
-#: src/dialogs.c:1326
+#: src/dialogs.c:1329
 msgid "Remove from all"
 msgstr "Aus allen entfernen"
 
-#: src/dialogs.c:1332 src/dialogs.c:1347
+#: src/dialogs.c:1335 src/dialogs.c:1350
 msgid "System"
 msgstr "System"
 
-#: src/dialogs.c:1334
+#: src/dialogs.c:1337
 msgid "Browsing"
 msgstr "Navigation"
 
-#: src/dialogs.c:1337
+#: src/dialogs.c:1340
 msgid ""
 "Where new columns start. A column you drag keeps its own width; double-click "
 "its divider to bring it back to this one."
@@ -619,32 +625,32 @@ msgstr ""
 "Wo neue Spalten beginnen. Eine Spalte, die du ziehst, behält ihre eigene "
 "Breite; ein Doppelklick auf ihren Trenner setzt sie wieder auf diese zurück."
 
-#: src/dialogs.c:1339
+#: src/dialogs.c:1342
 msgid "Column width (px)"
 msgstr "Spaltenbreite (px)"
 
-#: src/dialogs.c:1340
+#: src/dialogs.c:1343
 msgid "Folders first"
 msgstr "Ordner zuerst"
 
-#: src/dialogs.c:1342
+#: src/dialogs.c:1345
 msgid "Sort by name"
 msgstr "Nach Namen sortieren"
 
-#: src/dialogs.c:1343
+#: src/dialogs.c:1346
 msgid "Show hidden files when millerX starts"
 msgstr "Versteckte Dateien beim Start von millerX anzeigen"
 
-#: src/dialogs.c:1345
+#: src/dialogs.c:1348
 msgid "Hidden files"
 msgstr "Versteckte Dateien"
 
-#: src/dialogs.c:1348
+#: src/dialogs.c:1351
 msgid "English"
 msgstr "Englisch"
 
 #. its file is gone
-#: src/dialogs.c:1360
+#: src/dialogs.c:1363
 msgid ""
 "System: the language your computer is set to (English where there is no "
 "translation). Takes effect the next time millerX starts."
@@ -652,11 +658,11 @@ msgstr ""
 "System: die Sprache, auf die dein Computer eingestellt ist (Englisch, wo es "
 "keine Übersetzung gibt). Gilt ab dem nächsten Start von millerX."
 
-#: src/dialogs.c:1365
+#: src/dialogs.c:1368
 msgid "Your own…"
 msgstr "Eigene …"
 
-#: src/dialogs.c:1366
+#: src/dialogs.c:1369
 #, c-format
 msgid ""
 "Add a language file (.po or .mo), for example one from millerX's extras on "
@@ -667,48 +673,48 @@ msgstr ""
 "von millerX auf GitHub. Für eine eigene kopiere %s und fülle die msgstr-"
 "Zeilen aus; leere Zeilen bleiben Englisch."
 
-#: src/dialogs.c:1374 src/dialogs.c:1376
+#: src/dialogs.c:1377 src/dialogs.c:1379
 msgid "Language"
 msgstr "Sprache"
 
-#: src/dialogs.c:1380
+#: src/dialogs.c:1383
 msgid "Takes effect after a restart."
 msgstr "Gilt nach einem Neustart."
 
-#: src/dialogs.c:1382 src/window.c:123
+#: src/dialogs.c:1385 src/window.c:123
 msgid "Restart now"
 msgstr "Jetzt neu starten"
 
-#: src/dialogs.c:1387
+#: src/dialogs.c:1390
 msgid "Preview"
 msgstr "Vorschau"
 
-#: src/dialogs.c:1390
+#: src/dialogs.c:1393
 msgid "Minimum width (px)"
 msgstr "Mindestbreite (px)"
 
 #. it takes the rest of the window
-#: src/dialogs.c:1391
+#: src/dialogs.c:1394
 msgid "Show names under thumbnails"
 msgstr "Namen unter den Vorschaubildern anzeigen"
 
-#: src/dialogs.c:1393
+#: src/dialogs.c:1396
 msgid "Gallery"
 msgstr "Galerie"
 
-#: src/dialogs.c:1397
+#: src/dialogs.c:1400
 msgid "Always"
 msgstr "Immer"
 
-#: src/dialogs.c:1398
+#: src/dialogs.c:1401
 msgid "Not in network folders"
 msgstr "Nicht in Netzwerkordnern"
 
-#: src/dialogs.c:1399
+#: src/dialogs.c:1402
 msgid "Never (plain icons)"
 msgstr "Nie (einfache Symbole)"
 
-#: src/dialogs.c:1402
+#: src/dialogs.c:1405
 msgid ""
 "Pictures in the gallery under a folder. A file you click is always shown "
 "big. Network folders (NFS, Samba, sshfs) can be slow with them."
@@ -716,27 +722,27 @@ msgstr ""
 "Bilder in der Galerie unter einem Ordner. Eine angeklickte Datei wird immer "
 "groß gezeigt. Netzwerkordner (NFS, Samba, sshfs) können damit langsam sein."
 
-#: src/dialogs.c:1404 src/places.c:976
+#: src/dialogs.c:1407 src/places.c:997
 msgid "Show"
 msgstr "Anzeigen"
 
-#: src/dialogs.c:1406
+#: src/dialogs.c:1409
 msgid "Tiny (about 64 px)"
 msgstr "Winzig (etwa 64 px)"
 
-#: src/dialogs.c:1407
+#: src/dialogs.c:1410
 msgid "Small (about 100 px)"
 msgstr "Klein (etwa 100 px)"
 
-#: src/dialogs.c:1408
+#: src/dialogs.c:1411
 msgid "Medium (about 200 px)"
 msgstr "Mittel (etwa 200 px)"
 
-#: src/dialogs.c:1409
+#: src/dialogs.c:1412
 msgid "Large (about 400 px)"
 msgstr "Groß (etwa 400 px)"
 
-#: src/dialogs.c:1413
+#: src/dialogs.c:1416
 msgid ""
 "How big the gallery's pictures are. Large ones are made again the first time "
 "(bigger thumbnails, a bigger cache); a wide pane gets more of them per row, "
@@ -746,60 +752,60 @@ msgstr ""
 "erstellt (größere Vorschaubilder, größerer Zwischenspeicher); ein breiter "
 "Bereich zeigt mehr davon pro Reihe, nicht größere."
 
-#: src/dialogs.c:1417
+#: src/dialogs.c:1420
 msgid "Cache (shared with Thunar)"
 msgstr "Zwischenspeicher (mit Thunar geteilt)"
 
-#: src/dialogs.c:1418
+#: src/dialogs.c:1421
 msgid "measuring…"
 msgstr "wird gemessen …"
 
-#: src/dialogs.c:1420
+#: src/dialogs.c:1423
 msgid "Clear…"
 msgstr "Leeren …"
 
-#: src/dialogs.c:1424
+#: src/dialogs.c:1427
 msgid "Now"
 msgstr "Jetzt"
 
-#: src/dialogs.c:1427
+#: src/dialogs.c:1430
 msgid "Keep at most (MB)"
 msgstr "Höchstens behalten (MB)"
 
-#: src/dialogs.c:1430
+#: src/dialogs.c:1433
 msgid "Forget unused after (days)"
 msgstr "Ungenutzte vergessen nach (Tagen)"
 
-#: src/dialogs.c:1431
+#: src/dialogs.c:1434
 msgid "Once a day when millerX starts"
 msgstr "Einmal am Tag beim Start von millerX"
 
-#: src/dialogs.c:1433
+#: src/dialogs.c:1436
 msgid "Clean up"
 msgstr "Aufräumen"
 
-#: src/dialogs.c:1435
+#: src/dialogs.c:1438
 msgid "Optional helpers (millerX works without them; untick to not use one)"
 msgstr ""
 "Zusatzprogramme (millerX geht auch ohne; Haken weg, um eines nicht zu nutzen)"
 
-#: src/dialogs.c:1438
+#: src/dialogs.c:1441
 msgid "Folders sorted their own way (all others: by name)"
 msgstr "Ordner mit eigener Sortierung (alle anderen: nach Namen)"
 
-#: src/dialogs.c:1448
+#: src/dialogs.c:1451
 msgid "Recognise files"
 msgstr "Dateien erkennen"
 
-#: src/dialogs.c:1450
+#: src/dialogs.c:1453
 msgid "By name, like other file managers"
 msgstr "Am Namen, wie andere Dateimanager"
 
-#: src/dialogs.c:1451
+#: src/dialogs.c:1454
 msgid "By content, when you open a file"
 msgstr "Am Inhalt, wenn du eine Datei öffnest"
 
-#: src/dialogs.c:1454
+#: src/dialogs.c:1457
 msgid ""
 "Other file managers go by the name: a “holiday.jpg” that is really a program "
 "shows as a picture and opens in the picture viewer. By content, millerX also "
@@ -817,20 +823,20 @@ msgstr ""
 "das Programm, das sie öffnet. Die Symbole in den Listen bleiben beim Namen. "
 "Kein Virenscanner: Es erwischt verkleidete Dateien, nicht jeden Trick."
 
-#: src/dialogs.c:1459
+#: src/dialogs.c:1462
 msgid "Recognise"
 msgstr "Erkennen"
 
-#: src/dialogs.c:1460 src/dialogs.c:1467 src/window.c:903 src/window.c:944
-#: src/window.c:995
+#: src/dialogs.c:1463 src/dialogs.c:1470 src/window.c:929 src/window.c:970
+#: src/window.c:1021
 msgid "Run"
 msgstr "Ausführen"
 
-#: src/dialogs.c:1461
+#: src/dialogs.c:1464
 msgid "Ask before running programs, scripts and launchers"
 msgstr "Vor dem Ausführen von Programmen, Skripten und Startern fragen"
 
-#: src/dialogs.c:1464
+#: src/dialogs.c:1467
 msgid ""
 "On: a double-click on a program, a script or a launcher (.desktop) says what "
 "it is and asks first; what you trusted runs at once. Off: everything runs at "
@@ -841,11 +847,11 @@ msgstr ""
 "hast, läuft sofort. Aus: Alles läuft sofort, ohne Frage, auch ein "
 "„urlaub.jpg“, das in Wahrheit ein Programm ist."
 
-#: src/dialogs.c:1468
+#: src/dialogs.c:1471
 msgid "Trust system programs (owned by root)"
 msgstr "Systemprogrammen vertrauen (gehören root)"
 
-#: src/dialogs.c:1471
+#: src/dialogs.c:1474
 msgid ""
 "On: what your distribution installed runs without asking, also after "
 "updates: a program, script or launcher that belongs to root, in folders that "
@@ -863,15 +869,15 @@ msgstr ""
 "Downloads, USB-Sticks) fragen weiterhin. Aus: Auch die fragen, und "
 "„Vertraut“ merkt sie sich, solange sie dieselbe Datei bleiben."
 
-#: src/dialogs.c:1479
+#: src/dialogs.c:1482
 msgid "Trusted (they run without asking while they stay the same file):"
 msgstr "Vertraut (laufen ohne Frage, solange sie dieselbe Datei bleiben):"
 
-#: src/dialogs.c:1485 src/dialogs.c:1781 src/window.c:2212 src/window.c:2274
+#: src/dialogs.c:1488 src/dialogs.c:1792 src/window.c:2238 src/window.c:2300
 msgid "Compare"
 msgstr "Vergleichen"
 
-#: src/dialogs.c:1488
+#: src/dialogs.c:1491
 msgid ""
 "Two files selected → Compare. \"auto\": meld, kdiff3, kompare or diffuse, "
 "whichever is there; none: the differences as text. Or your own command (the "
@@ -881,11 +887,11 @@ msgstr ""
 "diffuse, je nachdem, was da ist; keins davon: die Unterschiede als Text. "
 "Oder ein eigener Befehl (die zwei Dateien kommen ans Ende)."
 
-#: src/dialogs.c:1491
+#: src/dialogs.c:1494
 msgid "Compare with"
 msgstr "Vergleichen mit"
 
-#: src/dialogs.c:1493
+#: src/dialogs.c:1496
 msgid ""
 "Tools are part of millerX, not something added from outside. Each is off "
 "until you switch it on."
@@ -893,15 +899,15 @@ msgstr ""
 "Werkzeuge sind ein Teil von millerX, nichts von außen Hinzugefügtes. Jedes "
 "ist aus, bis du es einschaltest."
 
-#: src/dialogs.c:1499 src/git.c:479
+#: src/dialogs.c:1502 src/git.c:479
 msgid "Git"
 msgstr "Git"
 
-#: src/dialogs.c:1502
+#: src/dialogs.c:1505
 msgid "Colour file names by their Git state"
 msgstr "Dateinamen nach ihrem Git-Zustand färben"
 
-#: src/dialogs.c:1506
+#: src/dialogs.c:1509
 msgid ""
 "Inside a repository: green for new files, red for changed ones; a folder "
 "shows what's in it. millerX asks git about the folder you look at, and again "
@@ -916,17 +922,17 @@ msgstr ""
 "Einstellungen git Programme ausführen lassen könnten (Filter, Includes), "
 "bleibt ungefärbt."
 
-#: src/dialogs.c:1513
+#: src/dialogs.c:1516
 msgid "Devices"
 msgstr "Geräte"
 
-#: src/dialogs.c:1514
+#: src/dialogs.c:1517
 msgid "Automount: a stick plugged in mounts itself and opens a window"
 msgstr ""
 "Automatisch einhängen: ein eingesteckter Stick hängt sich selbst ein und "
 "öffnet ein Fenster"
 
-#: src/dialogs.c:1517
+#: src/dialogs.c:1520
 msgid ""
 "Off: millerX only tells you what was plugged in (its name, device, file "
 "system and size), with a button to mount it; you see where it was mounted, "
@@ -941,19 +947,19 @@ msgstr ""
 "selbst ein und öffnen sich in einem neuen Fenster. Verschlüsselte warten "
 "immer auf dich."
 
-#: src/dialogs.c:1527
+#: src/dialogs.c:1530
 msgid "Clicks and drags"
 msgstr "Klicken und Ziehen"
 
-#: src/dialogs.c:1529
+#: src/dialogs.c:1532
 msgid "Classic: right-click selects"
 msgstr "Klassisch: Rechtsklick wählt aus"
 
-#: src/dialogs.c:1530
+#: src/dialogs.c:1533
 msgid "Unleashed: right-click and drag only hold"
 msgstr "Unleashed: Rechtsklick und Ziehen halten nur fest"
 
-#: src/dialogs.c:1533
+#: src/dialogs.c:1536
 msgid ""
 "Classic: a right-click selects what it is on (and opens a folder); a drag "
 "carries the selection. Also the way for touch screens. Unleashed: a right-"
@@ -970,15 +976,15 @@ msgstr ""
 "Ordner, über dem du beim Ziehen kurz stillhältst, öffnet sich, sodass du "
 "hinuntergehen und drinnen ablegen kannst."
 
-#: src/dialogs.c:1539
+#: src/dialogs.c:1542
 msgid "Updates"
 msgstr "Aktualisierungen"
 
-#: src/dialogs.c:1540
+#: src/dialogs.c:1543
 msgid "Offer a restart when millerX was updated"
 msgstr "Neustart anbieten, wenn millerX aktualisiert wurde"
 
-#: src/dialogs.c:1543
+#: src/dialogs.c:1546
 msgid ""
 "After a package upgrade the running millerX is still the old one. On: a bar "
 "says so, with “Restart now”, and your windows come back where they were. "
@@ -989,46 +995,46 @@ msgstr ""
 "sie waren. Aus: keine Leiste; die neue Version startet, wenn du millerX das "
 "nächste Mal startest."
 
-#: src/dialogs.c:1591
+#: src/dialogs.c:1602
 msgid "Files in Miller columns, from / to where you are."
 msgstr "Dateien in Miller-Spalten, von / bis dorthin, wo du bist."
 
-#: src/dialogs.c:1678
+#: src/dialogs.c:1689
 msgid "✗ matches none of them"
 msgstr "✗ stimmt mit keiner überein"
 
-#: src/dialogs.c:1681
+#: src/dialogs.c:1692
 #, c-format
 msgid "✓ matches %s"
 msgstr "✓ stimmt mit %s überein"
 
-#: src/dialogs.c:1685
+#: src/dialogs.c:1696
 msgid "…when the file is read"
 msgstr "… sobald die Datei gelesen ist"
 
-#: src/dialogs.c:1708
+#: src/dialogs.c:1719
 #, c-format
 msgid "✗ couldn't read the file: %s"
 msgstr "✗ die Datei konnte nicht gelesen werden: %s"
 
-#: src/dialogs.c:1751
+#: src/dialogs.c:1762
 #, c-format
 msgid "Checksums: %s"
 msgstr "Prüfsummen: %s"
 
-#: src/dialogs.c:1754
+#: src/dialogs.c:1765
 msgid "_Close"
 msgstr "_Schließen"
 
-#: src/dialogs.c:1766
+#: src/dialogs.c:1777
 msgid "reading…"
 msgstr "wird gelesen …"
 
-#: src/dialogs.c:1774 src/window.c:2183 src/window.c:2264 src/window.c:2311
+#: src/dialogs.c:1785 src/window.c:2209 src/window.c:2290 src/window.c:2337
 msgid "Copy"
 msgstr "Kopieren"
 
-#: src/dialogs.c:1784
+#: src/dialogs.c:1795
 msgid "paste the checksum you were given"
 msgstr "die erhaltene Prüfsumme hier einfügen"
 
@@ -1375,6 +1381,787 @@ msgstr "die Datei ist beschädigt"
 msgid "the translation of “%s”: %s"
 msgstr "die Übersetzung von „%s“: %s"
 
+#: src/mount/millerx-mount.c:129
+msgid ""
+"Only sftp://, smb:// and rsh:// addresses, like sftp://you@server/folder or "
+"smb://server/share."
+msgstr ""
+"Nur Adressen mit sftp://, smb:// und rsh://, etwa sftp://you@server/folder "
+"oder smb://server/share."
+
+#: src/mount/millerx-mount.c:138 src/mount/millerx-mount.c:836
+#: src/mount/millerx-mount.c:870
+msgid "That name or server is too long for an address."
+msgstr "Dieser Name oder Server ist zu lang für eine Adresse."
+
+#: src/mount/millerx-mount.c:152
+msgid "That port isn't a number from 1 to 65535."
+msgstr "Dieser Port ist keine Zahl von 1 bis 65535."
+
+#: src/mount/millerx-mount.c:159 src/mount/millerx-mount.c:163
+msgid "That name or server has characters an address can't have."
+msgstr ""
+"Dieser Name oder Server enthält Zeichen, die in einer Adresse nicht "
+"vorkommen dürfen."
+
+#: src/mount/millerx-mount.c:167 src/netset.c:187
+msgid "A folder name with a line break can't be reached."
+msgstr "Ein Ordnername mit Zeilenumbruch ist nicht erreichbar."
+
+#: src/mount/millerx-mount.c:174
+msgid ""
+"A folder in the address can't be . or .. (it would lead out of the server's "
+"folders)."
+msgstr ""
+"Ein Ordner in der Adresse darf nicht . oder .. sein (das würde aus den "
+"Ordnern des Servers hinausführen)."
+
+#: src/mount/millerx-mount.c:178
+msgid "rsh always uses its own port; an rsh:// address has none."
+msgstr "rsh nutzt immer seinen eigenen Port; eine rsh://-Adresse hat keinen."
+
+#: src/mount/millerx-mount.c:187
+msgid "An smb address needs the share too: smb://server/share."
+msgstr "Eine smb-Adresse braucht auch die Freigabe: smb://server/share."
+
+#: src/mount/millerx-mount.c:191
+msgid "That share or server has characters an smb address can't have."
+msgstr ""
+"Diese Freigabe oder dieser Server enthält Zeichen, die in einer smb-Adresse "
+"nicht vorkommen dürfen."
+
+#: src/mount/millerx-mount.c:323
+msgid ""
+"The server has no sftp-server program (OpenSSH's), which rsh:// needs there."
+msgstr ""
+"Der Server hat kein sftp-server-Programm (das von OpenSSH), das rsh:// dort "
+"braucht."
+
+#: src/mount/millerx-mount.c:325
+msgid "Nothing answers rsh on that server (in.rshd isn't running there)."
+msgstr "Auf diesem Server antwortet nichts auf rsh (in.rshd läuft dort nicht)."
+
+#: src/mount/millerx-mount.c:327 src/mount/millerx-mount.c:501
+msgid "The server doesn't answer."
+msgstr "Der Server antwortet nicht."
+
+#: src/mount/millerx-mount.c:329
+msgid ""
+"The server didn't let you in: rsh needs your name in its ~/.rhosts or /etc/"
+"hosts.equiv."
+msgstr ""
+"Der Server hat dich nicht hineingelassen: rsh braucht deinen Namen in seiner "
+"~/.rhosts oder /etc/hosts.equiv."
+
+#: src/mount/millerx-mount.c:331 src/mount/millerx-mount.c:497
+#: src/mount/millerx-mount.c:762
+msgid "There's no server by that name."
+msgstr "Es gibt keinen Server mit diesem Namen."
+
+#: src/mount/millerx-mount.c:333 src/mount/millerx-mount.c:503
+#: src/mount/millerx-mount.c:646
+msgid "That folder isn't there on the server."
+msgstr "Diesen Ordner gibt es auf dem Server nicht."
+
+#: src/mount/millerx-mount.c:487
+msgid ""
+"The server's key has changed since last time. That can be an attack (someone "
+"in between). Check with whoever runs the server; if it really changed, "
+"remove its old line from ~/.ssh/known_hosts."
+msgstr ""
+"Der Schlüssel des Servers hat sich seit dem letzten Mal geändert. Das kann "
+"ein Angriff sein (jemand dazwischen). Frag bei dem nach, der den Server "
+"betreibt; wenn er sich wirklich geändert hat, entferne seine alte Zeile aus "
+"~/.ssh/known_hosts."
+
+#: src/mount/millerx-mount.c:491
+msgid "The server's fingerprint wasn't accepted, so nothing was connected."
+msgstr ""
+"Der Fingerabdruck des Servers wurde nicht angenommen, also wurde nichts "
+"verbunden."
+
+#: src/mount/millerx-mount.c:493 src/mount/millerx-mount.c:974
+msgid "The key's passphrase wasn't accepted."
+msgstr "Die Passphrase des Schlüssels wurde nicht angenommen."
+
+#: src/mount/millerx-mount.c:495
+msgid ""
+"The server didn't let you in: a wrong password, or your key isn't accepted "
+"there."
+msgstr ""
+"Der Server hat dich nicht hineingelassen: ein falsches Passwort, oder dein "
+"Schlüssel wird dort nicht angenommen."
+
+#: src/mount/millerx-mount.c:499
+msgid "The server refuses: nothing answers ssh on that port."
+msgstr "Der Server lehnt ab: Auf diesem Port antwortet nichts auf ssh."
+
+#: src/mount/millerx-mount.c:618
+msgid ""
+"The first connection to this server. If you can, compare the fingerprint "
+"with the server's own (its admin knows it); it is remembered after this, and "
+"a change is warned about."
+msgstr ""
+"Die erste Verbindung zu diesem Server. Wenn du kannst, vergleiche den "
+"Fingerabdruck mit dem des Servers selbst (sein Admin kennt ihn); danach wird "
+"er gemerkt, und vor einer Änderung wird gewarnt."
+
+#: src/mount/millerx-mount.c:621
+msgid "A new server"
+msgstr "Ein neuer Server"
+
+#: src/mount/millerx-mount.c:627 src/net.c:507 src/net.c:902 src/netset.c:214
+#: src/netset.c:510 src/netset.c:652 src/places.c:1138
+msgid "Connect"
+msgstr "Verbinden"
+
+#: src/mount/millerx-mount.c:711
+msgid "That name has characters an smb address can't have."
+msgstr ""
+"Dieser Name enthält Zeichen, die in einer smb-Adresse nicht vorkommen dürfen."
+
+#: src/mount/millerx-mount.c:717
+#, c-format
+msgid "smb:// needs %s, which isn't installed.\n"
+msgstr "smb:// braucht %s, das nicht installiert ist.\n"
+
+#: src/mount/millerx-mount.c:735
+msgid "That password wasn't accepted. "
+msgstr "Dieses Passwort wurde nicht angenommen. "
+
+#: src/mount/millerx-mount.c:736
+msgid "The password for the share:"
+msgstr "Das Passwort für die Freigabe:"
+
+#: src/mount/millerx-mount.c:739 src/mount/millerx-mount.c:968 src/net.c:617
+#: src/net.c:621 src/net.c:724
+msgid "Not connected."
+msgstr "Nicht verbunden."
+
+#: src/mount/millerx-mount.c:752 src/mount/millerx-mount.c:777
+#: src/mount/millerx-mount.c:975
+msgid "The server didn't accept the password."
+msgstr "Der Server hat das Passwort nicht angenommen."
+
+#: src/mount/millerx-mount.c:760
+msgid "Not allowed: polkit said no (or pkexec isn't there)."
+msgstr "Nicht erlaubt: polkit hat nein gesagt (oder pkexec fehlt)."
+
+#: src/mount/millerx-mount.c:761
+msgid "There's no share by that name on the server."
+msgstr "Auf dem Server gibt es keine Freigabe mit diesem Namen."
+
+#: src/mount/millerx-mount.c:763
+msgid "The server doesn't answer smb (port 445, or the one given)."
+msgstr "Der Server antwortet nicht auf smb (Port 445 oder der angegebene)."
+
+#: src/mount/millerx-mount.c:764
+msgid "This system's kernel has no smb (cifs) support."
+msgstr "Der Kernel dieses Systems kann kein smb (cifs)."
+
+#: src/mount/millerx-mount.c:771 src/mount/millerx-mount.c:859
+#: src/mount/millerx-mount.c:905 src/mount/millerx-mount.c:986 src/net.c:623
+msgid "It couldn't be connected."
+msgstr "Es konnte nicht verbunden werden."
+
+#: src/mount/millerx-mount.c:797
+msgid "A domain is only for smb:// addresses."
+msgstr "Eine Domäne gibt es nur für smb://-Adressen."
+
+#: src/mount/millerx-mount.c:801
+msgid "A key file is only for sftp:// addresses."
+msgstr "Eine Schlüsseldatei gibt es nur für sftp://-Adressen."
+
+#: src/mount/millerx-mount.c:805
+msgid "A key's passphrase is only for sftp://, and only with --password-stdin."
+msgstr ""
+"Eine Schlüssel-Passphrase gibt es nur für sftp:// und nur mit --password-"
+"stdin."
+
+#: src/mount/millerx-mount.c:811 src/mount/millerx-mount.c:831
+#: src/mount/millerx-mount.c:891
+msgid "There's no place for network folders ($XDG_RUNTIME_DIR)."
+msgstr "Es gibt keinen Platz für Netzwerkordner ($XDG_RUNTIME_DIR)."
+
+#: src/mount/millerx-mount.c:817
+msgid "sftp:// needs sshfs, which isn't installed (Slackware: n/sshfs)."
+msgstr "sftp:// braucht sshfs, das nicht installiert ist (Slackware: n/sshfs)."
+
+#: src/mount/millerx-mount.c:826
+msgid "rsh:// needs rsh, which isn't installed (Slackware: n/netkit-rsh)."
+msgstr ""
+"rsh:// braucht rsh, das nicht installiert ist (Slackware: n/netkit-rsh)."
+
+#: src/mount/millerx-mount.c:1026 src/mount/millerx-mount.c:1038
+#: src/udisks.c:367
+msgid ""
+"Something still uses it (a program, or a terminal open in it). Close that "
+"and try again."
+msgstr ""
+"Etwas benutzt es noch (ein Programm oder ein darin offenes Terminal). "
+"Schließe das und versuche es noch einmal."
+
+#: src/mount/millerx-mount.c:1028 src/mount/millerx-mount.c:1040 src/net.c:831
+msgid "It couldn't be let go of."
+msgstr "Es konnte nicht getrennt werden."
+
+#. only ours
+#: src/mount/millerx-mount.c:1065 src/mount/millerx-mount.c:1074
+msgid "That isn't a network folder of millerx-mount."
+msgstr "Das ist kein Netzwerkordner von millerx-mount."
+
+#: src/mount/millerx-mount.c:1115
+msgid ""
+"usage: millerx-mount [--password-stdin] [--secret-is-passphrase] [--identity "
+"FILE] [--domain DOMAIN] ADDRESS\n"
+"       ADDRESS: sftp://[user@]host[:port][/folder] | smb://"
+"[user@]host[:port]/share[/folder]\n"
+"                rsh://[user@]host[/folder]   (no encryption: for networks "
+"you trust)\n"
+"       millerx-mount --list | --unmount FOLDER|ADDRESS | --clean\n"
+msgstr ""
+"Aufruf: millerx-mount [--password-stdin] [--secret-is-passphrase] [--"
+"identity DATEI] [--domain DOMÄNE] ADRESSE\n"
+"       ADRESSE: sftp://[user@]host[:port][/folder] | smb://"
+"[user@]host[:port]/share[/folder]\n"
+"                rsh://[user@]host[/folder]   (keine Verschlüsselung: für "
+"Netzwerke, denen du vertraust)\n"
+"       millerx-mount --list | --unmount ORDNER|ADRESSE | --clean\n"
+
+#: src/mount/millerx-mount.c:1149
+msgid ""
+"The key file needs its whole path (from /), without commas, spaces, quotes "
+"or %."
+msgstr ""
+"Die Schlüsseldatei braucht ihren ganzen Pfad (ab /), ohne Kommas, "
+"Leerzeichen, Anführungszeichen oder %."
+
+#: src/mount/millerx-mount.c:1155
+msgid "That domain has characters a domain can't have."
+msgstr "Diese Domäne enthält Zeichen, die eine Domäne nicht haben darf."
+
+#: src/net.c:526
+msgid "Remember it (in millerX's password file, behind the master password)"
+msgstr "Merken (in der Passwortdatei von millerX, hinter dem Master-Passwort)"
+
+#: src/net.c:559
+msgid "Show or hide it"
+msgstr "Anzeigen oder verstecken"
+
+#. the stored (or just typed) one wasn't accepted: ask, and try again
+#: src/net.c:595 src/net.c:716
+#, c-format
+msgid "The passphrase of the key %s:"
+msgstr "Die Passphrase des Schlüssels %s:"
+
+#: src/net.c:596 src/net.c:718
+#, c-format
+msgid "The password for %s:"
+msgstr "Das Passwort für %s:"
+
+#: src/net.c:600
+msgid "That passphrase wasn't accepted."
+msgstr "Diese Passphrase wurde nicht angenommen."
+
+#: src/net.c:600
+msgid "That password wasn't accepted."
+msgstr "Dieses Passwort wurde nicht angenommen."
+
+#: src/net.c:624 src/places.c:611
+#, c-format
+msgid "Couldn't connect to %s"
+msgstr "Keine Verbindung zu %s"
+
+#: src/net.c:643
+msgid "Network places need millerx-mount"
+msgstr "Netzwerkorte brauchen millerx-mount"
+
+#: src/net.c:644
+msgid ""
+"It comes with millerX; this installation doesn't have it. Reinstall millerX."
+msgstr ""
+"Es gehört zu millerX; diese Installation hat es nicht. Installiere millerX "
+"neu."
+
+#: src/net.c:672 src/net.c:853
+msgid "Couldn't start millerx-mount"
+msgstr "millerx-mount konnte nicht gestartet werden"
+
+#: src/net.c:678 src/places.c:644
+#, c-format
+msgid "Connecting to %s …"
+msgstr "Verbinde mit %s …"
+
+#: src/net.c:717
+msgid "(ssh's own)"
+msgstr "(der eigene von ssh)"
+
+#: src/net.c:829
+msgid "Disconnected."
+msgstr "Getrennt."
+
+#: src/net.c:832
+msgid "Couldn't disconnect"
+msgstr "Trennen nicht möglich"
+
+#: src/net.c:857
+msgid "Disconnecting …"
+msgstr "Wird getrennt …"
+
+#: src/net.c:875
+msgid "It works."
+msgstr "Es funktioniert."
+
+#: src/net.c:876
+#, c-format
+msgid "Connected to %s."
+msgstr "Verbunden mit %s."
+
+#: src/netset.c:109
+msgid "Key passphrase"
+msgstr "Schlüssel-Passphrase"
+
+#. after the eye toggled it
+#: src/netset.c:109 src/netset.c:250 src/netset.c:271
+msgid "Password"
+msgstr "Passwort"
+
+#: src/netset.c:110
+#, c-format
+msgid "%d (the usual)"
+msgstr "%d (der übliche)"
+
+#: src/netset.c:114
+msgid "stored (the eye shows it)"
+msgstr "gespeichert (das Auge zeigt es)"
+
+#: src/netset.c:116
+msgid "none, or ask when connecting"
+msgstr "keine, oder beim Verbinden fragen"
+
+#: src/netset.c:117
+msgid "asked when connecting, if empty"
+msgstr "wird beim Verbinden erfragt, wenn leer"
+
+#: src/netset.c:165
+msgid "The port is a number from 1 to 65535 (empty: the usual one)."
+msgstr "Der Port ist eine Zahl von 1 bis 65535 (leer: der übliche)."
+
+#: src/netset.c:167
+msgid "The server's address is missing."
+msgstr "Die Adresse des Servers fehlt."
+
+#: src/netset.c:170 src/netset.c:172
+msgid "The server's address has characters an address can't have."
+msgstr ""
+"Die Adresse des Servers enthält Zeichen, die in einer Adresse nicht "
+"vorkommen dürfen."
+
+#: src/netset.c:175 src/netset.c:177
+msgid "The user name has characters an address can't have."
+msgstr ""
+"Der Benutzername enthält Zeichen, die in einer Adresse nicht vorkommen "
+"dürfen."
+
+#: src/netset.c:179
+msgid "An smb connection needs the share's name."
+msgstr "Eine smb-Verbindung braucht den Namen der Freigabe."
+
+#: src/netset.c:182
+msgid "The share's name has characters an smb address can't have."
+msgstr ""
+"Der Name der Freigabe enthält Zeichen, die in einer smb-Adresse nicht "
+"vorkommen dürfen."
+
+#: src/netset.c:185
+msgid "The domain has characters it can't have."
+msgstr "Die Domäne enthält Zeichen, die sie nicht haben darf."
+
+#: src/netset.c:189
+msgid "The key file's path can't have a comma or a line break in it."
+msgstr ""
+"Der Pfad der Schlüsseldatei darf kein Komma und keinen Zeilenumbruch "
+"enthalten."
+
+#: src/netset.c:209
+msgid "New connection"
+msgstr "Neue Verbindung"
+
+#: src/netset.c:212 src/netset.c:325 src/netset.c:411 src/window.c:1636
+msgid "Delete"
+msgstr "Löschen"
+
+#: src/netset.c:213
+msgid "Test"
+msgstr "Testen"
+
+#: src/netset.c:216
+msgid "Save"
+msgstr "Speichern"
+
+#: src/netset.c:230
+msgid "as it shows in the Computer column"
+msgstr "wie es in der Spalte Computer erscheint"
+
+#: src/netset.c:233
+msgid "sftp: SSH (encrypted)"
+msgstr "sftp: SSH (verschlüsselt)"
+
+#: src/netset.c:234
+msgid "smb: Windows or Samba share"
+msgstr "smb: Windows- oder Samba-Freigabe"
+
+#: src/netset.c:235
+msgid "rsh: no encryption (trusted networks only)"
+msgstr "rsh: keine Verschlüsselung (nur vertrauenswürdige Netzwerke)"
+
+#: src/netset.c:238
+msgid "server.example.org, 192.168.1.10, or a name from ~/.ssh/config"
+msgstr "server.example.org, 192.168.1.10 oder ein Name aus ~/.ssh/config"
+
+#: src/netset.c:239
+msgid "Server"
+msgstr "Server"
+
+#: src/netset.c:244
+msgid "Port"
+msgstr "Port"
+
+#: src/netset.c:246
+msgid "empty: as ~/.ssh/config says, or your own name"
+msgstr "leer: wie ~/.ssh/config sagt, oder dein eigener Name"
+
+#: src/netset.c:247
+msgid "User"
+msgstr "Benutzer"
+
+#: src/netset.c:251
+msgid "SSH key"
+msgstr "SSH-Schlüssel"
+
+#: src/netset.c:254
+msgid "Log in with"
+msgstr "Anmelden mit"
+
+#: src/netset.c:256
+msgid "The key file"
+msgstr "Die Schlüsseldatei"
+
+#: src/netset.c:262
+msgid "None: ssh's own keys and agent"
+msgstr "Keiner: die eigenen Schlüssel und der Agent von ssh"
+
+#: src/netset.c:266
+msgid ""
+"None chosen: ssh uses its own keys, your agent and ~/.ssh/config, as always."
+msgstr ""
+"Keiner gewählt: ssh nutzt wie immer seine eigenen Schlüssel, deinen Agenten "
+"und ~/.ssh/config."
+
+#: src/netset.c:267
+msgid "Key file"
+msgstr "Schlüsseldatei"
+
+#: src/netset.c:274
+msgid "Remember it (encrypted, behind the master password)"
+msgstr "Merken (verschlüsselt, hinter dem Master-Passwort)"
+
+#: src/netset.c:278
+msgid "music, public, …"
+msgstr "musik, public, …"
+
+#: src/netset.c:279
+msgid "Share"
+msgstr "Freigabe"
+
+#: src/netset.c:281
+msgid "usually empty (WORKGROUP)"
+msgstr "meist leer (WORKGROUP)"
+
+#: src/netset.c:282
+msgid "Domain"
+msgstr "Domäne"
+
+#: src/netset.c:284
+msgid "empty: the top (sftp: /, smb: the share)"
+msgstr "leer: ganz oben (sftp: /, smb: die Freigabe)"
+
+#: src/netset.c:285
+msgid "Folder to open"
+msgstr "Zu öffnender Ordner"
+
+#: src/netset.c:286
+msgid ""
+"No encryption: use only on networks you trust. rsh needs your name in the "
+"server's ~/.rhosts and OpenSSH's sftp-server there."
+msgstr ""
+"Keine Verschlüsselung: nur in Netzwerken verwenden, denen du vertraust. rsh "
+"braucht deinen Namen in der ~/.rhosts des Servers und dort das sftp-server "
+"von OpenSSH."
+
+#: src/netset.c:323 src/netset.c:409
+#, c-format
+msgid "Delete the connection “%s”?"
+msgstr "Die Verbindung „%s“ löschen?"
+
+#: src/netset.c:324 src/netset.c:410
+msgid ""
+"Its stored password goes too. A server it is connected to stays connected "
+"until you let go of it."
+msgstr ""
+"Ihr gespeichertes Passwort geht mit. Ein Server, mit dem sie verbunden ist, "
+"bleibt verbunden, bis du ihn trennst."
+
+#: src/netset.c:330 src/netset.c:416
+msgid "Couldn't save the connections"
+msgstr "Die Verbindungen konnten nicht gespeichert werden"
+
+#: src/netset.c:367
+msgid "Couldn't save the connection"
+msgstr "Die Verbindung konnte nicht gespeichert werden"
+
+#: src/netset.c:445
+msgid "The master password was changed."
+msgstr "Das Master-Passwort wurde geändert."
+
+#: src/netset.c:452
+msgid "Forget all stored passwords?"
+msgstr "Alle gespeicherten Passwörter vergessen?"
+
+#: src/netset.c:453
+msgid ""
+"The password file is deleted, and with it every stored password and the "
+"master password. The connections stay; their passwords are asked again when "
+"you connect, and you can remember them anew (with a new master password)."
+msgstr ""
+"Die Passwortdatei wird gelöscht und mit ihr jedes gespeicherte Passwort und "
+"das Master-Passwort. Die Verbindungen bleiben; ihre Passwörter werden beim "
+"Verbinden wieder erfragt, und du kannst sie neu merken lassen (mit einem "
+"neuen Master-Passwort)."
+
+#: src/netset.c:455
+msgid "Forget all"
+msgstr "Alle vergessen"
+
+#: src/netset.c:458
+msgid "Couldn't delete the password file"
+msgstr "Die Passwortdatei konnte nicht gelöscht werden"
+
+#: src/netset.c:490
+msgid ""
+"None yet. “New connection…” sets one up: the server, how to log in, and the "
+"folder to open."
+msgstr ""
+"Noch keine. „Neue Verbindung …“ richtet eine ein: den Server, wie du dich "
+"anmeldest, und den zu öffnenden Ordner."
+
+#: src/netset.c:504
+msgid "  ● connected"
+msgstr "  ● verbunden"
+
+#: src/netset.c:505
+msgid " · passphrase remembered"
+msgstr " · Passphrase gemerkt"
+
+#: src/netset.c:505
+msgid " · password remembered"
+msgstr " · Passwort gemerkt"
+
+#: src/netset.c:510 src/places.c:1136
+msgid "Disconnect"
+msgstr "Trennen"
+
+#: src/netset.c:514
+msgid "Edit…"
+msgstr "Bearbeiten …"
+
+#: src/netset.c:518
+msgid "Delete this connection"
+msgstr "Diese Verbindung löschen"
+
+#: src/netset.c:535
+msgid ""
+"No passwords stored. The first “Remember it” asks you to choose a master "
+"password."
+msgstr ""
+"Keine Passwörter gespeichert. Das erste „Merken“ bittet dich, ein Master-"
+"Passwort zu wählen."
+
+#: src/netset.c:536
+msgid "Stored passwords: open until millerX quits."
+msgstr "Gespeicherte Passwörter: offen, bis millerX beendet wird."
+
+#: src/netset.c:537
+msgid ""
+"Stored passwords: locked. The master password opens them when one is needed."
+msgstr ""
+"Gespeicherte Passwörter: gesperrt. Das Master-Passwort öffnet sie, wenn "
+"eines gebraucht wird."
+
+#: src/netset.c:544
+msgid "~/.ssh/config names no servers."
+msgstr "~/.ssh/config nennt keine Server."
+
+#: src/netset.c:592
+msgid ""
+"sftp, smb and rsh servers as folders every program can open. Connected ones "
+"are in the Computer column."
+msgstr ""
+"sftp-, smb- und rsh-Server als Ordner, die jedes Programm öffnen kann. "
+"Verbundene stehen in der Spalte Computer."
+
+#: src/netset.c:599
+msgid "Connections"
+msgstr "Verbindungen"
+
+#: src/netset.c:608
+msgid "New connection…"
+msgstr "Neue Verbindung …"
+
+#: src/netset.c:611
+msgid "Passwords"
+msgstr "Passwörter"
+
+#: src/netset.c:617
+msgid "Change master password…"
+msgstr "Master-Passwort ändern …"
+
+#: src/netset.c:618
+msgid "Forget all passwords…"
+msgstr "Alle Passwörter vergessen …"
+
+#: src/netset.c:619
+msgid ""
+"For a forgotten master password: the stored passwords go, the connections "
+"stay."
+msgstr ""
+"Für ein vergessenes Master-Passwort: Die gespeicherten Passwörter "
+"verschwinden, die Verbindungen bleiben."
+
+#: src/netset.c:624
+msgid ""
+"Encrypted in ~/.config/millerx/servers.pw (libsodium: Argon2id, XChaCha20-"
+"Poly1305). Without the master password nobody can read them, millerX neither."
+msgstr ""
+"Verschlüsselt in ~/.config/millerx/servers.pw (libsodium: Argon2id, "
+"XChaCha20-Poly1305). Ohne das Master-Passwort kann sie niemand lesen, auch "
+"millerX nicht."
+
+#: src/netset.c:631
+msgid "Servers from ~/.ssh/config (ticked: shown in Computer)"
+msgstr "Server aus ~/.ssh/config (angehakt: in Computer gezeigt)"
+
+#: src/netset.c:634
+msgid ""
+"Git hosts (github.com, gitlab.com, codeberg.org …) start hidden: their ssh "
+"only speaks git."
+msgstr ""
+"Git-Hosts (github.com, gitlab.com, codeberg.org …) sind anfangs versteckt: "
+"Ihr ssh spricht nur git."
+
+#: src/netset.c:650
+msgid "Connect to server"
+msgstr "Mit Server verbinden"
+
+#: src/netset.c:651
+msgid "Saved connections…"
+msgstr "Gespeicherte Verbindungen …"
+
+#: src/netset.c:656
+msgid ""
+"sftp://you@server/folder (your ssh keys and ~/.ssh/config work as they are), "
+"smb://server/share, or rsh://server (no encryption: only on networks you "
+"trust). A saved connection's address uses its stored password."
+msgstr ""
+"sftp://you@server/folder (deine ssh-Schlüssel und ~/.ssh/config "
+"funktionieren, wie sie sind), smb://server/share oder rsh://server (keine "
+"Verschlüsselung: nur in Netzwerken, denen du vertraust). Die Adresse einer "
+"gespeicherten Verbindung nutzt ihr gespeichertes Passwort."
+
+#: src/netset.c:706 src/places.c:642
+msgid "Not a server address"
+msgstr "Keine Serveradresse"
+
+#: src/netset.c:707
+msgid ""
+"Start it with sftp://, smb:// or rsh://, for example sftp://you@server/"
+"folder."
+msgstr ""
+"Beginne sie mit sftp://, smb:// oder rsh://, zum Beispiel sftp://you@server/"
+"folder."
+
+#: src/netstore.c:96 src/netstore.c:107
+msgid "The password file isn't one of millerX's."
+msgstr "Die Passwortdatei ist keine von millerX."
+
+#: src/netstore.c:112
+msgid "Not enough memory to open the password file."
+msgstr "Nicht genug Speicher, um die Passwortdatei zu öffnen."
+
+#: src/netstore.c:140
+msgid "Wrong master password."
+msgstr "Falsches Master-Passwort."
+
+#: src/netstore.c:221
+msgid "Choose a master password"
+msgstr "Wähle ein Master-Passwort"
+
+#: src/netstore.c:221 src/netstore.c:237
+msgid "Master password"
+msgstr "Master-Passwort"
+
+#: src/netstore.c:223
+msgid "Set"
+msgstr "Festlegen"
+
+#. not destroyed with its window: the code below still touches it after gtk_dialog_run
+#: src/netstore.c:223 src/udisks.c:560 src/udisks.c:561
+msgid "Unlock"
+msgstr "Entsperren"
+
+#: src/netstore.c:227
+msgid ""
+"millerX keeps your server passwords in one encrypted file, locked with a "
+"master password. You type it once each time millerX runs, when a stored "
+"password is first needed. Nobody can open the file without it: not even "
+"millerX, so don't lose it (forgetting it only means typing the server "
+"passwords again)."
+msgstr ""
+"millerX bewahrt deine Server-Passwörter in einer verschlüsselten Datei auf, "
+"gesperrt mit einem Master-Passwort. Du tippst es einmal pro Start von "
+"millerX ein, wenn zum ersten Mal ein gespeichertes Passwort gebraucht wird. "
+"Ohne es kann niemand die Datei öffnen: nicht einmal millerX, also verliere "
+"es nicht (es zu vergessen heißt nur, die Server-Passwörter noch einmal "
+"einzutippen)."
+
+#: src/netstore.c:231
+msgid ""
+"The server passwords are locked. The master password opens them until "
+"millerX quits."
+msgstr ""
+"Die Server-Passwörter sind gesperrt. Das Master-Passwort öffnet sie, bis "
+"millerX beendet wird."
+
+#: src/netstore.c:240
+msgid "The same again"
+msgstr "Noch einmal dasselbe"
+
+#: src/netstore.c:249
+msgid "The two aren't the same."
+msgstr "Die beiden sind nicht gleich."
+
+#: src/netstore.c:251
+msgid "At least 8 characters, please: it guards all your server passwords."
+msgstr "Bitte mindestens 8 Zeichen: Es schützt alle deine Server-Passwörter."
+
+#: src/netstore.c:291 src/netstore.c:374
+msgid "Couldn't save the password file"
+msgstr "Die Passwortdatei konnte nicht gespeichert werden"
+
+#: src/netstore.c:325
+msgid "Couldn't open the password file"
+msgstr "Die Passwortdatei konnte nicht geöffnet werden"
+
 #. writes a temp file, then renames
 #: src/places.c:62
 msgid "Couldn't save the bookmarks"
@@ -1395,7 +2182,7 @@ msgstr "Lesezeichen gesetzt: %s"
 msgid "Bookmark removed: %s"
 msgstr "Lesezeichen entfernt: %s"
 
-#: src/places.c:121 src/window.c:681
+#: src/places.c:121 src/window.c:707
 #, c-format
 msgid "Not found: %s"
 msgstr "Nicht gefunden: %s"
@@ -1414,7 +2201,7 @@ msgstr "„%s“ entfernen"
 msgid "Bookmark “%s”"
 msgstr "„%s“ als Lesezeichen"
 
-#: src/places.c:238 src/window.c:397
+#: src/places.c:238 src/window.c:408
 msgid "Trash"
 msgstr "Papierkorb"
 
@@ -1422,152 +2209,152 @@ msgstr "Papierkorb"
 msgid "empty"
 msgstr "leer"
 
-#: src/places.c:370
+#: src/places.c:380
 msgid "File System"
 msgstr "Dateisystem"
 
-#: src/places.c:480 src/places.c:1074
+#: src/places.c:492 src/places.c:1146
 msgid "Connect to server…"
 msgstr "Mit Server verbinden …"
 
-#: src/places.c:572
+#: src/places.c:587
 msgid "Not mounted: click to mount it."
 msgstr "Nicht eingehängt: zum Einhängen klicken."
 
-#: src/places.c:573
+#: src/places.c:588
 msgid "Encrypted: click to unlock it."
 msgstr "Verschlüsselt: zum Entsperren klicken."
 
-#: src/places.c:574
+#: src/places.c:589
 msgid ""
-"sftp://, smb://, ftp://, dav:// … through GVfs. Click to enter an address."
+"sftp://, smb:// and rsh:// through millerx-mount; your saved connections are "
+"in Settings → Network. Click to enter an address."
 msgstr ""
-"sftp://, smb://, ftp://, dav:// … über GVfs. Klicken, um eine Adresse "
+"sftp://, smb:// und rsh:// über millerx-mount; deine gespeicherten "
+"Verbindungen sind unter Einstellungen → Netzwerk. Klicke, um eine Adresse "
 "einzugeben."
 
-#: src/places.c:594
-#, c-format
-msgid "Couldn't connect to %s"
-msgstr "Keine Verbindung zu %s"
+#: src/places.c:591
+msgid "Not connected: click to connect."
+msgstr "Nicht verbunden: zum Verbinden klicken."
 
-#: src/places.c:618
-msgid "Connect to server"
-msgstr "Mit Server verbinden"
-
-#: src/places.c:627
-msgid "Not a server address"
-msgstr "Keine Serveradresse"
-
-#: src/places.c:627
+#: src/places.c:642
 msgid "Use sftp://, smb://, ftp://, dav:// or nfs:// in front of the server."
 msgstr "Schreib sftp://, smb://, ftp://, dav:// oder nfs:// vor den Server."
 
-#: src/places.c:629
-#, c-format
-msgid "Connecting to %s …"
-msgstr "Verbinde mit %s …"
-
-#: src/places.c:715 src/places.c:812
+#: src/places.c:736 src/places.c:833
 #, c-format
 msgid "Couldn't mount %s"
 msgstr "%s konnte nicht eingehängt werden"
 
-#: src/places.c:725 src/places.c:1102
+#: src/places.c:746 src/places.c:1174
 #, c-format
 msgid "Mounted: %s"
 msgstr "Eingehängt: %s"
 
-#: src/places.c:740 src/places.c:834
+#: src/places.c:761 src/places.c:855
 #, c-format
 msgid "Mounting %s …"
 msgstr "%s wird eingehängt …"
 
-#: src/places.c:754
+#: src/places.c:775
 #, c-format
 msgid "Couldn't eject %s"
 msgstr "%s konnte nicht ausgeworfen werden"
 
-#: src/places.c:754 src/places.c:843
+#: src/places.c:775 src/places.c:864
 #, c-format
 msgid "Couldn't unmount %s"
 msgstr "%s konnte nicht ausgehängt werden"
 
-#: src/places.c:759 src/places.c:848
+#: src/places.c:780 src/places.c:869
 #, c-format
 msgid "%s: safe to remove"
 msgstr "%s: kann sicher entfernt werden"
 
-#: src/places.c:761 src/places.c:848
+#: src/places.c:782 src/places.c:869
 #, c-format
 msgid "%s unmounted"
 msgstr "%s ausgehängt"
 
-#: src/places.c:819
+#: src/places.c:840
 #, c-format
 msgid "Mounted %s at %s"
 msgstr "%s eingehängt unter %s"
 
-#: src/places.c:843
+#: src/places.c:864
 #, c-format
 msgid "Couldn't make %s safe to remove"
 msgstr "%s konnte nicht sicher entfernt werden"
 
-#: src/places.c:871
+#: src/places.c:892
 #, c-format
 msgid "Writing what is left to %s and unmounting …"
 msgstr "Schreibe den Rest auf %s und hänge aus …"
 
-#: src/places.c:873
+#: src/places.c:894
 #, c-format
 msgid "Switching %s off …"
 msgstr "Schalte %s ab …"
 
-#: src/places.c:966
+#: src/places.c:987
 #, c-format
 msgid "%s (%s) is mounted at %s"
 msgstr "%s (%s) ist eingehängt unter %s"
 
-#: src/places.c:968 src/window.c:900 src/window.c:1081 src/window.c:2166
-#: src/window.c:2169 src/window.c:2247 src/window.c:2249 src/window.c:2297
-#: src/window.c:2300
+#: src/places.c:989 src/window.c:926 src/window.c:1107 src/window.c:2192
+#: src/window.c:2195 src/window.c:2273 src/window.c:2275 src/window.c:2323
+#: src/window.c:2326
 msgid "Open"
 msgstr "Öffnen"
 
-#: src/places.c:970
+#: src/places.c:991
 #, c-format
 msgid "%s plugged in (%s). It is encrypted."
 msgstr "%s eingesteckt (%s). Es ist verschlüsselt."
 
-#: src/places.c:971 src/places.c:1067
+#: src/places.c:992 src/places.c:1129
 msgid "Unlock…"
 msgstr "Entsperren…"
 
-#: src/places.c:973
+#: src/places.c:994
 #, c-format
 msgid "%s plugged in (%s)."
 msgstr "%s eingesteckt (%s)."
 
-#: src/places.c:974 src/places.c:1065
+#: src/places.c:995 src/places.c:1127
 msgid "Mount"
 msgstr "Einhängen"
 
-#: src/places.c:1057 src/window.c:2167 src/window.c:2298
+#: src/places.c:1076
+msgid "Hidden. Settings → Network shows it again."
+msgstr "Versteckt. Einstellungen → Netzwerk zeigt es wieder."
+
+#: src/places.c:1119 src/window.c:2193 src/window.c:2324
 msgid "Open in new window"
 msgstr "In neuem Fenster öffnen"
 
-#: src/places.c:1069
+#: src/places.c:1131
 msgid "Unmount"
 msgstr "Aushängen"
 
-#: src/places.c:1071
+#: src/places.c:1133
 msgid "Safe to remove"
 msgstr "Sicher entfernen"
 
-#: src/places.c:1075
+#: src/places.c:1140
+msgid "Hide"
+msgstr "Verstecken"
+
+#: src/places.c:1142
+msgid "Edit connections…"
+msgstr "Verbindungen bearbeiten …"
+
+#: src/places.c:1147
 msgid "Refresh (F5)"
 msgstr "Neu laden (F5)"
 
-#: src/places.c:1115
+#: src/places.c:1187
 #, c-format
 msgid "Drive connected: %s (drive button to open)"
 msgstr "Laufwerk angeschlossen: %s (zum Öffnen der Laufwerksknopf)"
@@ -1627,6 +2414,7 @@ msgstr[1] "<b>%u Einträge ausgewählt</b>"
 msgid "Files"
 msgstr "Dateien"
 
+#. on a server: its address
 #: src/preview.c:1679 src/preview.c:1806
 msgid "Where"
 msgstr "Ort"
@@ -1849,7 +2637,7 @@ msgstr "Papierkorb wird geleert …"
 msgid "Put back"
 msgstr "Zurücklegen"
 
-#: src/trash.c:317 src/window.c:2196 src/window.c:2268 src/window.c:2322
+#: src/trash.c:317 src/window.c:2222 src/window.c:2294 src/window.c:2348
 msgid "Delete permanently…"
 msgstr "Endgültig löschen …"
 
@@ -1872,14 +2660,6 @@ msgstr "%s Datenträger"
 msgid "%s, encrypted"
 msgstr "%s, verschlüsselt"
 
-#: src/udisks.c:367
-msgid ""
-"Something still uses it (a program, or a terminal open in it). Close that "
-"and try again."
-msgstr ""
-"Etwas benutzt es noch (ein Programm oder ein darin offenes Terminal). "
-"Schließe das und versuche es noch einmal."
-
 #: src/udisks.c:370
 #, c-format
 msgid "Not allowed: %s"
@@ -1888,11 +2668,6 @@ msgstr "Nicht erlaubt: %s"
 #: src/udisks.c:543
 msgid "Wrong passphrase."
 msgstr "Falsche Passphrase."
-
-#. not destroyed with its window: the code below still touches it after gtk_dialog_run
-#: src/udisks.c:560 src/udisks.c:561
-msgid "Unlock"
-msgstr "Entsperren"
 
 #: src/udisks.c:565
 #, c-format
@@ -2010,7 +2785,7 @@ msgstr ""
 "\n"
 "Dafür braucht es root-Rechte."
 
-#: src/window.c:293 src/window.c:2215 src/window.c:2328
+#: src/window.c:293 src/window.c:2241 src/window.c:2354
 msgid "Open as root…"
 msgstr "Als root öffnen …"
 
@@ -2026,36 +2801,36 @@ msgstr "ROOT: Computer"
 msgid "Computer"
 msgstr "Computer"
 
-#: src/window.c:403
+#: src/window.c:396 src/window.c:414
 #, c-format
 msgid "ROOT: %s"
 msgstr "ROOT: %s"
 
-#: src/window.c:533
+#: src/window.c:554
 msgid "Computer: click a disk to open it, right-click to eject"
 msgstr "Computer: Laufwerk anklicken zum Öffnen, Rechtsklick zum Auswerfen"
 
 #. TRANSLATORS: "/boot: 28 items, 3 selected" (the plural goes by the 28)
-#: src/window.c:576
+#: src/window.c:597
 #, c-format
 msgid "%s: %d item, %d selected"
 msgid_plural "%s: %d items, %d selected"
 msgstr[0] "%s: %d Eintrag, %d ausgewählt"
 msgstr[1] "%s: %d Einträge, %d ausgewählt"
 
-#: src/window.c:707
+#: src/window.c:733
 msgid "Hidden files shown"
 msgstr "Versteckte Dateien sichtbar"
 
-#: src/window.c:707
+#: src/window.c:733
 msgid "Hidden files hidden"
 msgstr "Versteckte Dateien verborgen"
 
-#: src/window.c:863
+#: src/window.c:889
 msgid "Trusted"
 msgstr "Vertraut"
 
-#: src/window.c:864
+#: src/window.c:890
 msgid ""
 "Run it, and from now on without asking, as long as it stays the same file. "
 "Settings → Programs lists what you trusted."
@@ -2063,7 +2838,7 @@ msgstr ""
 "Jetzt ausführen und ab jetzt ohne Frage, solange es dieselbe Datei bleibt. "
 "Einstellungen → Programme zeigt, was du als vertraut markiert hast."
 
-#: src/window.c:872
+#: src/window.c:898
 msgid ""
 "You trusted it before, but it has changed since: an update, or another file "
 "under the same name."
@@ -2071,29 +2846,29 @@ msgstr ""
 "Du hast ihm vertraut, aber es hat sich seitdem geändert: ein Update oder "
 "eine andere Datei unter demselben Namen."
 
-#: src/window.c:882
+#: src/window.c:908
 msgid "Couldn't remember it as trusted."
 msgstr "Konnte es nicht als vertraut speichern."
 
-#: src/window.c:897
+#: src/window.c:923
 #, c-format
 msgid "“%s” is a script"
 msgstr "„%s“ ist ein Skript"
 
-#: src/window.c:898
+#: src/window.c:924
 msgid "Run it, or open it to read what it does?"
 msgstr "Ausführen oder öffnen, um nachzulesen, was es tut?"
 
-#: src/window.c:901
+#: src/window.c:927
 msgid "Run in terminal"
 msgstr "Im Terminal ausführen"
 
-#: src/window.c:938
+#: src/window.c:964
 #, c-format
 msgid "“%s” is a program"
 msgstr "„%s“ ist ein Programm"
 
-#: src/window.c:940
+#: src/window.c:966
 msgid ""
 "Whatever its name says, this file is a program. It runs with your rights and "
 "can do anything you can. Run it only if you trust where it came from."
@@ -2102,16 +2877,16 @@ msgstr ""
 "Rechten und kann alles, was du kannst. Führe es nur aus, wenn du der Quelle "
 "vertraust."
 
-#: src/window.c:962
+#: src/window.c:988
 msgid "No program for text files is set."
 msgstr "Für Textdateien ist kein Programm eingestellt."
 
-#: src/window.c:986
+#: src/window.c:1012
 #, c-format
 msgid "“%s” is a launcher"
 msgstr "„%s“ ist ein Starter"
 
-#: src/window.c:987
+#: src/window.c:1013
 #, c-format
 msgid ""
 "It calls itself “%s” and runs:\n"
@@ -2126,25 +2901,25 @@ msgstr ""
 "\n"
 "Führe ihn nur aus, wenn du der Quelle vertraust."
 
-#: src/window.c:988
+#: src/window.c:1014
 msgid "(no command given)"
 msgstr "(kein Befehl angegeben)"
 
-#: src/window.c:992
+#: src/window.c:1018
 msgid "Open as text"
 msgstr "Als Text öffnen"
 
-#: src/window.c:1072
+#: src/window.c:1098
 #, c-format
 msgid "“%s” is a Java program"
 msgstr "„%s“ ist ein Java-Programm"
 
-#: src/window.c:1072
+#: src/window.c:1098
 #, c-format
 msgid "“%s” is a Windows program"
 msgstr "„%s“ ist ein Windows-Programm"
 
-#: src/window.c:1075
+#: src/window.c:1101
 msgid ""
 "Opening it runs it (through Java, when it's installed) with your rights, and "
 "it can do anything you can. Open it only if you trust where it came from."
@@ -2153,7 +2928,7 @@ msgstr ""
 "deinen Rechten, und es kann alles, was du kannst. Öffne es nur, wenn du der "
 "Quelle vertraust."
 
-#: src/window.c:1077
+#: src/window.c:1103
 msgid ""
 "Opening it runs it (through Wine, when it's installed) with your rights, and "
 "it can do anything you can. Open it only if you trust where it came from."
@@ -2162,15 +2937,15 @@ msgstr ""
 "deinen Rechten, und es kann alles, was du kannst. Öffne es nur, wenn du der "
 "Quelle vertraust."
 
-#: src/window.c:1214
+#: src/window.c:1240
 msgid "Couldn't run it"
 msgstr "Konnte nicht ausgeführt werden"
 
-#: src/window.c:1281 src/window.c:1355
+#: src/window.c:1307 src/window.c:1381
 msgid "No terminal found"
 msgstr "Kein Terminal gefunden"
 
-#: src/window.c:1282 src/window.c:1356
+#: src/window.c:1308 src/window.c:1382
 msgid ""
 "Install a terminal (xterm, xfce4-terminal, konsole, …) or set the TERMINAL "
 "environment variable to the one you use."
@@ -2178,59 +2953,59 @@ msgstr ""
 "Installiere ein Terminal (xterm, xfce4-terminal, konsole, …) oder setze die "
 "Umgebungsvariable TERMINAL auf deines."
 
-#: src/window.c:1363
+#: src/window.c:1389
 msgid "New folder"
 msgstr "Neuer Ordner"
 
-#: src/window.c:1363
+#: src/window.c:1389
 msgid "New Folder"
 msgstr "Neuer Ordner"
 
-#: src/window.c:1370 src/window.c:1372
+#: src/window.c:1396 src/window.c:1398
 msgid "Couldn't create the folder"
 msgstr "Der Ordner konnte nicht erstellt werden"
 
-#: src/window.c:1386
+#: src/window.c:1412
 msgid "New file"
 msgstr "Neue Datei"
 
-#: src/window.c:1386
+#: src/window.c:1412
 msgid "New File"
 msgstr "Neue Datei"
 
-#: src/window.c:1394 src/window.c:1396
+#: src/window.c:1420 src/window.c:1422
 msgid "Couldn't create the file"
 msgstr "Die Datei konnte nicht erstellt werden"
 
-#: src/window.c:1416
+#: src/window.c:1442
 msgid "Rename"
 msgstr "Umbenennen"
 
-#: src/window.c:1420
+#: src/window.c:1446
 #, c-format
 msgid "“%s” already exists."
 msgstr "„%s“ gibt es schon."
 
-#: src/window.c:1421 src/window.c:1427
+#: src/window.c:1447 src/window.c:1453
 msgid "Couldn't rename"
 msgstr "Konnte nicht umbenannt werden"
 
-#: src/window.c:1485
+#: src/window.c:1511
 msgid "Some items couldn't be deleted"
 msgstr "Manches konnte nicht gelöscht werden"
 
-#: src/window.c:1489
+#: src/window.c:1515
 #, c-format
 msgid "%u item deleted"
 msgid_plural "%u items deleted"
 msgstr[0] "%u Eintrag gelöscht"
 msgstr[1] "%u Einträge gelöscht"
 
-#: src/window.c:1565 src/window.c:1586
+#: src/window.c:1591 src/window.c:1612
 msgid "Can't move to trash"
 msgstr "Kann nicht in den Papierkorb verschieben"
 
-#: src/window.c:1574
+#: src/window.c:1600
 #, c-format
 msgid ""
 "%s: %s\n"
@@ -2250,15 +3025,15 @@ msgstr ""
 "\n"
 "Stattdessen endgültig löschen?"
 
-#: src/window.c:1578
+#: src/window.c:1604
 msgid "Root can't move this to a trash"
 msgstr "root kann das nicht in einen Papierkorb verschieben"
 
-#: src/window.c:1578 src/window.c:1586
+#: src/window.c:1604 src/window.c:1612
 msgid "Delete permanently"
 msgstr "Endgültig löschen"
 
-#: src/window.c:1585
+#: src/window.c:1611
 #, c-format
 msgid ""
 "%s: %s\n"
@@ -2269,7 +3044,7 @@ msgstr ""
 "\n"
 "Stattdessen endgültig löschen?"
 
-#: src/window.c:1593
+#: src/window.c:1619
 #, c-format
 msgid "%u item moved to root's trash (/root/.local/share/Trash, not yours)"
 msgid_plural ""
@@ -2281,21 +3056,21 @@ msgstr[1] ""
 "%u Elemente in roots Papierkorb verschoben (/root/.local/share/Trash, nicht "
 "deiner)"
 
-#: src/window.c:1597
+#: src/window.c:1623
 #, c-format
 msgid "%u item moved to the trash"
 msgid_plural "%u items moved to the trash"
 msgstr[0] "%u Eintrag in den Papierkorb verschoben"
 msgstr[1] "%u Einträge in den Papierkorb verschoben"
 
-#: src/window.c:1608
+#: src/window.c:1634
 #, c-format
 msgid "Delete %u item permanently?"
 msgid_plural "Delete %u items permanently?"
 msgstr[0] "%u Eintrag endgültig löschen?"
 msgstr[1] "%u Einträge endgültig löschen?"
 
-#: src/window.c:1609
+#: src/window.c:1635
 #, c-format
 msgid ""
 "%s\n"
@@ -2306,229 +3081,231 @@ msgstr ""
 "\n"
 "Das lässt sich nicht rückgängig machen."
 
-#: src/window.c:1610
-msgid "Delete"
-msgstr "Löschen"
-
-#: src/window.c:1677
+#: src/window.c:1703
 #, c-format
 msgid "%u item cut"
 msgid_plural "%u items cut"
 msgstr[0] "%u Eintrag ausgeschnitten"
 msgstr[1] "%u Einträge ausgeschnitten"
 
-#: src/window.c:1679
+#: src/window.c:1705
 #, c-format
 msgid "%u item copied"
 msgid_plural "%u items copied"
 msgstr[0] "%u Eintrag kopiert"
 msgstr[1] "%u Einträge kopiert"
 
-#: src/window.c:1725
+#: src/window.c:1751
 msgid "Nothing to paste"
 msgstr "Nichts zum Einfügen"
 
-#: src/window.c:1754
+#: src/window.c:1780
 msgid "Extract to"
 msgstr "Entpacken nach"
 
-#: src/window.c:1756
+#: src/window.c:1782
 msgid "Extract"
 msgstr "Entpacken"
 
-#: src/window.c:1782 src/window.c:1783
+#: src/window.c:1808 src/window.c:1809
 msgid "Compress"
 msgstr "Packen"
 
-#: src/window.c:1790
+#: src/window.c:1816
 #, c-format
 msgid "Pack “%s” into an archive in the same folder:"
 msgstr "„%s“ in ein Archiv im selben Ordner packen:"
 
-#: src/window.c:1817
+#: src/window.c:1843
 #, c-format
 msgid "“%s” already exists. Pick another name."
 msgstr "„%s“ gibt es schon. Bitte einen anderen Namen wählen."
 
-#: src/window.c:1818
+#: src/window.c:1844
 msgid "Couldn't compress"
 msgstr "Packen fehlgeschlagen"
 
-#: src/window.c:1868
+#: src/window.c:1894
 msgid "Couldn't tell what kind of file this is"
 msgstr "Dateityp nicht erkennbar"
 
-#: src/window.c:1870
+#: src/window.c:1896
 msgid "Couldn't set the default program"
 msgstr "Standardprogramm konnte nicht gesetzt werden"
 
-#: src/window.c:1874
+#: src/window.c:1900
 #, c-format
 msgid "%s opens with %s now"
 msgstr "%s öffnet jetzt mit %s"
 
-#: src/window.c:2051
+#: src/window.c:2077
 msgid "Date modified (newest first)"
 msgstr "Änderungsdatum (neueste zuerst)"
 
-#: src/window.c:2070
+#: src/window.c:2096
 msgid "Back to name"
 msgstr "Zurück zu Name"
 
-#: src/window.c:2076
+#: src/window.c:2102
 #, c-format
 msgid "Sort “%s”"
 msgstr "„%s“ sortieren"
 
-#: src/window.c:2121
+#: src/window.c:2147
 msgid "Set default"
 msgstr "Als Standard festlegen"
 
-#: src/window.c:2131
+#: src/window.c:2157
 msgid "Other application…"
 msgstr "Anderes Programm…"
 
-#: src/window.c:2134
+#: src/window.c:2160
 msgid "Check file type"
 msgstr "Dateityp prüfen"
 
-#: src/window.c:2137
+#: src/window.c:2163
 msgid "Open with"
 msgstr "Öffnen mit"
 
-#: src/window.c:2177 src/window.c:2258 src/window.c:2305
+#: src/window.c:2203 src/window.c:2284 src/window.c:2331
 msgid "Extract here"
 msgstr "Hier entpacken"
 
-#: src/window.c:2178 src/window.c:2259 src/window.c:2306
+#: src/window.c:2204 src/window.c:2285 src/window.c:2332
 msgid "Extract to…"
 msgstr "Entpacken nach…"
 
-#: src/window.c:2180 src/window.c:2261 src/window.c:2308
+#: src/window.c:2206 src/window.c:2287 src/window.c:2334
 msgid "Compress…"
 msgstr "Packen …"
 
-#: src/window.c:2182 src/window.c:2263 src/window.c:2310
+#: src/window.c:2208 src/window.c:2289 src/window.c:2336
 msgid "Cut"
 msgstr "Ausschneiden"
 
-#: src/window.c:2186 src/window.c:2314
+#: src/window.c:2212 src/window.c:2340
 #, c-format
 msgid "Paste into “%s”"
 msgstr "Einfügen in „%s“"
 
-#: src/window.c:2191 src/window.c:2199
+#: src/window.c:2217 src/window.c:2225
 msgid "Paste"
 msgstr "Einfügen"
 
-#: src/window.c:2194 src/window.c:2266 src/window.c:2320
+#: src/window.c:2220 src/window.c:2292 src/window.c:2346
 msgid "Rename…"
 msgstr "Umbenennen …"
 
-#: src/window.c:2195 src/window.c:2267 src/window.c:2321
+#: src/window.c:2221 src/window.c:2293 src/window.c:2347
 msgid "Move to trash"
 msgstr "In den Papierkorb verschieben"
 
-#: src/window.c:2202
+#: src/window.c:2228
 msgid "New folder…"
 msgstr "Neuer Ordner …"
 
-#: src/window.c:2203
+#: src/window.c:2229
 msgid "New file…"
 msgstr "Neue Datei …"
 
 #. the highlighted folder, else this column's own
-#: src/window.c:2205 src/window.c:2325
+#: src/window.c:2231 src/window.c:2351
 msgid "Open terminal here"
 msgstr "Terminal hier öffnen"
 
 #. the held item, in its column's repository
-#: src/window.c:2208 src/window.c:2270 src/window.c:2333
+#: src/window.c:2234 src/window.c:2296 src/window.c:2359
 msgid "Copy path"
 msgstr "Pfad kopieren"
 
-#: src/window.c:2210 src/window.c:2272 src/window.c:2330
+#: src/window.c:2236 src/window.c:2298 src/window.c:2356
 msgid "Checksums…"
 msgstr "Prüfsummen …"
 
-#: src/window.c:2213 src/window.c:2326
+#: src/window.c:2239 src/window.c:2352
 msgid "Add to bookmarks"
 msgstr "Zu den Lesezeichen"
 
-#: src/window.c:2217 src/window.c:2275 src/window.c:2335
+#: src/window.c:2243 src/window.c:2301 src/window.c:2361
 msgid "Properties…"
 msgstr "Eigenschaften …"
 
-#: src/window.c:2219
+#: src/window.c:2245
 msgid "Show hidden files"
 msgstr "Versteckte Dateien anzeigen"
 
-#: src/window.c:2253
+#: src/window.c:2279
 msgid "Show in column"
 msgstr "In der Spalte zeigen"
 
-#: src/window.c:2270
+#: src/window.c:2296
 msgid "Copy paths"
 msgstr "Pfade kopieren"
 
-#: src/window.c:2620
+#: src/window.c:2646
 msgid "Parent folder (Backspace, Alt+Up)"
 msgstr "Übergeordneter Ordner (Rücktaste, Alt+Pfeil hoch)"
 
-#: src/window.c:2622
+#: src/window.c:2648
 msgid "Home (Alt+Home)"
 msgstr "Persönlicher Ordner (Alt+Pos1)"
 
-#: src/window.c:2624
+#: src/window.c:2650
 msgid "Computer: disks, USB sticks, network (Alt+/)"
 msgstr "Computer: Laufwerke, USB-Sticks, Netzwerk (Alt+/)"
 
-#: src/window.c:2628
+#: src/window.c:2654
 msgid "Bookmarks (Ctrl+D adds this folder)"
 msgstr "Lesezeichen (Strg+D fügt diesen Ordner hinzu)"
 
-#: src/window.c:2632
+#: src/window.c:2658
 msgid "New window"
 msgstr "Neues Fenster"
 
-#: src/window.c:2638
+#: src/window.c:2664
 msgid "Open this folder as root…"
 msgstr "Diesen Ordner als root öffnen …"
 
-#: src/window.c:2644
+#: src/window.c:2670
 msgid "Search here…"
 msgstr "Hier suchen …"
 
-#: src/window.c:2648
+#: src/window.c:2674
 msgid "Settings…"
 msgstr "Einstellungen …"
 
-#: src/window.c:2651
+#: src/window.c:2677
 msgid "About millerX"
 msgstr "Über millerX"
 
-#: src/window.c:2701
+#: src/window.c:2727
 msgid ""
 "<b>You are root:</b> every change here is made as administrator. Be careful."
 msgstr ""
 "<b>Du bist root:</b> Jede Änderung hier geschieht als Administrator. "
 "Vorsicht."
 
-#: src/window.c:2791 src/window.c:2799
+#: src/window.c:2817 src/window.c:2825
 msgid "Not now"
 msgstr "Gerade nicht"
 
-#: src/window.c:2791
+#: src/window.c:2817
 msgid ""
 "Files are still being copied, moved or packed. Restart when that is done."
 msgstr ""
 "Es werden noch Dateien kopiert, verschoben oder gepackt. Starte neu, wenn "
 "das fertig ist."
 
-#: src/window.c:2799
+#: src/window.c:2825
 msgid "Files are still being deleted. Restart when that is done."
 msgstr "Es werden noch Dateien gelöscht. Starte neu, wenn das fertig ist."
 
-#: src/window.c:2839
+#: src/window.c:2865
 msgid "Couldn't restart millerX"
 msgstr "millerX konnte nicht neu gestartet werden"
+
+#~ msgid ""
+#~ "sftp://, smb://, ftp://, dav:// … through GVfs. Click to enter an address."
+#~ msgstr ""
+#~ "sftp://, smb://, ftp://, dav:// … über GVfs. Klicken, um eine Adresse "
+#~ "einzugeben."

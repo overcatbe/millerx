@@ -4,7 +4,13 @@ A small, native file browser with **Miller columns**: every folder from `/` down
 where you are sits in its own column, and the selected file is previewed on the right.
 Like a mind map of your disk. Written in C with GTK 3 and GIO.
 
-> **New in 0.9.0:** **millerX Unleashed is a setting now**: Settings → Unleash →
+> **New in 0.9.1:** **network places without GVfs**: sftp, smb and rsh as folders every
+> program can open · **Settings → Network**, a page per connection (thanks, SCerovec, for rsh) ·
+> remembered passwords in **one encrypted file** behind a master password, no keyring needed ·
+> **Connect to server…** works again · Windows and Java programs **ask before they run** · Put back
+> only from a trash that is yours.
+>
+> **0.9.0:** **millerX Unleashed is a setting now**: Settings → Unleash →
 > **Clicks and drags**, Classic (right-click selects, as always; also the touch-screen way) or
 > Unleashed (right-click and drag only hold, folders open under a drag) · **USB sticks without
 > GVfs**, straight from udisks2, with a notice when one is plugged in and **Safe to remove**;
@@ -132,8 +138,22 @@ millerX carries his name.
   columns, Escape goes back. Hidden files only when they are shown.
 - **Computer column** (the computer button, Alt+/): all your disks with free space and a fill bar,
   USB sticks, cards and discs straight from udisks2 (one click mounts, encrypted ones ask for their
-  passphrase; right-click: Unmount, Safe to remove), network shares and GVfs places (sftp://,
-  smb://), and "Connect to server…". A disk opens to the right like any folder.
+  passphrase; right-click: Unmount, Safe to remove), network places (see below), shares mounted
+  through /etc/fstab, and "Connect to server…". A disk opens to the right like any folder.
+- **Network places** without GVfs: **sftp://**, **smb://** (Windows and Samba shares) and
+  **rsh://** become folders every program can open (a terminal, an editor), through the small
+  `millerx-mount` that comes with millerX. Set up your connections in Settings → **Network**,
+  each with its own page (name, server, port, user, password or SSH key, share, the folder to
+  open, Test, Connect), or type an address into the location bar. The servers your
+  `~/.ssh/config` names show up by themselves (git hosts like github.com stay hidden; hide any
+  other with a right-click). Connected ones sit in the Computer column with Disconnect; the
+  location bar and the title say `sftp://server/folder`, not where it is mounted.
+- **Passwords** you choose to remember go into **one encrypted file behind a master password**
+  (`~/.config/millerx/servers.pw`, libsodium: Argon2id and XChaCha20-Poly1305). You type the master
+  password once each time millerX runs, the first time a stored one is needed. Without it nobody
+  can read them, millerX neither; forgotten, "Forget all passwords" starts over and the
+  connections stay. A password never goes on a command line or into a plain file: millerx-mount
+  gets it on a pipe. A server seen for the first time shows its fingerprint and asks.
 - **A stick plugged in** gets a notice: its name, device, file system and size, with Mount and
   Show; you see where it was mounted, and "Safe to remove" writes out what is left, unmounts it and
   switches it off. Or Settings → Tools → **Automount** (off by default): it mounts itself and opens
@@ -301,6 +321,7 @@ millerx
 ├── GTK 3            the window, columns and dialogs
 │   └── GLib/GIO, Pango, Cairo, gdk-pixbuf   (come with GTK)
 ├── libarchive       looking into, unpacking and packing archives
+├── libsodium        the encrypted file for remembered server passwords
 └── libwebp          WebP pictures (optional: left out if it isn't there when building)
 ```
 
@@ -315,7 +336,10 @@ Optional helpers shows which ones it found):
 | Compare two files | `meld`, `kdiff3`, `kompare` or `diffuse` (or your own, in Settings) | the differences as text (`diff -u`) |
 | Blender files' pictures | `blender-thumbnailer` (comes with Blender; also found in `/opt/blender`, else the newest `/opt/blender-*`) | the .blend icon |
 | USB sticks, cards, discs | udisks2 (gvfs when udisks2 isn't running) | only disks already mounted |
-| Connect to server | gvfs | no network places |
+| sftp:// network places | `sshfs` (FUSE; Slackware: n/sshfs) | no sftp:// |
+| smb:// network places | the kernel's cifs + `pkexec` and a polkit agent (no mount.cifs needed) | no smb:// |
+| rsh:// network places | `rsh` (Slackware: n/netkit-rsh) and OpenSSH's `sftp-server` on the server | no rsh:// |
+| ftp://, dav:// and other addresses | gvfs | only sftp, smb and rsh |
 | Open terminal here, Git's Status / Log / Diff | any terminal (`$TERMINAL` or one of 17 known) | a message saying none was found |
 | Git actions (off by default) | `git` | no Git menu |
 
@@ -408,6 +432,10 @@ daemon. To have millerX started for it when none is running, put this into
 Name=org.freedesktop.FileManager1
 Exec=/usr/bin/millerx --dbus
 ```
+
+Network connections are in `~/.config/millerx/servers` (no passwords in it; mode 0600), their
+remembered passwords encrypted in `~/.config/millerx/servers.pw`; Settings → Network shows and
+changes both. Hidden servers of `~/.ssh/config` are listed there too (`[hidden]`).
 
 Folders with their own sorting are kept in `~/.config/millerx/sorting.conf`, one per line
 (`date`, `size`, `type` or `name`, a tab, `1` if reversed, a tab, the folder). The settings

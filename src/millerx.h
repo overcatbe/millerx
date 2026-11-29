@@ -352,7 +352,68 @@ gboolean arc_create(const char *out, int format, char **paths, const char *base,
 void places_fill_bookmarks(Win *w);
 gboolean path_on_network(const char *path);
 /* the Computer column (places.c); its rows' kind is in C_MTIME */
-enum { K_DISK, K_MOUNT, K_VOLUME, K_CONNECT, K_UD_MOUNTED, K_UD_UNMOUNTED, K_UD_LOCKED };
+enum { K_DISK, K_MOUNT, K_VOLUME, K_CONNECT, K_UD_MOUNTED, K_UD_UNMOUNTED, K_UD_LOCKED, K_NET };
+void computer_refresh_all(void);                /* every window's Computer column */
+gboolean computer_select_path(Win *w, const char *path);   /* select the row of that mount; FALSE if none */
+void net_leave_everywhere(const char *mount_dir);          /* every window steps out of it */
+
+/* ---- network places (net.c: connections, millerx-mount; netstore.c: passwords; netset.c: Settings) ---- */
+typedef struct {
+    char *id;                  /* "c-…" in ~/.config/millerx/servers; NULL/"" for a new one */
+    char *name, *type;         /* type: sftp, smb, rsh */
+    char *host, *user, *folder, *share, *domain, *keyfile;
+    int port;                  /* 0: the protocol's own */
+    gboolean use_key;          /* sftp: log in with an ssh key (keyfile, or ssh's own) */
+    gboolean remember;         /* its password (or key passphrase) is kept in servers.pw */
+} NetConn;
+typedef void (*NetDone)(Win *w, const char *folder, gpointer data);
+typedef void (*NetRowFn)(Column *c, const char *name, const char *mount, GObject *obj, const char *info);
+GPtrArray *net_conns(void);
+NetConn *net_conn_find(GPtrArray *a, const char *id);
+NetConn *net_conn_copy(const NetConn *c);
+void net_conn_free(NetConn *c);
+gboolean net_conn_save(NetConn *c, GError **err);
+gboolean net_conn_delete(const char *id, GError **err);
+char *net_conn_url(const NetConn *c);
+char *net_conn_mount(const NetConn *c);
+gboolean net_is_url(const char *s);
+char *net_dir(void);
+gboolean net_mounted(const char *dir);
+gboolean net_is_ours(const char *mount_dir);
+char *net_mount_root(const char *path);
+char *net_address(const char *path);
+char *net_title(const char *path);
+char *net_shown_path(GFile *f);                 /* sftp://biz/var on a server, else the path */
+GPtrArray *net_ssh_hosts(void);                 /* name, where, name, where … */
+gboolean net_host_hidden(const char *name, const char *where);
+void net_host_set_hidden(const char *name, gboolean hide);
+void net_connect(Win *w, const NetConn *c, NetDone done, gpointer data);
+void net_open_url(Win *w, const char *url, NetDone done, gpointer data);
+void net_show(Win *w, const char *folder);
+void net_disconnect(Win *w, const char *mount_dir);
+void net_connect_given(Win *w, const NetConn *c, const char *given, NetDone done, gpointer data);
+void net_test(Win *w, const NetConn *c, const char *given, GtkWindow *parent);
+void places_gvfs_connect(Win *w, const char *addr);   /* ftp://, dav://: GVfs, where installed */
+void dialog_settings_at(Win *w, const char *tab);      /* Settings, opened at that tab ("network") */
+void net_fill_computer(Column *c, NetRowFn add);
+void net_row_activate(Win *w, GObject *o);
+GtkWidget *net_secret_entry(void);
+char *net_ask_secret(GtkWindow *parent, const char *title, const char *text, const char *why, gboolean *remember,
+                     gboolean offer_remember);
+int net_askpass_main(int argc, char **argv);    /* millerx --askpass question|secret TITLE TEXT */
+void net_connect_window(Win *w);                /* Connect to server…: an address, or a saved one */
+GtkWidget *netset_page(Win *w, int max_h);      /* Settings → Network */
+gboolean netpw_exists(void);
+gboolean netpw_unlocked(void);
+gboolean netpw_unlock(GtkWindow *parent);
+char *netpw_get(GtkWindow *parent, const char *id);
+gboolean netpw_has(const char *id);
+gboolean netpw_set(GtkWindow *parent, const char *id, const char *secret);
+gboolean netpw_forget(GtkWindow *parent, const char *id);
+gboolean netpw_change_master(GtkWindow *parent);
+gboolean netpw_forget_all(void);
+void netpw_lock(void);
+void netpw_wipe(char *s);
 gboolean file_is_computer(GFile *f);
 void computer_fill(Column *c);
 void computer_refresh(Win *w);

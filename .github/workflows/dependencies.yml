@@ -35,6 +35,8 @@ jobs:
             "$(dep libgdk-pixbuf-2.0-0 runtime false)" \
             "$(dep libarchive13 runtime false)" \
             "$(dep libwebp7 runtime true)" \
+            "$(dep libsodium23 runtime false)" \
+            "$(dep sshfs runtime true)" \
             "$(dep poppler-utils runtime true)" \
             "$(dep ffmpeg runtime true)" \
             "$(dep pkexec runtime true)" \

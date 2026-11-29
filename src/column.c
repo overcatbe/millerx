@@ -167,7 +167,7 @@ static void loading_done(Column *c)
     git_colours_schedule(c);
     column_continue_chain(c);
     if (c == win_last_column(c->win)) {
-        char *p = file_path(c->gfile);
+        char *p = net_shown_path(c->gfile);
         int n = gtk_tree_model_iter_n_children(GTK_TREE_MODEL(c->store), NULL);
         win_status(c->win, ngettext("%s: %d item", "%s: %d items", n), p, n);
         g_free(p);
@@ -320,7 +320,7 @@ void column_remove_file(Column *c, GFile *f)
     if (was) {
         win_column_selected(c->win, c);
         if (!column_n_selected(c)) {
-            char *p = file_path(c->gfile);
+            char *p = net_shown_path(c->gfile);
             int n = gtk_tree_model_iter_n_children(GTK_TREE_MODEL(c->store), NULL);
             win_status(c->win, ngettext("%s: %d item", "%s: %d items", n), p, n);
             g_free(p);

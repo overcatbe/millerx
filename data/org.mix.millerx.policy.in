@@ -16,4 +16,14 @@
     <annotate key="org.freedesktop.policykit.exec.path">@BINDIR@/millerx</annotate>
     <annotate key="org.freedesktop.policykit.exec.allow_gui">true</annotate>
   </action>
+  <action id="org.mix.millerx.mount-smb">
+    <description>Connect a Windows/Samba share</description>
+    <message>Mounting a network share needs permission</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">@LIBEXECDIR@/millerx-mount-root</annotate>
+  </action>
 </policyconfig>

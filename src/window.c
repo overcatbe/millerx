@@ -386,9 +386,20 @@ static void update_location(Win *w, GFile *f)
         return;
     }
     char *p = file_path(f);
-    char *shown = location_text(f);            /* "trash:///draft invoice.pdf", not "…draft%20invoice.pdf" */
+    char *addr = net_address(p);               /* on a server: sftp://biz/var, not /run/user/…/net/biz/var */
+    char *shown = addr ? g_strdup(addr) : location_text(f);   /* "trash:///draft invoice.pdf", not …%20… */
     gtk_entry_set_text(GTK_ENTRY(w->location), shown);
     g_free(shown);
+    g_free(addr);
+    char *nt = net_title(p);                   /* "var — biz", "music — nas" */
+    if (nt) {
+        char *t = is_root() ? g_strdup_printf(_("ROOT: %s"), nt) : g_strdup(nt);
+        gtk_window_set_title(GTK_WINDOW(w->window), t);
+        g_free(t);
+        g_free(nt);
+        g_free(p);
+        return;
+    }
     /* the title is just the folder's name, like Thunar's: in the panel the full paths were all
      * cut to the same "/home/…" (the location bar has the whole path, the yellow M says millerX) */
     char *name;
@@ -486,8 +497,15 @@ void win_open_path(Win *w, GFile *f)
         win_open_computer(w);
         return;
     }
+    if (g_file_has_uri_scheme(f, "sftp") || g_file_has_uri_scheme(f, "smb") || g_file_has_uri_scheme(f, "rsh")) {
+        char *u = g_file_get_uri(f);           /* a bookmark, a command line: millerx-mount connects first */
+        net_open_url(w, u, NULL, NULL);
+        g_free(u);
+        return;
+    }
     GFile *keep = g_object_ref(f);     /* f may belong to a column we're about to drop */
     char *path = g_file_get_path(keep);
+    char *net_root = net_mount_root(path);   /* on a server: the columns start at the server, not at / */
     clear_columns(w);
     GFile *up = !path && !is_dir(keep, TRUE) ? g_file_get_parent(keep) : NULL;
     if (up) {                          /* a file in the trash or on a server: its folder, it selected */
@@ -504,12 +522,14 @@ void win_open_path(Win *w, GFile *f)
         add_column(w, keep, NULL);
     } else {
         char *norm = g_canonicalize_filename(path, "/");
-        char **parts = g_strsplit(norm, "/", -1);
+        if (net_root && !g_str_has_prefix(norm, net_root))
+            g_clear_pointer(&net_root, g_free);
+        char **parts = g_strsplit(norm + (net_root ? strlen(net_root) : 0), "/", -1);
         GPtrArray *chain = g_ptr_array_new_with_free_func(g_free);
         for (int i = 0; parts[i]; i++)
             if (*parts[i])
                 g_ptr_array_add(chain, g_strdup(parts[i]));
-        GFile *root = g_file_new_for_path("/");
+        GFile *root = g_file_new_for_path(net_root ? net_root : "/");
         add_column(w, root, chain->len ? chain : NULL);
         g_object_unref(root);
         g_ptr_array_unref(chain);
@@ -517,6 +537,7 @@ void win_open_path(Win *w, GFile *f)
         g_free(norm);
     }
     update_location(w, keep);
+    g_free(net_root);
     g_free(path);
     g_object_unref(keep);
 }
@@ -569,7 +590,7 @@ static void status_count(Win *w, Column *c, int selected)
 {
     if (c->computer)
         return;                     /* Computer has its own line */
-    char *p = file_path(c->gfile);
+    char *p = net_shown_path(c->gfile);
     int n = gtk_tree_model_iter_n_children(GTK_TREE_MODEL(c->store), NULL);
     if (selected > 1) {
         /* TRANSLATORS: "/boot: 28 items, 3 selected" (the plural goes by the 28) */
@@ -672,6 +693,11 @@ GFile *win_current_folder(Win *w)
 static void on_location(GtkEntry *e, Win *w)
 {
     char *t = g_strstrip(g_strdup(gtk_entry_get_text(e)));
+    if (net_is_url(t)) {                        /* a server: millerx-mount connects, then it opens */
+        net_open_url(w, t, NULL, NULL);
+        g_free(t);
+        return;
+    }
     char *exp = t[0] == '~' ? g_build_filename(g_get_home_dir(), t + 1, NULL) : g_strdup(t);
     /* an address as the bar shows it (trash:///a b) is read back the same way */
     GFile *f = strstr(exp, "://") ? g_file_parse_name(exp) : g_file_new_for_commandline_arg(exp);

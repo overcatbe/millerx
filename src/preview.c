@@ -1802,7 +1802,7 @@ void preview_show_file(Preview *p, GFile *f)
         }
     } else {
         GFile *parent = g_file_get_parent(f);
-        char *where = parent ? file_path(parent) : g_strdup("/");
+        char *where = parent ? net_shown_path(parent) : g_strdup("/");   /* on a server: its address */
         row(p, r++, _("Where"), where);
         g_free(where);
         g_clear_object(&parent);

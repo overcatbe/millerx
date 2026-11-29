@@ -1263,6 +1263,9 @@ void dialog_settings(Win *w)
     GtkWidget *folders_tab = tab(nb, _("Folders"), max_h);
     GtkWidget *programs_tab = tab(nb, _("Programs"), max_h);
     GtkWidget *tools_tab = tab(nb, _("Tools"), max_h);
+    /* TRANSLATORS: a tab of the settings: servers (sftp, smb, rsh) and their passwords */
+    GtkWidget *network_tab = tab(nb, _("Network"), max_h);
+    gtk_box_pack_start(GTK_BOX(network_tab), netset_page(w, max_h), FALSE, FALSE, 0);
     GtkWidget *grid = NULL;
     Set *s = g_new0(Set, 1);
     s->w = win_ref(w);                 /* the window it was opened from may close first */
@@ -1583,6 +1586,14 @@ void dialog_settings(Win *w)
     gtk_widget_set_visible(s->lang_note, g_strcmp0(LOOK.language, LANGUAGE_AT_START ? LANGUAGE_AT_START : "system"));
     gtk_notebook_set_current_page(GTK_NOTEBOOK(nb), LAST_TAB);
     g_signal_connect(nb, "switch-page", G_CALLBACK(on_tab), NULL);
+}
+
+/* Settings, opened at one tab ("network": from Connect to server…, a connection's right-click) */
+void dialog_settings_at(Win *w, const char *which)
+{
+    if (!g_strcmp0(which, "network"))
+        LAST_TAB = 6;                  /* Look, Unleash, Thumbnails, Folders, Programs, Tools, Network */
+    dialog_settings(w);
 }
 
 void dialog_about(Win *w)

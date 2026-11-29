@@ -1,3 +1,16 @@
+millerx (0.9.1) unstable; urgency=medium
+
+  * Network places without GVfs: sftp, smb and rsh as folders, through
+    millerx-mount (smb's root part through pkexec and polkit).
+  * Settings, Network: a page per connection; remembered passwords in one
+    encrypted file behind a master password (libsodium).
+  * Connect to server works again, as a window of its own.
+  * Windows and Java programs ask before they run.
+  * Put back only from a trash that is yours, only to where it came from.
+  * Git colours never fetch (partial-clone trap).
+
+ -- overcatbe <1771834+overcatbe@users.noreply.github.com>  Sun, 29 Nov 2026 22:00:00 +0200
+
 millerx (0.9.0) unstable; urgency=medium
 
   * millerX Unleashed is a setting now: Settings, Unleash, Clicks and drags

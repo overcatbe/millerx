@@ -1,6 +1,6 @@
 .\" SPDX-License-Identifier: GPL-2.0-or-later
 .\" Copyright (C) 2026 overcatbe
-.TH MILLERX 1 "2026-11-28" "millerX 0.9.0" "User Commands"
+.TH MILLERX 1 "2026-11-29" "millerX 0.9.1" "User Commands"
 .SH NAME
 millerx \- a small file browser with Miller columns
 .SH SYNOPSIS
@@ -24,7 +24,8 @@ Without arguments it opens your home folder. A
 .I FOLDER
 opens there; a
 .I FILE
-opens its folder with the file highlighted. Each argument gets its own window.
+opens its folder with the file highlighted; an address (sftp://, smb://, rsh://) connects
+and opens the server. Each argument gets its own window.
 .PP
 It needs no service running in the background. Optional programs add more
 previews when they are installed:
@@ -44,6 +45,44 @@ or
 output) and
 .BR pkexec (1)
 (Open as root).
+.SH NETWORK PLACES
+sftp://, smb:// and rsh:// servers are mounted as folders every program can open, by
+.BR millerx\-mount ,
+which comes with millerX:
+.BR sshfs (1)
+for sftp, the kernel's cifs client for smb (its one root part,
+.BR millerx\-mount\-root ,
+runs through
+.BR pkexec (1)
+and mounts only into your own runtime folder), and sftp over
+.BR rsh (1)
+for rsh (no encryption: for networks you trust). They live in
+.IR $XDG_RUNTIME_DIR/millerx/net/ ,
+one folder per server.
+.PP
+Connections are set up in Settings \(-> Network. A remembered password is kept in an
+encrypted file behind a master password, asked once each time millerX runs; it reaches
+millerx\-mount on a pipe, never on a command line. What ssh asks besides (a new server's
+fingerprint, a key's passphrase) is asked in a window of millerX's
+.RB ( "millerx \-\-askpass" ).
+.PP
+.B millerx\-mount
+.RB [ \-\-password\-stdin ]
+.RB [ \-\-secret\-is\-passphrase ]
+.RB [ \-\-identity
+.IR FILE ]
+.RB [ \-\-domain
+.IR DOMAIN ]
+.I ADDRESS
+mounts and prints the folder to open;
+.B \-\-list
+lists what is mounted,
+.B \-\-unmount
+.IR FOLDER | ADDRESS
+lets go of one,
+.B \-\-clean
+removes what a dead connection left behind. Exit status: 0 mounted, 1 failed, 2 not an
+address, 3 a program or place is missing, 4 the given password was refused, 5 cancelled.
 .SH OPTIONS
 .TP
 .BR \-V ", " \-\-version
@@ -141,6 +180,16 @@ folders sorted their own way, one per line
 .I ~/.config/millerx/trusted
 programs you trusted: size, SHA\-256 and path, one per line
 .TP
+.I ~/.config/millerx/servers
+your network connections and the hidden servers of ~/.ssh/config; no passwords (mode 0600)
+.TP
+.I ~/.config/millerx/servers.pw
+remembered passwords, encrypted with the master password (libsodium: Argon2id,
+XChaCha20\-Poly1305); without the master password nobody can read it
+.TP
+.I ~/.ssh/config
+read, never written: its servers show in the Computer column
+.TP
 .I ~/.config/gtk\-3.0/bookmarks
 bookmarks, shared with Thunar and the GTK file dialogs
 .TP
@@ -174,6 +223,8 @@ the terminal for "Open terminal here", scripts and Git (may include arguments);
 otherwise the first of 17 known terminals that is installed. A known one is told to run a
 command its own way (xfce4\-terminal \-x, gnome\-terminal \-\-, ...), any other gets \-e.
 .SH SEE ALSO
+.BR sshfs (1),
+.BR ssh_config (5),
 .BR thunar (1),
 .BR xdg\-mime (1)
 .PP

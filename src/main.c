@@ -171,6 +171,8 @@ int main(int argc, char **argv)
     bind_textdomain_codeset(GETTEXT_PACKAGE, "UTF-8");
     textdomain(GETTEXT_PACKAGE);
 #endif
+    if (argc > 1 && !strcmp(argv[1], "--askpass"))  /* millerx-mount asks what ssh asks: one window, no app */
+        return net_askpass_main(argc, argv);
     if (argc > 1 && !strcmp(argv[1], "--dbus")) {   /* not a file to open: ours */
         DBUS_ONLY = TRUE;
         argv[1] = argv[0];
