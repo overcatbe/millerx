@@ -2483,3 +2483,33 @@ msgstr "millerX konnte nicht neu gestartet werden"
 
 #~ msgid "Wienerisch (Viennese slang)"
 #~ msgstr "Wienerisch (Wiener Schmäh)"
+
+#: src/window.c
+#, fuzzy
+msgid "“%s” is a Java program"
+msgstr "„%s“ ist ein Java-Programm"
+
+#: src/window.c
+#, fuzzy
+msgid "“%s” is a Windows program"
+msgstr "„%s“ ist ein Windows-Programm"
+
+#: src/window.c
+#, fuzzy
+msgid ""
+"Opening it runs it (through Java, when it's installed) with your rights, and "
+"it can do anything you can. Open it only if you trust where it came from."
+msgstr ""
+"Beim Öffnen wird es ausgeführt (über Java, wenn es installiert ist), mit "
+"deinen Rechten, und es kann alles, was du kannst. Öffne es nur, wenn du der "
+"Quelle vertraust."
+
+#: src/window.c
+#, fuzzy
+msgid ""
+"Opening it runs it (through Wine, when it's installed) with your rights, and "
+"it can do anything you can. Open it only if you trust where it came from."
+msgstr ""
+"Beim Öffnen wird es ausgeführt (über Wine, wenn es installiert ist), mit "
+"deinen Rechten, und es kann alles, was du kannst. Öffne es nur, wenn du der "
+"Quelle vertraust."

@@ -1010,8 +1010,92 @@ static void ask_launcher(Win *w, GFile *f, GDesktopAppInfo *app)
     win_unref(w);
 }
 
+/* A Windows or Java program: opening it by its type runs it (Wine, Java) when they're installed, with
+ * your rights, so it asks first like any program. Known by its name, by its content type, or by the
+ * MZ every Windows program starts with (a "holiday.jpg" that is one). */
+enum { FOREIGN_NO, FOREIGN_WINDOWS, FOREIGN_JAVA };
+static int foreign_kind(const char *path)
+{
+    if (!g_file_test(path, G_FILE_TEST_IS_REGULAR))
+        return FOREIGN_NO;
+    static const char *const WIN[] = { "application/x-ms-dos-executable", "application/x-msdownload",
+        "application/x-dosexec", "application/vnd.microsoft.portable-executable", "application/x-msi",
+        "application/x-ms-shortcut", "application/x-bat", "application/x-ms-ne-executable", NULL };
+    static const char *const JAVA[] = { "application/x-java-archive", "application/java-archive",
+        "application/x-java-jnlp-file", NULL };
+    unsigned char head[512];
+    size_t n = 0;
+    FILE *fp = fopen(path, "rb");
+    if (fp) {
+        n = fread(head, 1, sizeof head, fp);
+        fclose(fp);
+    }
+    if (n >= 2 && head[0] == 'M' && head[1] == 'Z')
+        return FOREIGN_WINDOWS;
+    char *ct[2] = { g_content_type_guess(path, NULL, 0, NULL), n ? g_content_type_guess(NULL, head, n, NULL) : NULL };
+    int kind = FOREIGN_NO;
+    for (int k = 0; k < 2 && !kind; k++) {
+        for (int i = 0; ct[k] && !kind && WIN[i]; i++)
+            if (g_content_type_is_a(ct[k], WIN[i]))
+                kind = FOREIGN_WINDOWS;
+        for (int i = 0; ct[k] && !kind && JAVA[i]; i++)
+            if (g_content_type_is_a(ct[k], JAVA[i]))
+                kind = FOREIGN_JAVA;
+    }
+    g_free(ct[0]);
+    g_free(ct[1]);
+    if (kind)
+        return kind;
+    static const char *const EXT_WIN[] = { ".exe", ".com", ".scr", ".pif", ".msi", ".msp", ".bat", ".cmd", ".lnk", NULL },
+                             *const EXT_JAVA[] = { ".jar", ".jnlp", NULL };
+    char *low = g_ascii_strdown(path, -1);
+    for (int i = 0; EXT_WIN[i] && !kind; i++)
+        if (g_str_has_suffix(low, EXT_WIN[i]))
+            kind = FOREIGN_WINDOWS;
+    for (int i = 0; EXT_JAVA[i] && !kind; i++)
+        if (g_str_has_suffix(low, EXT_JAVA[i]))
+            kind = FOREIGN_JAVA;
+    g_free(low);
+    return kind;
+}
+
+/* Cancel is the default; Trusted opens it from now on without asking, while it is the same file */
+static void ask_foreign(Win *w, GFile *f, const char *path, int kind)
+{
+    int trust = trust_state(path);
+    if (trust == TRUST_YES) {
+        open_by_type(w, f);
+        return;
+    }
+    char *base = g_path_get_basename(path);
+    GtkWidget *d = gtk_message_dialog_new(GTK_WINDOW(w->window), GTK_DIALOG_MODAL, GTK_MESSAGE_WARNING, GTK_BUTTONS_NONE,
+                                          kind == FOREIGN_JAVA ? _("“%s” is a Java program") : _("“%s” is a Windows program"),
+                                          base);
+    ask_text(d, trust, kind == FOREIGN_JAVA
+        ? _("Opening it runs it (through Java, when it's installed) with your rights, and it can do anything "
+            "you can. Open it only if you trust where it came from.")
+        : _("Opening it runs it (through Wine, when it's installed) with your rights, and it can do anything "
+            "you can. Open it only if you trust where it came from."));
+    gtk_dialog_add_button(GTK_DIALOG(d), _("Cancel"), 0);
+    add_trusted(d, 2);
+    gtk_dialog_add_button(GTK_DIALOG(d), _("Open"), 1);
+    gtk_dialog_set_default_response(GTK_DIALOG(d), 0);
+    g_object_ref(f);                            /* the dialog's main loop may drop the row */
+    win_ref(w);                                 /* the window may be closed behind the dialog */
+    int r = gtk_dialog_run(GTK_DIALOG(d));
+    gtk_widget_destroy(d);
+    g_free(base);
+    if (r == 2)
+        trust_now(w, path);
+    if ((r == 1 || r == 2) && !w->dead)
+        open_by_type(w, f);
+    win_unref(w);
+    g_object_unref(f);
+}
+
 /* A double-click: nothing runs without asking. A program or a launcher (.desktop with the x bit)
- * says what it is and asks, a script asks too; everything else opens in the program for its type. */
+ * says what it is and asks, a script asks too, and so does a Windows or Java program; everything
+ * else opens in the program for its type. */
 void win_open_default(Win *w, GFile *f)
 {
     char *path = g_file_get_path(f);            /* NULL in sftp:// and other remote places */
@@ -1027,11 +1111,13 @@ void win_open_default(Win *w, GFile *f)
             return;
         }
     }
-    int kind = path ? exec_kind(path) : EXEC_NO;
+    int kind = path ? exec_kind(path) : EXEC_NO, foreign = FOREIGN_NO;
     if (kind == EXEC_PROGRAM)
         ask_program(w, path);
     else if (kind == EXEC_SCRIPT)
         ask_script(w, path);
+    else if (path && (foreign = foreign_kind(path)) != FOREIGN_NO)
+        ask_foreign(w, f, path, foreign);       /* .exe, .msi, .jar …: Wine or Java would run it */
     else
         open_by_type(w, f);
     g_free(path);

@@ -2495,3 +2495,33 @@ msgstr "Δεν ήταν δυνατή η επανεκκίνηση του millerX"
 
 #~ msgid "Wienerisch (Viennese slang)"
 #~ msgstr "Βιεννέζικα (αργκό της Βιέννης)"
+
+#: src/window.c
+#, fuzzy
+msgid "“%s” is a Java program"
+msgstr "Το «%s» είναι πρόγραμμα Java"
+
+#: src/window.c
+#, fuzzy
+msgid "“%s” is a Windows program"
+msgstr "Το «%s» είναι πρόγραμμα Windows"
+
+#: src/window.c
+#, fuzzy
+msgid ""
+"Opening it runs it (through Java, when it's installed) with your rights, and "
+"it can do anything you can. Open it only if you trust where it came from."
+msgstr ""
+"Αν το ανοίξετε, θα εκτελεστεί (μέσω Java, αν είναι εγκατεστημένη) με τα "
+"δικαιώματά σας και μπορεί να κάνει ό,τι μπορείτε κι εσείς. Ανοίξτε το μόνο "
+"αν εμπιστεύεστε την προέλευσή του."
+
+#: src/window.c
+#, fuzzy
+msgid ""
+"Opening it runs it (through Wine, when it's installed) with your rights, and "
+"it can do anything you can. Open it only if you trust where it came from."
+msgstr ""
+"Αν το ανοίξετε, θα εκτελεστεί (μέσω Wine, αν είναι εγκατεστημένο) με τα "
+"δικαιώματά σας και μπορεί να κάνει ό,τι μπορείτε κι εσείς. Ανοίξτε το μόνο "
+"αν εμπιστεύεστε την προέλευσή του."
