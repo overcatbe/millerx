@@ -56,6 +56,11 @@ void column_close(Column *c)
         g_file_monitor_cancel(c->monitor);
         g_clear_object(&c->monitor);
     }
+    for (guint i = 0; c->tmons && i < c->tmons->len; i++) {
+        g_signal_handlers_disconnect_by_data(c->tmons->pdata[i], c);
+        g_file_monitor_cancel(c->tmons->pdata[i]);
+    }
+    g_clear_pointer(&c->tmons, g_ptr_array_unref);
     if (c->view)
         g_signal_handlers_disconnect_by_data(gtk_tree_view_get_selection(GTK_TREE_VIEW(c->view)), c);
 }
@@ -133,9 +138,21 @@ static void left_prev_free(Column *c)
 }
 
 /* ---- loading ------------------------------------------------------------- */
+/* the next name on the way to a path being opened (typed, a bookmark, "Show in folder"): shown even
+ * when hidden files aren't, or ~/.config could never be reached with them off (random_guy) */
+static gboolean on_the_way(Column *c, GFileInfo *info)
+{
+    if (!c->chain || !c->chain->len)
+        return FALSE;
+    const char *next = g_ptr_array_index(c->chain, 0);
+    const char *n = g_file_info_get_name(info), *d = g_file_info_get_display_name(info);
+    return (n && !strcmp(n, next)) || (d && !strcmp(d, next));
+}
+
 static GtkTreeIter *append_info(Column *c, GFileInfo *info, GFile *child, GtkTreeIter *out)
 {
-    if (!c->win->show_hidden && (g_file_info_get_is_hidden(info) || g_file_info_get_is_backup(info)))
+    if (!c->win->show_hidden && (g_file_info_get_is_hidden(info) || g_file_info_get_is_backup(info))
+        && !on_the_way(c, info))
         return NULL;
     gboolean isdir = g_file_info_get_file_type(info) == G_FILE_TYPE_DIRECTORY;
     const char *name = g_file_info_get_display_name(info);
@@ -251,12 +268,52 @@ static void on_enum(GObject *src, GAsyncResult *res, gpointer data)
     g_object_unref(en);   /* the async call keeps its own ref */
 }
 
+/* the trash column: every trash folder's items, read by millerX itself (trash.c), on a worker */
+static void trash_work(GTask *t, gpointer src, gpointer data, GCancellable *cancel)
+{
+    GPtrArray *items = trash_items();
+    GPtrArray *out = g_ptr_array_new_with_free_func(g_object_unref);   /* file, info, file, info … */
+    for (guint i = 0; i < items->len && !g_cancellable_is_cancelled(cancel); i++) {
+        GFileInfo *fi = trash_query(items->pdata[i]);
+        if (fi) {
+            g_ptr_array_add(out, g_object_ref(items->pdata[i]));
+            g_ptr_array_add(out, fi);
+        }
+    }
+    g_ptr_array_unref(items);
+    g_task_return_pointer(t, out, (GDestroyNotify) g_ptr_array_unref);
+}
+
+static void trash_loaded(GObject *src, GAsyncResult *res, gpointer data)
+{
+    Column *c = data;
+    GPtrArray *out = g_task_propagate_pointer(G_TASK(res), NULL);
+    if (!c->closed && out) {
+        for (guint i = 0; i + 1 < out->len; i += 2) {
+            GtkTreeIter it;
+            if (!c->added_early || !find_iter(c, out->pdata[i], &it))
+                append_info(c, out->pdata[i + 1], out->pdata[i], &it);
+        }
+    }
+    if (!c->closed)
+        loading_done(c);
+    if (out)
+        g_ptr_array_unref(out);
+    column_unref(c);
+}
+
 static void column_load(Column *c)
 {
     gtk_list_store_clear(c->store);
     c->loaded = FALSE;
     c->added_early = FALSE;
     column_ref(c);
+    if (c->trash_root) {
+        GTask *t = g_task_new(NULL, c->cancel, trash_loaded, c);
+        g_task_run_in_thread(t, trash_work);
+        g_object_unref(t);
+        return;
+    }
     g_file_enumerate_children_async(c->gfile, ATTRS, G_FILE_QUERY_INFO_NONE, G_PRIORITY_DEFAULT,
                                     c->cancel, on_enum, c);
 }
@@ -283,7 +340,7 @@ void column_add_file(Column *c, GFile *f)
     GtkTreeIter it;
     if (find_iter(c, f, &it))
         return;
-    GFileInfo *info = g_file_query_info(f, ATTRS, G_FILE_QUERY_INFO_NONE, NULL, NULL);
+    GFileInfo *info = c->trash_root ? trash_query(f) : g_file_query_info(f, ATTRS, G_FILE_QUERY_INFO_NONE, NULL, NULL);
     if (!info)
         return;
     if (!c->loaded)
@@ -357,8 +414,8 @@ static void on_changed(GFileMonitor *mon, GFile *f, GFile *other, GFileMonitorEv
     }
     case G_FILE_MONITOR_EVENT_CHANGES_DONE_HINT: {
         GtkTreeIter it;
-        GFileInfo *fi = find_iter(c, f, &it) ? g_file_query_info(f, ATTRS, G_FILE_QUERY_INFO_NONE, NULL, NULL)
-                                              : NULL;
+        GFileInfo *fi = !find_iter(c, f, &it) ? NULL
+                        : c->trash_root ? trash_query(f) : g_file_query_info(f, ATTRS, G_FILE_QUERY_INFO_NONE, NULL, NULL);
         if (fi) {
             GDateTime *mt = c->trash_root ? g_file_info_get_deletion_date(fi)
                                           : g_file_info_get_modification_date_time(fi);
@@ -1507,9 +1564,26 @@ Column *column_new(Win *w, GFile *gfile, GPtrArray *chain)
     g_signal_connect(c->view, "drag-motion", G_CALLBACK(on_drag_motion), c);
     g_signal_connect(c->view, "drag-leave", G_CALLBACK(on_drag_leave), c);
 
-    c->monitor = g_file_monitor_directory(gfile, G_FILE_MONITOR_WATCH_MOVES, NULL, NULL);
-    if (c->monitor)
-        g_signal_connect(c->monitor, "changed", G_CALLBACK(on_changed), c);
+    if (c->trash_root) {           /* not trash:/// (GVfs): each trash folder's files/ itself */
+        c->tmons = g_ptr_array_new_with_free_func(g_object_unref);
+        GPtrArray *dirs = trash_dirs();
+        for (guint i = 0; i < dirs->len; i++) {
+            char *files = g_build_filename(dirs->pdata[i], "files", NULL);
+            GFile *ff = g_file_new_for_path(files);
+            GFileMonitor *m = g_file_monitor_directory(ff, G_FILE_MONITOR_WATCH_MOVES, NULL, NULL);
+            if (m) {
+                g_signal_connect(m, "changed", G_CALLBACK(on_changed), c);
+                g_ptr_array_add(c->tmons, m);
+            }
+            g_object_unref(ff);
+            g_free(files);
+        }
+        g_ptr_array_unref(dirs);
+    } else {
+        c->monitor = g_file_monitor_directory(gfile, G_FILE_MONITOR_WATCH_MOVES, NULL, NULL);
+        if (c->monitor)
+            g_signal_connect(c->monitor, "changed", G_CALLBACK(on_changed), c);
+    }
     column_load(c);
     return c;
 }

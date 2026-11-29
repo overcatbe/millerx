@@ -1786,14 +1786,16 @@ void preview_show_file(Preview *p, GFile *f)
         row(p, r++, _("Permissions"), s);
     }
     char *path = g_file_get_path(f);
-    GFileInfo *ti = file_in_trash(f) ? g_file_query_info(f, "trash::orig-path,trash::deletion-date,standard::target-uri",
-                                                         G_FILE_QUERY_INFO_NONE, NULL, NULL) : NULL;
-    const char *orig = ti ? g_file_info_get_attribute_byte_string(ti, "trash::orig-path") : NULL;
-    if (orig) {                          /* in the trash: where it was, and since when */
+    char *orig = NULL, *when = NULL;
+    if (file_in_trash(f) && trash_item_info(f, &orig, &when)) {   /* in the trash: where it was, since when */
         char *from = g_path_get_dirname(orig);
-        row(p, r++, _("Deleted from"), from);
+        char *shown = g_filename_display_name(from);
+        row(p, r++, _("Deleted from"), shown);
+        g_free(shown);
         g_free(from);
-        GDateTime *dd = g_file_info_get_deletion_date(ti);
+        GTimeZone *tz = g_time_zone_new_local();
+        GDateTime *dd = when ? g_date_time_new_from_iso8601(when, tz) : NULL;
+        g_time_zone_unref(tz);
         if (dd) {
             char *s = g_date_time_format(dd, "%Y-%m-%d %H:%M");
             row(p, r++, _("Deleted"), s);
@@ -1807,14 +1809,9 @@ void preview_show_file(Preview *p, GFile *f)
         g_free(where);
         g_clear_object(&parent);
     }
-    /* a trashed file is still a file on disk (…/Trash/files/…): its picture or text can show */
-    const char *target = ti ? g_file_info_get_attribute_string(ti, "standard::target-uri") : NULL;
-    if (!path && target) {
-        GFile *tf = g_file_new_for_uri(target);
-        path = g_file_get_path(tf);
-        g_object_unref(tf);
-    }
-    g_clear_object(&ti);
+    /* a trashed file is a real file on disk (…/Trash/files/…): its picture or text shows as any */
+    g_free(orig);
+    g_free(when);
     gtk_widget_show_all(p->details);
 
     /* big type icon, unless a real picture replaces it */

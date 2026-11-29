@@ -4,7 +4,12 @@ A small, native file browser with **Miller columns**: every folder from `/` down
 where you are sits in its own column, and the selected file is previewed on the right.
 Like a mind map of your disk. Written in C with GTK 3 and GIO.
 
-> **New in 0.9.1:** **network places without GVfs**: sftp, smb and rsh as folders every
+> **New in 0.9.2:** **the Trash without GVfs**: millerX reads the trash folders itself, so the
+> Trash window works on any desktop, also a bare IceWM (thanks, random_guy and kgha) · **Ctrl+B**
+> opens the bookmarks · **Show hidden files** (Ctrl+H) is in the ☰ menu too, and a hidden folder
+> you type or bookmark (~/.config) opens even with hidden files off.
+>
+> **0.9.1:** **network places without GVfs**: sftp, smb and rsh as folders every
 > program can open · **Settings → Network**, a page per connection (thanks, SCerovec, for rsh) ·
 > remembered passwords in **one encrypted file** behind a master password, no keyring needed ·
 > **Connect to server…** works again · Windows and Java programs **ask before they run** · Put back
@@ -131,7 +136,7 @@ millerX carries his name.
   (skip, keep both, replace or merge, "do this for all").
 - **Bookmarks**, shared with Thunar and the GTK file dialogs. The **Trash** is always the last
   line of the menu. It opens in a window of its own (close it and you are back) with the trash of
-  every disk, sorted by name or with its buttons by size, newest or oldest deleted; the preview says where each item came from and when it was deleted, right-click puts items
+  every disk, read by millerX itself (no GVfs needed), sorted by name or with its buttons by size, newest or oldest deleted; the preview says where each item came from and when it was deleted, right-click puts items
   back, deletes them for good or empties the trash.
 - **Search** (Ctrl+F): names with the typed text in, in this folder and every folder below it,
   upper/lower case alike, nearest first. Pick one to see it in the preview, Enter opens it in the
@@ -284,8 +289,9 @@ fast and clear, it leaves some things out on purpose:
 | Delete, Shift+Delete | move to trash, delete permanently |
 | Ctrl+C, Ctrl+X, Ctrl+V | copy, cut, paste |
 | Ctrl+Shift+N | new folder |
+| Ctrl+B | the bookmarks menu (the Trash is its last line) |
 | Ctrl+D | bookmark this folder |
-| Ctrl+H | show hidden files |
+| Ctrl+H | show hidden files (also ☰ → Show hidden files); a folder you type or bookmark shows even when they are hidden |
 | Ctrl+L | location bar |
 | Ctrl+F | search here (Escape: back to the columns) |
 | Esc | unselect everything in this column |
@@ -339,7 +345,7 @@ Optional helpers shows which ones it found):
 | sftp:// network places | `sshfs` (FUSE; Slackware: n/sshfs) | no sftp:// |
 | smb:// network places | the kernel's cifs + `pkexec` and a polkit agent (no mount.cifs needed) | no smb:// |
 | rsh:// network places | `rsh` (Slackware: n/netkit-rsh) and OpenSSH's `sftp-server` on the server | no rsh:// |
-| ftp://, dav:// and other addresses | gvfs | only sftp, smb and rsh |
+| ftp://, dav:// and other addresses, phones (MTP) | gvfs | only sftp, smb and rsh; no phones |
 | Open terminal here, Git's Status / Log / Diff | any terminal (`$TERMINAL` or one of 17 known) | a message saying none was found |
 | Git actions (off by default) | `git` | no Git menu |
 

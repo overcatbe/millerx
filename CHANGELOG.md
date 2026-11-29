@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.9.2 (2026-11-29)
+
+The Trash without GVfs, and wishes from the LinuxQuestions thread (thanks, random_guy and kgha).
+
+- **The Trash window reads the trash itself**, no GVfs needed: your own
+  (`~/.local/share/Trash`) and each disk's (`.Trash-UID`, or `.Trash/UID` inside a sticky `.Trash`).
+  On a desktop that doesn't run GVfs (a plain IceWM from `.xinitrc`) it used to stay empty. Only
+  trash folders that are yours count: no link, your own, and on a disk closed to others; a stick's
+  open or linked `.Trash-1000` isn't shown at all. Put back keeps 0.9.1's checks. Delete and Empty
+  trash take the item's note (`.trashinfo`) with it, and Empty trash also clears notes left without
+  an item.
+- **Ctrl+B** opens the bookmarks menu (the Trash is its last line).
+- **Show hidden files** is in the ☰ menu too, with its key (Ctrl+H) shown. It never needed a
+  restart: the Settings box only says how millerX starts.
+- **A hidden folder you go to on purpose opens** even with hidden files off: typed into the
+  location bar (`~/.config/…`), a bookmark, "Show in folder". Only the folders on the way show.
+
 ## 0.9.1 (2026-11-29)
 
 Network places without GVfs, and three fixes.

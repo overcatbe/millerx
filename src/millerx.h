@@ -172,6 +172,7 @@ struct Column {
     GtkListStore *store;
     GtkWidget *view, *scroller, *frame, *divider;
     GFileMonitor *monitor;
+    GPtrArray *tmons;          /* the trash column: one monitor per trash folder's files/ */
     GCancellable *cancel;
     int width;
     double drag_start;         /* width when a divider drag started, < 0 = not dragging */
@@ -236,6 +237,8 @@ struct Win {
     GtkWidget *window, *location, *colbox, *hscroll, *pane_divider;
     GtkWidget *statusbar, *progress, *cancel_btn;
     GtkWidget *bm_menu;
+    GtkWidget *bm_button;      /* Ctrl+B opens its menu */
+    GtkWidget *hidden_mi;      /* ☰ → Show hidden files, kept in step with Ctrl+H */
     Preview *preview;
     GList *columns;            /* Column*, left to right */
     Column *focused;
@@ -460,6 +463,16 @@ void search_free(Win *w);
 /* ---- the trash (trash.c) ------------------------------------------------------------------------ */
 gboolean file_in_trash(GFile *f);
 gboolean trash_top(GFile *f);
+GFile *trash_root_file(void);                 /* trash:///, the trash column's name */
+gboolean trash_is_root(GFile *f);
+GPtrArray *trash_dirs(void);                  /* your trash folders (home, each disk's): paths */
+GPtrArray *trash_items(void);                 /* GFiles right in them (files/NAME) */
+guint trash_count(void);
+gboolean trash_item_info(GFile *f, char **orig, char **when);   /* from its .trashinfo */
+GFileInfo *trash_query(GFile *f);             /* ATTRS + the name it had + deletion date */
+gboolean trash_delete(GFile *f, GCancellable *cancel, GError **err);
+char *trash_shown(GFile *f);                  /* trash:///name/inside, NULL outside the trash */
+GPtrArray *trash_chain(GFile *f);             /* names from the trash column down to f */
 void trash_menu(Win *w, Column *c, GdkEventButton *ev);
 void win_restore(Win *w, GList *files);
 void win_empty_trash(Win *w);

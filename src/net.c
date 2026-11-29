@@ -1062,6 +1062,9 @@ void net_row_activate(Win *w, GObject *o)
  * (sftp://biz/var), else its path */
 char *net_shown_path(GFile *f)
 {
+    char *t = trash_shown(f);           /* in the trash: trash:///name, not …/Trash/files/name */
+    if (t)
+        return t;
     char *p = file_path(f), *a = net_address(p);
     if (a) {
         g_free(p);

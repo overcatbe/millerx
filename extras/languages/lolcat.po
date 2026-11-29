@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: millerx\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 15:43+0200\n"
+"POT-Creation-Date: 2026-11-29 18:49+0200\n"
 "PO-Revision-Date: 2026-11-23 08:30+0200\n"
 "Last-Translator: overcatbe\n"
 "Language-Team: LOLCAT\n"
@@ -51,76 +51,76 @@ msgstr "%s: IT CHANGD WHILE IT WUZ PACKD"
 msgid "Finishing the archive"
 msgstr "CLOSIN TEH TREAT TIN"
 
-#: src/column.c:172 src/column.c:325 src/window.c:599
+#: src/column.c:189 src/column.c:382 src/window.c:613
 #, c-format
 msgid "%s: %d item"
 msgid_plural "%s: %d items"
 msgstr[0] "%s: %d FING"
 msgstr[1] "%s: %d FINGZ"
 
-#: src/column.c:813
+#: src/column.c:870
 #, c-format
 msgid "Jump: %s"
 msgstr "POUNCIN TO: %s"
 
-#: src/column.c:815
+#: src/column.c:872
 #, c-format
 msgid "Jump: %s (no match)"
 msgstr "POUNCIN TO: %s (NOTHIN DERE. BAP AIR.)"
 
-#: src/column.c:872
+#: src/column.c:929
 msgid "Inside a trashed folder: delete the whole folder, or put it back first"
 msgstr ""
 "DIS BOX IZ IN TEH LITTERBOX. DELETE TEH WHOLE BOX FUREVER, OR BRING IT BACK "
 "FURST."
 
-#: src/column.c:1131
+#: src/column.c:1188
 msgid "Couldn't make the link"
 msgstr "CANT MAEK TEH SHORTCUT. IT RAN AWAY."
 
-#: src/column.c:1157
+#: src/column.c:1214
 msgid "Copy here"
 msgstr "COPY HERE PLZ"
 
-#: src/column.c:1157
+#: src/column.c:1214
 msgid "Move here"
 msgstr "MOOV HERE"
 
-#: src/column.c:1157
+#: src/column.c:1214
 msgid "Link here"
 msgstr "SHORTCUT HERE"
 
-#: src/column.c:1165 src/dialogs.c:27 src/dialogs.c:886 src/git.c:190
-#: src/net.c:506 src/net.c:901 src/netset.c:45 src/netset.c:215
+#: src/column.c:1222 src/dialogs.c:27 src/dialogs.c:886 src/git.c:190
+#: src/net.c:509 src/net.c:931 src/netset.c:45 src/netset.c:215
 #: src/netset.c:651 src/netstore.c:222 src/udisks.c:561 src/window.c:306
-#: src/window.c:317 src/window.c:925 src/window.c:968 src/window.c:1017
-#: src/window.c:1105 src/window.c:1781 src/window.c:1809 src/window.c:2714
+#: src/window.c:317 src/window.c:953 src/window.c:996 src/window.c:1045
+#: src/window.c:1133 src/window.c:1809 src/window.c:1837 src/window.c:2760
 msgid "Cancel"
 msgstr "DO NOT WANT"
 
-#: src/column.c:1290 src/sorting.c:119
+#: src/column.c:1347 src/sorting.c:119
 msgid "name"
 msgstr "name"
 
-#: src/column.c:1291
+#: src/column.c:1348
 msgid "size"
 msgstr "chonk"
 
 #. largest first
-#: src/column.c:1292
+#: src/column.c:1349
 msgid "newest"
 msgstr "newest"
 
 #. deleted last first
-#: src/column.c:1293
+#: src/column.c:1350
 msgid "oldest"
 msgstr "oldest"
 
-#: src/column.c:1321
+#: src/column.c:1378
 msgid "Sort:"
 msgstr "LINE UP BY:"
 
-#: src/column.c:1465 src/dialogs.c:1085
+#: src/column.c:1522 src/dialogs.c:1085
 msgid "Sort by name again"
 msgstr "BACK TO NAMEZ"
 
@@ -252,7 +252,7 @@ msgid_plural "Properties: %u items"
 msgstr[0] "SNIFFIN %u THING"
 msgstr[1] "SNIFFIN %u THINGZ"
 
-#: src/dialogs.c:660 src/places.c:239 src/window.c:1815
+#: src/dialogs.c:660 src/places.c:237 src/window.c:1843
 #, c-format
 msgid "%u item"
 msgid_plural "%u items"
@@ -449,7 +449,7 @@ msgstr "SCOOPIN…"
 msgid "None. Right-click a folder → Sort … to give it its own order."
 msgstr "NONE YET. RIGHT-CLICK A BOX → LINE UP … TO GIVE IT ITS OWN ORDER."
 
-#: src/dialogs.c:1076 src/netset.c:231 src/window.c:2077
+#: src/dialogs.c:1076 src/netset.c:231 src/window.c:2111
 msgid "Name"
 msgstr "NAME"
 
@@ -457,15 +457,15 @@ msgstr "NAME"
 msgid "Date (newest first)"
 msgstr "DATE (NEWEST FURST)"
 
-#: src/dialogs.c:1078 src/window.c:2077
+#: src/dialogs.c:1078 src/window.c:2111
 msgid "Size (largest first)"
 msgstr "CHONK (BIGGEST FURST)"
 
-#: src/dialogs.c:1079 src/preview.c:1759 src/window.c:2078
+#: src/dialogs.c:1079 src/preview.c:1759 src/window.c:2112
 msgid "Type"
 msgstr "KIND"
 
-#: src/dialogs.c:1081 src/window.c:2090
+#: src/dialogs.c:1081 src/window.c:2124
 msgid "Reversed"
 msgstr "BACKWARDZ"
 
@@ -593,7 +593,7 @@ msgstr "HIGHLIGHT COLOUR"
 msgid "Follow the theme"
 msgstr "FOLLOW TEH THEME"
 
-#: src/dialogs.c:1327 src/window.c:2637
+#: src/dialogs.c:1327 src/window.c:2676
 msgid "millerX"
 msgstr "millerX"
 
@@ -718,7 +718,7 @@ msgstr ""
 "PIX IN TEH PARADE UNDER A BOX. CLICK A FILE AND IT ALWAYS SHOWS BIG. NETWORK "
 "BOXEZ (NFS, Samba, sshfs) CAN BE SLOW WIF DEM. CAT HAZ LIMITED PATIENCE."
 
-#: src/dialogs.c:1407 src/places.c:997
+#: src/dialogs.c:1407 src/places.c:995
 msgid "Show"
 msgstr "SHOW"
 
@@ -822,8 +822,8 @@ msgstr ""
 msgid "Recognise"
 msgstr "SNIFF"
 
-#: src/dialogs.c:1463 src/dialogs.c:1470 src/window.c:929 src/window.c:970
-#: src/window.c:1021
+#: src/dialogs.c:1463 src/dialogs.c:1470 src/window.c:957 src/window.c:998
+#: src/window.c:1049
 msgid "Run"
 msgstr "DO IT"
 
@@ -866,7 +866,7 @@ msgstr ""
 msgid "Trusted (they run without asking while they stay the same file):"
 msgstr "TRUSTD (DEY RUN WIFOUT ASKIN WHILE DEY STAY TEH SAME FILE):"
 
-#: src/dialogs.c:1488 src/dialogs.c:1792 src/window.c:2238 src/window.c:2300
+#: src/dialogs.c:1488 src/dialogs.c:1792 src/window.c:2272 src/window.c:2335
 msgid "Compare"
 msgstr "KOMPAR"
 
@@ -1016,7 +1016,7 @@ msgstr "_KTHXBYE"
 msgid "reading…"
 msgstr "READIN… NO BAP TEH KEYBOARD"
 
-#: src/dialogs.c:1785 src/window.c:2209 src/window.c:2290 src/window.c:2337
+#: src/dialogs.c:1785 src/window.c:2243 src/window.c:2325 src/window.c:2372
 msgid "Copy"
 msgstr "COPY"
 
@@ -1365,7 +1365,9 @@ msgstr "TEH TRANSLAYSHUN OF “%s”: %s"
 msgid ""
 "Only sftp://, smb:// and rsh:// addresses, like sftp://you@server/folder or "
 "smb://server/share."
-msgstr "ONLY sftp://, smb:// AN rsh:// ADDRESSEZ, LIEK sftp://you@server/folder OR smb://server/share."
+msgstr ""
+"ONLY sftp://, smb:// AN rsh:// ADDRESSEZ, LIEK sftp://you@server/folder OR "
+"smb://server/share."
 
 #: src/mount/millerx-mount.c:138 src/mount/millerx-mount.c:836
 #: src/mount/millerx-mount.c:870
@@ -1388,7 +1390,8 @@ msgstr "A BOX NAME WIF A LINE BREAK CANT BE REACHD."
 msgid ""
 "A folder in the address can't be . or .. (it would lead out of the server's "
 "folders)."
-msgstr "A BOX IN TEH ADDRESS CANT BE . OR .. (IT WUD LEAD OUT OF TEH SERVR BOXEZ)."
+msgstr ""
+"A BOX IN TEH ADDRESS CANT BE . OR .. (IT WUD LEAD OUT OF TEH SERVR BOXEZ)."
 
 #: src/mount/millerx-mount.c:178
 msgid "rsh always uses its own port; an rsh:// address has none."
@@ -1405,7 +1408,8 @@ msgstr "DAT SHARE OR SERVR HAZ LETTERZ AN smb ADDRESS CANT HAZ."
 #: src/mount/millerx-mount.c:323
 msgid ""
 "The server has no sftp-server program (OpenSSH's), which rsh:// needs there."
-msgstr "TEH SERVR HAZ NO sftp-server PROGRAM (OpenSSH ONE), WICH rsh:// NEEDZ THAR."
+msgstr ""
+"TEH SERVR HAZ NO sftp-server PROGRAM (OpenSSH ONE), WICH rsh:// NEEDZ THAR."
 
 #: src/mount/millerx-mount.c:325
 msgid "Nothing answers rsh on that server (in.rshd isn't running there)."
@@ -1419,7 +1423,9 @@ msgstr "TEH SERVR NO ANSWER. IGNORIN U LIEK A CAT."
 msgid ""
 "The server didn't let you in: rsh needs your name in its ~/.rhosts or /etc/"
 "hosts.equiv."
-msgstr "TEH SERVR NO LET U IN: rsh NEEDZ UR NAME IN ITS ~/.rhosts OR /etc/hosts.equiv."
+msgstr ""
+"TEH SERVR NO LET U IN: rsh NEEDZ UR NAME IN ITS ~/.rhosts OR /etc/"
+"hosts.equiv."
 
 #: src/mount/millerx-mount.c:331 src/mount/millerx-mount.c:497
 #: src/mount/millerx-mount.c:762
@@ -1436,7 +1442,10 @@ msgid ""
 "The server's key has changed since last time. That can be an attack (someone "
 "in between). Check with whoever runs the server; if it really changed, "
 "remove its old line from ~/.ssh/known_hosts."
-msgstr "TEH SERVR KEY CHANGD SINCE LAST TIEM. DAT CAN BE AN ATTAK (SUM1 IN BETWEEN). ASK WHOEVR RUNZ TEH SERVR; IF IT RLY CHANGD, REMOOV ITS OLD LINE FROM ~/.ssh/known_hosts."
+msgstr ""
+"TEH SERVR KEY CHANGD SINCE LAST TIEM. DAT CAN BE AN ATTAK (SUM1 IN BETWEEN). "
+"ASK WHOEVR RUNZ TEH SERVR; IF IT RLY CHANGD, REMOOV ITS OLD LINE FROM ~/.ssh/"
+"known_hosts."
 
 #: src/mount/millerx-mount.c:491
 msgid "The server's fingerprint wasn't accepted, so nothing was connected."
@@ -1461,14 +1470,17 @@ msgid ""
 "The first connection to this server. If you can, compare the fingerprint "
 "with the server's own (its admin knows it); it is remembered after this, and "
 "a change is warned about."
-msgstr "FURST TIEM U MEET DIS SERVR. IF U CAN, KOMPAR TEH FINGERPRINT WIF TEH SERVR OWN (ITS ADMIN KNOWZ IT); IT GETZ REMEMBERD AFTR DIS, AN IF IT CHANGEZ U GET WARND."
+msgstr ""
+"FURST TIEM U MEET DIS SERVR. IF U CAN, KOMPAR TEH FINGERPRINT WIF TEH SERVR "
+"OWN (ITS ADMIN KNOWZ IT); IT GETZ REMEMBERD AFTR DIS, AN IF IT CHANGEZ U GET "
+"WARND."
 
 #: src/mount/millerx-mount.c:621
 msgid "A new server"
 msgstr "A NU SERVR. SNIFF IT FURST."
 
-#: src/mount/millerx-mount.c:627 src/net.c:507 src/net.c:902 src/netset.c:214
-#: src/netset.c:510 src/netset.c:652 src/places.c:1138
+#: src/mount/millerx-mount.c:627 src/net.c:510 src/net.c:932 src/netset.c:214
+#: src/netset.c:510 src/netset.c:652 src/places.c:1136
 msgid "Connect"
 msgstr "CONNECT"
 
@@ -1489,8 +1501,8 @@ msgstr "DAT PASSWORD NOT ACCEPTD. "
 msgid "The password for the share:"
 msgstr "TEH PASSWORD 4 TEH SHARE:"
 
-#: src/mount/millerx-mount.c:739 src/mount/millerx-mount.c:968 src/net.c:617
-#: src/net.c:621 src/net.c:724
+#: src/mount/millerx-mount.c:739 src/mount/millerx-mount.c:968 src/net.c:622
+#: src/net.c:626 src/net.c:744
 msgid "Not connected."
 msgstr "NOT CONNECTD."
 
@@ -1516,7 +1528,7 @@ msgid "This system's kernel has no smb (cifs) support."
 msgstr "DIS SYSTEM KERNEL HAZ NO smb (cifs) SUPPORT."
 
 #: src/mount/millerx-mount.c:771 src/mount/millerx-mount.c:859
-#: src/mount/millerx-mount.c:905 src/mount/millerx-mount.c:986 src/net.c:623
+#: src/mount/millerx-mount.c:905 src/mount/millerx-mount.c:986 src/net.c:628
 msgid "It couldn't be connected."
 msgstr "CANT CONNECT IT. RUDE."
 
@@ -1554,7 +1566,7 @@ msgstr ""
 "SUMTHIN STILL USEZ IT (A PROGRAM, OR A TERMINAL OPEN IN IT). CLOSE DAT AN "
 "TRY AGAIN."
 
-#: src/mount/millerx-mount.c:1028 src/mount/millerx-mount.c:1040 src/net.c:831
+#: src/mount/millerx-mount.c:1028 src/mount/millerx-mount.c:1040 src/net.c:851
 msgid "It couldn't be let go of."
 msgstr "IT NO LET GO. CLAWZ IN."
 
@@ -1573,92 +1585,98 @@ msgid ""
 "you trust)\n"
 "       millerx-mount --list | --unmount FOLDER|ADDRESS | --clean\n"
 msgstr ""
-"usage: millerx-mount [--password-stdin] [--secret-is-passphrase] [--identity FILE] [--domain DOMAIN] ADDRESS\n"
-"       ADDRESS: sftp://[user@]host[:port][/folder] | smb://[user@]host[:port]/share[/folder]\n"
-"                rsh://[user@]host[/folder]   (NO ENCRYPSHUN: 4 NETWORKZ U TRUST)\n"
+"usage: millerx-mount [--password-stdin] [--secret-is-passphrase] [--identity "
+"FILE] [--domain DOMAIN] ADDRESS\n"
+"       ADDRESS: sftp://[user@]host[:port][/folder] | smb://"
+"[user@]host[:port]/share[/folder]\n"
+"                rsh://[user@]host[/folder]   (NO ENCRYPSHUN: 4 NETWORKZ U "
+"TRUST)\n"
 "       millerx-mount --list | --unmount FOLDER|ADDRESS | --clean\n"
 
 #: src/mount/millerx-mount.c:1149
 msgid ""
 "The key file needs its whole path (from /), without commas, spaces, quotes "
 "or %."
-msgstr "TEH KEY FILE NEEDZ ITS WHOLE PATH (FROM /), WIFOUT COMMAZ, SPACEZ, QUOTEZ OR %."
+msgstr ""
+"TEH KEY FILE NEEDZ ITS WHOLE PATH (FROM /), WIFOUT COMMAZ, SPACEZ, QUOTEZ OR "
+"%."
 
 #: src/mount/millerx-mount.c:1155
 msgid "That domain has characters a domain can't have."
 msgstr "DAT DOMAIN HAZ LETTERZ A DOMAIN CANT HAZ."
 
-#: src/net.c:526
+#: src/net.c:529
 msgid "Remember it (in millerX's password file, behind the master password)"
 msgstr "REMEMBR IT (IN millerX PASSWORD FILE, BEHIND TEH MASTR PASSWORD)"
 
-#: src/net.c:559
+#: src/net.c:562
 msgid "Show or hide it"
 msgstr "SHOW OR HIDE IT"
 
 #. the stored (or just typed) one wasn't accepted: ask, and try again
-#: src/net.c:595 src/net.c:716
+#: src/net.c:598 src/net.c:736
 #, c-format
 msgid "The passphrase of the key %s:"
 msgstr "TEH PASSFRAZE OF TEH KEY %s:"
 
-#: src/net.c:596 src/net.c:718
+#: src/net.c:599 src/net.c:738
 #, c-format
 msgid "The password for %s:"
 msgstr "TEH PASSWORD 4 %s:"
 
-#: src/net.c:600
+#: src/net.c:603
 msgid "That passphrase wasn't accepted."
 msgstr "DAT PASSFRAZE NOT ACCEPTD."
 
-#: src/net.c:600
+#: src/net.c:603
 msgid "That password wasn't accepted."
 msgstr "DAT PASSWORD NOT ACCEPTD."
 
-#: src/net.c:624 src/places.c:611
+#: src/net.c:629 src/places.c:609
 #, c-format
 msgid "Couldn't connect to %s"
 msgstr "%s WONT CONNECT. RUDE."
 
-#: src/net.c:643
+#: src/net.c:648
 msgid "Network places need millerx-mount"
 msgstr "NETWORK PLACEZ NEED millerx-mount"
 
-#: src/net.c:644
+#: src/net.c:649
 msgid ""
 "It comes with millerX; this installation doesn't have it. Reinstall millerX."
-msgstr "IT COMEZ WIF millerX; DIS INSTALLASHUN DOESNT HAZ IT. REINSTALL millerX."
+msgstr ""
+"IT COMEZ WIF millerX; DIS INSTALLASHUN DOESNT HAZ IT. REINSTALL millerX."
 
-#: src/net.c:672 src/net.c:853
+#: src/net.c:677 src/net.c:873
 msgid "Couldn't start millerx-mount"
 msgstr "CANT START millerx-mount"
 
-#: src/net.c:678 src/places.c:644
+#: src/net.c:683 src/places.c:642
 #, c-format
 msgid "Connecting to %s …"
 msgstr "CONNECTIN TO %s …"
 
-#: src/net.c:717
+#: src/net.c:737
 msgid "(ssh's own)"
 msgstr "(ssh OWN)"
 
-#: src/net.c:829
+#: src/net.c:849
 msgid "Disconnected."
 msgstr "DISCONNECTD. BAI."
 
-#: src/net.c:832
+#: src/net.c:852
 msgid "Couldn't disconnect"
 msgstr "CANT DISCONNECT"
 
-#: src/net.c:857
+#: src/net.c:877
 msgid "Disconnecting …"
 msgstr "DISCONNECTIN …"
 
-#: src/net.c:875
+#: src/net.c:903
 msgid "It works."
 msgstr "IT WERKZ!"
 
-#: src/net.c:876
+#: src/net.c:904
 #, c-format
 msgid "Connected to %s."
 msgstr "CONNECTD 2 %s. KTHX."
@@ -1725,7 +1743,7 @@ msgstr "TEH KEY FILE PATH CANT HAZ A COMMA OR A LINE BREAK IN IT."
 msgid "New connection"
 msgstr "NU CONNECSHUN"
 
-#: src/netset.c:212 src/netset.c:325 src/netset.c:411 src/window.c:1636
+#: src/netset.c:212 src/netset.c:325 src/netset.c:411 src/window.c:1664
 msgid "Delete"
 msgstr "DELETE"
 
@@ -1792,7 +1810,8 @@ msgstr "NONE: ssh OWN KEYZ AN AGENT"
 #: src/netset.c:266
 msgid ""
 "None chosen: ssh uses its own keys, your agent and ~/.ssh/config, as always."
-msgstr "NONE PICKD: ssh USEZ ITS OWN KEYZ, UR AGENT AN ~/.ssh/config, AS ALWAYZ."
+msgstr ""
+"NONE PICKD: ssh USEZ ITS OWN KEYZ, UR AGENT AN ~/.ssh/config, AS ALWAYZ."
 
 #: src/netset.c:267
 msgid "Key file"
@@ -1830,7 +1849,9 @@ msgstr "BOX 2 OPEN"
 msgid ""
 "No encryption: use only on networks you trust. rsh needs your name in the "
 "server's ~/.rhosts and OpenSSH's sftp-server there."
-msgstr "NO ENCRYPSHUN: USE ONLY ON NETWORKZ U TRUST. rsh NEEDZ UR NAME IN TEH SERVR ~/.rhosts AN OpenSSH sftp-server THAR."
+msgstr ""
+"NO ENCRYPSHUN: USE ONLY ON NETWORKZ U TRUST. rsh NEEDZ UR NAME IN TEH SERVR "
+"~/.rhosts AN OpenSSH sftp-server THAR."
 
 #: src/netset.c:323 src/netset.c:409
 #, c-format
@@ -1841,7 +1862,9 @@ msgstr "DELETE TEH CONNECSHUN “%s”?"
 msgid ""
 "Its stored password goes too. A server it is connected to stays connected "
 "until you let go of it."
-msgstr "ITS STASHD PASSWORD GOEZ 2. A SERVR IT IZ CONNECTD 2 STAYZ CONNECTD TIL U LET GO OF IT."
+msgstr ""
+"ITS STASHD PASSWORD GOEZ 2. A SERVR IT IZ CONNECTD 2 STAYZ CONNECTD TIL U "
+"LET GO OF IT."
 
 #: src/netset.c:330 src/netset.c:416
 msgid "Couldn't save the connections"
@@ -1864,7 +1887,10 @@ msgid ""
 "The password file is deleted, and with it every stored password and the "
 "master password. The connections stay; their passwords are asked again when "
 "you connect, and you can remember them anew (with a new master password)."
-msgstr "TEH PASSWORD FILE GETZ DELETD, AN WIF IT EVRY STASHD PASSWORD AN TEH MASTR PASSWORD. TEH CONNECSHUNZ STAY; THEIR PASSWORDZ GET ASKD AGAIN WHEN U CONNECT, AN U CAN REMEMBR DEM AGAIN (WIF A NU MASTR PASSWORD)."
+msgstr ""
+"TEH PASSWORD FILE GETZ DELETD, AN WIF IT EVRY STASHD PASSWORD AN TEH MASTR "
+"PASSWORD. TEH CONNECSHUNZ STAY; THEIR PASSWORDZ GET ASKD AGAIN WHEN U "
+"CONNECT, AN U CAN REMEMBR DEM AGAIN (WIF A NU MASTR PASSWORD)."
 
 #: src/netset.c:455
 msgid "Forget all"
@@ -1878,7 +1904,9 @@ msgstr "CANT DELETE TEH PASSWORD FILE"
 msgid ""
 "None yet. “New connection…” sets one up: the server, how to log in, and the "
 "folder to open."
-msgstr "NONE YET. “NU CONNECSHUN…” SETZ 1 UP: TEH SERVR, HOW 2 LOG IN, AN TEH BOX 2 OPEN."
+msgstr ""
+"NONE YET. “NU CONNECSHUN…” SETZ 1 UP: TEH SERVR, HOW 2 LOG IN, AN TEH BOX 2 "
+"OPEN."
 
 #: src/netset.c:504
 msgid "  ● connected"
@@ -1892,7 +1920,7 @@ msgstr " · PASSFRAZE REMEMBERD"
 msgid " · password remembered"
 msgstr " · PASSWORD REMEMBERD"
 
-#: src/netset.c:510 src/places.c:1136
+#: src/netset.c:510 src/places.c:1134
 msgid "Disconnect"
 msgstr "DISCONNECT"
 
@@ -1908,7 +1936,8 @@ msgstr "DELETE DIS CONNECSHUN"
 msgid ""
 "No passwords stored. The first “Remember it” asks you to choose a master "
 "password."
-msgstr "NO PASSWORDZ STASHD. TEH FURST “REMEMBR IT” ASKZ U 2 PICK A MASTR PASSWORD."
+msgstr ""
+"NO PASSWORDZ STASHD. TEH FURST “REMEMBR IT” ASKZ U 2 PICK A MASTR PASSWORD."
 
 #: src/netset.c:536
 msgid "Stored passwords: open until millerX quits."
@@ -1927,7 +1956,9 @@ msgstr "~/.ssh/config NAMEZ NO SERVRZ."
 msgid ""
 "sftp, smb and rsh servers as folders every program can open. Connected ones "
 "are in the Computer column."
-msgstr "sftp, smb AN rsh SERVRZ AS BOXEZ EVRY PROGRAM CAN OPEN. CONNECTD ONEZ R IN TEH COMPUTR COLUMN."
+msgstr ""
+"sftp, smb AN rsh SERVRZ AS BOXEZ EVRY PROGRAM CAN OPEN. CONNECTD ONEZ R IN "
+"TEH COMPUTR COLUMN."
 
 #: src/netset.c:599
 msgid "Connections"
@@ -1953,13 +1984,16 @@ msgstr "FORGET ALL PASSWORDZ…"
 msgid ""
 "For a forgotten master password: the stored passwords go, the connections "
 "stay."
-msgstr "4 A FORGOTTN MASTR PASSWORD: TEH STASHD PASSWORDZ GO, TEH CONNECSHUNZ STAY."
+msgstr ""
+"4 A FORGOTTN MASTR PASSWORD: TEH STASHD PASSWORDZ GO, TEH CONNECSHUNZ STAY."
 
 #: src/netset.c:624
 msgid ""
 "Encrypted in ~/.config/millerx/servers.pw (libsodium: Argon2id, XChaCha20-"
 "Poly1305). Without the master password nobody can read them, millerX neither."
-msgstr "ENCRYPTD IN ~/.config/millerx/servers.pw (libsodium: Argon2id, XChaCha20-Poly1305). WIFOUT TEH MASTR PASSWORD NOBODY CAN READ DEM, NOT EVEN millerX."
+msgstr ""
+"ENCRYPTD IN ~/.config/millerx/servers.pw (libsodium: Argon2id, XChaCha20-"
+"Poly1305). WIFOUT TEH MASTR PASSWORD NOBODY CAN READ DEM, NOT EVEN millerX."
 
 #: src/netset.c:631
 msgid "Servers from ~/.ssh/config (ticked: shown in Computer)"
@@ -1969,7 +2003,9 @@ msgstr "SERVRZ FROM ~/.ssh/config (TICKD: SHOWN IN TEH COMPUTR)"
 msgid ""
 "Git hosts (github.com, gitlab.com, codeberg.org …) start hidden: their ssh "
 "only speaks git."
-msgstr "GIT HOSTZ (github.com, gitlab.com, codeberg.org …) START HIDDN: THEIR ssh ONLY SPEEKZ git."
+msgstr ""
+"GIT HOSTZ (github.com, gitlab.com, codeberg.org …) START HIDDN: THEIR ssh "
+"ONLY SPEEKZ git."
 
 #: src/netset.c:650
 msgid "Connect to server"
@@ -1984,9 +2020,12 @@ msgid ""
 "sftp://you@server/folder (your ssh keys and ~/.ssh/config work as they are), "
 "smb://server/share, or rsh://server (no encryption: only on networks you "
 "trust). A saved connection's address uses its stored password."
-msgstr "sftp://you@server/folder (UR ssh KEYZ AN ~/.ssh/config WERK AS THEY R), smb://server/share, OR rsh://server (NO ENCRYPSHUN: ONLY ON NETWORKZ U TRUST). A SAVD CONNECSHUN ADDRESS USEZ ITS STASHD PASSWORD."
+msgstr ""
+"sftp://you@server/folder (UR ssh KEYZ AN ~/.ssh/config WERK AS THEY R), "
+"smb://server/share, OR rsh://server (NO ENCRYPSHUN: ONLY ON NETWORKZ U "
+"TRUST). A SAVD CONNECSHUN ADDRESS USEZ ITS STASHD PASSWORD."
 
-#: src/netset.c:706 src/places.c:642
+#: src/netset.c:706 src/places.c:640
 msgid "Not a server address"
 msgstr "DAT IZ NOT A SERVR ADDRESS, HOOMAN"
 
@@ -1994,7 +2033,8 @@ msgstr "DAT IZ NOT A SERVR ADDRESS, HOOMAN"
 msgid ""
 "Start it with sftp://, smb:// or rsh://, for example sftp://you@server/"
 "folder."
-msgstr "START IT WIF sftp://, smb:// OR rsh://, 4 EXAMPLE sftp://you@server/folder."
+msgstr ""
+"START IT WIF sftp://, smb:// OR rsh://, 4 EXAMPLE sftp://you@server/folder."
 
 #: src/netstore.c:96 src/netstore.c:107
 msgid "The password file isn't one of millerX's."
@@ -2032,13 +2072,19 @@ msgid ""
 "password is first needed. Nobody can open the file without it: not even "
 "millerX, so don't lose it (forgetting it only means typing the server "
 "passwords again)."
-msgstr "millerX KEEPZ UR SERVR PASSWORDZ IN 1 ENCRYPTD FILE, LOCKD WIF A MASTR PASSWORD. U TYPE IT 1CE EACH TIEM millerX RUNZ, WHEN A STASHD PASSWORD IZ FURST NEEDD. NOBODY CAN OPEN TEH FILE WIFOUT IT: NOT EVEN millerX, SO DONT LOSE IT (FORGETTIN IT ONLY MEANZ TYPIN TEH SERVR PASSWORDZ AGAIN)."
+msgstr ""
+"millerX KEEPZ UR SERVR PASSWORDZ IN 1 ENCRYPTD FILE, LOCKD WIF A MASTR "
+"PASSWORD. U TYPE IT 1CE EACH TIEM millerX RUNZ, WHEN A STASHD PASSWORD IZ "
+"FURST NEEDD. NOBODY CAN OPEN TEH FILE WIFOUT IT: NOT EVEN millerX, SO DONT "
+"LOSE IT (FORGETTIN IT ONLY MEANZ TYPIN TEH SERVR PASSWORDZ AGAIN)."
 
 #: src/netstore.c:231
 msgid ""
 "The server passwords are locked. The master password opens them until "
 "millerX quits."
-msgstr "TEH SERVR PASSWORDZ R LOCKD. TEH MASTR PASSWORD OPENZ DEM TIL millerX GOEZ 2 SLEEP."
+msgstr ""
+"TEH SERVR PASSWORDZ R LOCKD. TEH MASTR PASSWORD OPENZ DEM TIL millerX GOEZ 2 "
+"SLEEP."
 
 #: src/netstore.c:240
 msgid "The same again"
@@ -2080,7 +2126,7 @@ msgstr "FAVRIT SPOT MARKED: %s"
 msgid "Bookmark removed: %s"
 msgstr "FAVRIT SPOT UNMARKED: %s"
 
-#: src/places.c:121 src/window.c:707
+#: src/places.c:121 src/window.c:728
 #, c-format
 msgid "Not found: %s"
 msgstr "CANT FIND: %s"
@@ -2099,159 +2145,162 @@ msgstr "UNMARK “%s”"
 msgid "Bookmark “%s”"
 msgstr "MAKE “%s” A FAVRIT SPOT"
 
-#: src/places.c:238 src/window.c:408
+#. read by millerX itself: no GVfs needed
+#: src/places.c:236 src/window.c:410
 msgid "Trash"
 msgstr "LITTERBOX"
 
-#: src/places.c:239
+#: src/places.c:237
 msgid "empty"
 msgstr "EMPTY. GO FILL IT."
 
-#: src/places.c:380
+#: src/places.c:378
 msgid "File System"
 msgstr "TEH FILE KINGDOM"
 
-#: src/places.c:492 src/places.c:1146
+#: src/places.c:490 src/places.c:1144
 msgid "Connect to server…"
 msgstr "VISIT A FARAWAY SERVR…"
 
-#: src/places.c:587
+#: src/places.c:585
 msgid "Not mounted: click to mount it."
 msgstr "NOT MOUNTED. CLICK TO LET IT IN."
 
-#: src/places.c:588
+#: src/places.c:586
 msgid "Encrypted: click to unlock it."
 msgstr "ENCRYPTD: CLICK 2 UNLOCK IT."
 
-#: src/places.c:589
+#: src/places.c:587
 msgid ""
 "sftp://, smb:// and rsh:// through millerx-mount; your saved connections are "
 "in Settings → Network. Click to enter an address."
-msgstr "sftp://, smb:// AN rsh:// THRU millerx-mount; UR SAVD CONNECSHUNZ R IN CAT RULEZ → INTERWEBZ. CLICK 2 TYPE AN ADDRESS."
+msgstr ""
+"sftp://, smb:// AN rsh:// THRU millerx-mount; UR SAVD CONNECSHUNZ R IN CAT "
+"RULEZ → INTERWEBZ. CLICK 2 TYPE AN ADDRESS."
 
-#: src/places.c:591
+#: src/places.c:589
 msgid "Not connected: click to connect."
 msgstr "NOT CONNECTD: CLICK 2 CONNECT."
 
-#: src/places.c:642
+#: src/places.c:640
 msgid "Use sftp://, smb://, ftp://, dav:// or nfs:// in front of the server."
 msgstr ""
 "PUT sftp://, smb://, ftp://, dav:// OR nfs:// IN FRONT OF TEH SERVR. COMPUTR "
 "NEEDS TEH WHOLE MEOW."
 
-#: src/places.c:736 src/places.c:833
+#: src/places.c:734 src/places.c:831
 #, c-format
 msgid "Couldn't mount %s"
 msgstr "CANT MOUNT %s. IT DISOBEYED."
 
-#: src/places.c:746 src/places.c:1174
+#: src/places.c:744 src/places.c:1172
 #, c-format
 msgid "Mounted: %s"
 msgstr "LET IN: %s"
 
-#: src/places.c:761 src/places.c:855
+#: src/places.c:759 src/places.c:853
 #, c-format
 msgid "Mounting %s …"
 msgstr "LETTIN %s IN …"
 
-#: src/places.c:775
+#: src/places.c:773
 #, c-format
 msgid "Couldn't eject %s"
 msgstr "CANT EJECT %s. IT LIVES HERE NAO."
 
-#: src/places.c:775 src/places.c:864
+#: src/places.c:773 src/places.c:862
 #, c-format
 msgid "Couldn't unmount %s"
 msgstr "CANT UNMOUNT %s. DOOR IZ STUCK."
 
-#: src/places.c:780 src/places.c:869
+#: src/places.c:778 src/places.c:867
 #, c-format
 msgid "%s: safe to remove"
 msgstr "%s: SAFE TO UNPLUG. U IZ DISMISSED."
 
-#: src/places.c:782 src/places.c:869
+#: src/places.c:780 src/places.c:867
 #, c-format
 msgid "%s unmounted"
 msgstr "%s IZ UNMOUNTED"
 
-#: src/places.c:840
+#: src/places.c:838
 #, c-format
 msgid "Mounted %s at %s"
 msgstr "MOUNTD %s AT %s"
 
-#: src/places.c:864
+#: src/places.c:862
 #, c-format
 msgid "Couldn't make %s safe to remove"
 msgstr "CANT MAKE %s SAFE 2 REMOOV"
 
-#: src/places.c:892
+#: src/places.c:890
 #, c-format
 msgid "Writing what is left to %s and unmounting …"
 msgstr "RITIN WUT IZ LEFT 2 %s AN UNMOUNTIN …"
 
-#: src/places.c:894
+#: src/places.c:892
 #, c-format
 msgid "Switching %s off …"
 msgstr "SWITCHIN %s OFF …"
 
-#: src/places.c:987
+#: src/places.c:985
 #, c-format
 msgid "%s (%s) is mounted at %s"
 msgstr "%s (%s) IZ MOUNTD AT %s"
 
-#: src/places.c:989 src/window.c:926 src/window.c:1107 src/window.c:2192
-#: src/window.c:2195 src/window.c:2273 src/window.c:2275 src/window.c:2323
-#: src/window.c:2326
+#: src/places.c:987 src/window.c:954 src/window.c:1135 src/window.c:2226
+#: src/window.c:2229 src/window.c:2308 src/window.c:2310 src/window.c:2358
+#: src/window.c:2361
 msgid "Open"
 msgstr "OPEN"
 
-#: src/places.c:991
+#: src/places.c:989
 #, c-format
 msgid "%s plugged in (%s). It is encrypted."
 msgstr "%s PLUGGD IN (%s). IT IZ ENCRYPTD."
 
-#: src/places.c:992 src/places.c:1129
+#: src/places.c:990 src/places.c:1127
 msgid "Unlock…"
 msgstr "UNLOCK…"
 
-#: src/places.c:994
+#: src/places.c:992
 #, c-format
 msgid "%s plugged in (%s)."
 msgstr "%s PLUGGD IN (%s)."
 
-#: src/places.c:995 src/places.c:1127
+#: src/places.c:993 src/places.c:1125
 msgid "Mount"
 msgstr "MOUNT"
 
-#: src/places.c:1076
+#: src/places.c:1074
 msgid "Hidden. Settings → Network shows it again."
 msgstr "HIDDN. CAT RULEZ → INTERWEBZ SHOWZ IT AGAIN."
 
-#: src/places.c:1119 src/window.c:2193 src/window.c:2324
+#: src/places.c:1117 src/window.c:2227 src/window.c:2359
 msgid "Open in new window"
 msgstr "OPEN IN NEW WINDOW"
 
-#: src/places.c:1131
+#: src/places.c:1129
 msgid "Unmount"
 msgstr "UNMOUNT"
 
-#: src/places.c:1133
+#: src/places.c:1131
 msgid "Safe to remove"
 msgstr "SAFE 2 REMOOV"
 
-#: src/places.c:1140
+#: src/places.c:1138
 msgid "Hide"
 msgstr "HIDE"
 
-#: src/places.c:1142
+#: src/places.c:1140
 msgid "Edit connections…"
 msgstr "EDIT CONNECSHUNZ…"
 
-#: src/places.c:1147
+#: src/places.c:1145
 msgid "Refresh (F5)"
 msgstr "LOOK AGAIN (F5)"
 
-#: src/places.c:1187
+#: src/places.c:1185
 #, c-format
 msgid "Drive connected: %s (drive button to open)"
 msgstr "DRIVE ARRIVED: %s (DRIVE BUTTON OPENS IT)"
@@ -2312,7 +2361,7 @@ msgid "Files"
 msgstr "FILEZ"
 
 #. on a server: its address
-#: src/preview.c:1679 src/preview.c:1806
+#: src/preview.c:1679 src/preview.c:1808
 msgid "Where"
 msgstr "WHERE IT HIDES"
 
@@ -2345,11 +2394,11 @@ msgstr "FINGZ"
 msgid "Modified"
 msgstr "LAST POKED"
 
-#: src/preview.c:1794
+#: src/preview.c:1793
 msgid "Deleted from"
 msgstr "DUMPED FROM"
 
-#: src/preview.c:1799
+#: src/preview.c:1801
 msgid "Deleted"
 msgstr "DUMPED ON"
 
@@ -2446,60 +2495,60 @@ msgstr "KIND"
 msgid "name, Z to A"
 msgstr "NAME, Z TO A"
 
-#: src/trash.c:39
+#: src/trash.c:394 src/trash.c:453
 msgid "It doesn't say where it came from."
 msgstr "IT NO SAY WER IT CAME FROM."
 
-#: src/trash.c:47
+#: src/trash.c:402
 msgid "Where it says it came from leads somewhere else (. or ..)."
 msgstr "WER IT SEZ IT CAME FROM LEADZ SUMWER ELSE (. OR ..)."
 
-#: src/trash.c:49 src/trash.c:53
+#: src/trash.c:404 src/trash.c:408
 msgid "Where it lies in the trash can't be found out."
 msgstr "CANT FIND OUT WER IT LIEZ IN TEH LITTERBOX."
 
-#: src/trash.c:60 src/trash.c:68 src/trash.c:71 src/trash.c:74
+#: src/trash.c:415 src/trash.c:423 src/trash.c:426 src/trash.c:429
 msgid "The trash it lies in isn't yours."
 msgstr "TEH LITTERBOX IT LIEZ IN IZ NOT URS."
 
-#: src/trash.c:78
+#: src/trash.c:433
 msgid "It says it came from another disk than the one its trash is on."
 msgstr "IT SEZ IT CAME FROM ANOTHR DISK DAN TEH ONE ITS LITTERBOX IZ ON."
 
-#: src/trash.c:108
+#: src/trash.c:454 src/trash.c:464
 msgid "Not put back"
 msgstr "NOT PUT BAK"
 
-#: src/trash.c:163
+#: src/trash.c:524
 msgid "Couldn't put it back"
 msgstr "CANT BRING IT BACK. NOW IT GETS STUBBORN."
 
-#: src/trash.c:173
+#: src/trash.c:535
 #, c-format
 msgid "%u item put back where it was"
 msgid_plural "%u items put back where they were"
 msgstr[0] "%u FING BACK WHERE IT WUZ"
 msgstr[1] "%u FINGZ BACK WHERE DEY WUZ"
 
-#: src/trash.c:208
+#: src/trash.c:588
 #, c-format
 msgid "Trash emptied: %u item deleted, %u couldn't be"
 msgid_plural "Trash emptied: %u items deleted, %u couldn't be"
 msgstr[0] "LITTERBOX SCOOPED: %u FING DELETED, %u WUDNT GO"
 msgstr[1] "LITTERBOX SCOOPED: %u FINGZ DELETED, %u WUDNT GO"
 
-#: src/trash.c:212
+#: src/trash.c:592
 #, c-format
 msgid "Trash emptied: %u item deleted"
 msgid_plural "Trash emptied: %u items deleted"
 msgstr[0] "LITTERBOX SCOOPED: %u FING DELETED"
 msgstr[1] "LITTERBOX SCOOPED: %u FINGZ DELETED"
 
-#: src/trash.c:227
+#: src/trash.c:603
 msgid "The trash is empty"
 msgstr "LITTERBOX IZ EMPTY. HOOMAN DID A GUD."
 
-#: src/trash.c:230
+#: src/trash.c:606
 #, c-format
 msgid ""
 "The %u item in the trash is deleted for good, on every disk. This can't be "
@@ -2514,27 +2563,27 @@ msgstr[1] ""
 "ALL %u FINGZ IN TEH LITTERBOX GET DELETED FUREVER, ON EVERY DISK. NO UNDO. "
 "SRS BSNS."
 
-#: src/trash.c:234
+#: src/trash.c:610
 msgid "Empty the trash?"
 msgstr "SCOOP TEH LITTERBOX?"
 
-#: src/trash.c:234
+#: src/trash.c:610
 msgid "Empty trash"
 msgstr "SCOOP LITTERBOX"
 
-#: src/trash.c:240
+#: src/trash.c:616
 msgid "Emptying the trash…"
 msgstr "SCOOPIN TEH LITTERBOX…"
 
-#: src/trash.c:316
+#: src/trash.c:692
 msgid "Put back"
 msgstr "BRING BACK"
 
-#: src/trash.c:317 src/window.c:2222 src/window.c:2294 src/window.c:2348
+#: src/trash.c:693 src/window.c:2256 src/window.c:2329 src/window.c:2383
 msgid "Delete permanently…"
 msgstr "DELETE FUREVER…"
 
-#: src/trash.c:320
+#: src/trash.c:696
 msgid "Empty trash…"
 msgstr "SCOOP LITTERBOX…"
 
@@ -2676,7 +2725,7 @@ msgstr ""
 "\n"
 "DIS NEEDS BOSS CAT POWERZ."
 
-#: src/window.c:293 src/window.c:2241 src/window.c:2354
+#: src/window.c:293 src/window.c:2275 src/window.c:2389
 msgid "Open as root…"
 msgstr "OPEN AS BOSS CAT…"
 
@@ -2692,36 +2741,36 @@ msgstr "BOSS CAT: TEH COMPUTR"
 msgid "Computer"
 msgstr "TEH COMPUTR"
 
-#: src/window.c:396 src/window.c:414
+#: src/window.c:398 src/window.c:416
 #, c-format
 msgid "ROOT: %s"
 msgstr "BOSS CAT: %s"
 
-#: src/window.c:554
+#: src/window.c:568
 msgid "Computer: click a disk to open it, right-click to eject"
 msgstr "TEH COMPUTR: CLICK A DISK TO OPEN IT, RIGHT-CLICK TO EJECT"
 
 #. TRANSLATORS: "/boot: 28 items, 3 selected" (the plural goes by the 28)
-#: src/window.c:597
+#: src/window.c:611
 #, c-format
 msgid "%s: %d item, %d selected"
 msgid_plural "%s: %d items, %d selected"
 msgstr[0] "%s: %d ITEM, %d SELECTD"
 msgstr[1] "%s: %d ITEMZ, %d SELECTD"
 
-#: src/window.c:733
+#: src/window.c:761
 msgid "Hidden files shown"
 msgstr "SECRET FILEZ REVEALED. I SEES U."
 
-#: src/window.c:733
+#: src/window.c:761
 msgid "Hidden files hidden"
 msgstr "SECRET FILEZ HIDDED AGAIN"
 
-#: src/window.c:889
+#: src/window.c:917
 msgid "Trusted"
 msgstr "TRUSTD"
 
-#: src/window.c:890
+#: src/window.c:918
 msgid ""
 "Run it, and from now on without asking, as long as it stays the same file. "
 "Settings → Programs lists what you trusted."
@@ -2729,7 +2778,7 @@ msgstr ""
 "RUN IT, AN FROM NAO ON WIFOUT ASKIN, AS LONG AS IT STAYS TEH SAME FILE. "
 "SETTINGZ → PROGRAMZ LISTS WUT U TRUSTD."
 
-#: src/window.c:898
+#: src/window.c:926
 msgid ""
 "You trusted it before, but it has changed since: an update, or another file "
 "under the same name."
@@ -2737,29 +2786,29 @@ msgstr ""
 "U TRUSTD IT BEFOR, BUT IT CHANGD SINCE: AN UPDATE, OR ANOTHR FILE UNDR TEH "
 "SAME NAME."
 
-#: src/window.c:908
+#: src/window.c:936
 msgid "Couldn't remember it as trusted."
 msgstr "CANT REMEMBR IT AS TRUSTD."
 
-#: src/window.c:923
+#: src/window.c:951
 #, c-format
 msgid "“%s” is a script"
 msgstr "“%s” IZ A SCRIPT"
 
-#: src/window.c:924
+#: src/window.c:952
 msgid "Run it, or open it to read what it does?"
 msgstr "RUN IT, OR READ WHAT IT DOES FURST? CAT SUGGESTS SNIFFIN."
 
-#: src/window.c:927
+#: src/window.c:955
 msgid "Run in terminal"
 msgstr "RUN IN YELLBOX"
 
-#: src/window.c:964
+#: src/window.c:992
 #, c-format
 msgid "“%s” is a program"
 msgstr "“%s” IZ A PROGRAM"
 
-#: src/window.c:966
+#: src/window.c:994
 msgid ""
 "Whatever its name says, this file is a program. It runs with your rights and "
 "can do anything you can. Run it only if you trust where it came from."
@@ -2767,16 +2816,16 @@ msgstr ""
 "NO MATTER WUT TEH NAME SEZ, DIS IZ A PROGRAM. IT CAN DO EVERYTHIN U CAN. "
 "ONLY RUN IT IF U TRUST WHERE IT CAME FROM. CAT IZ SUSPICIOUS."
 
-#: src/window.c:988
+#: src/window.c:1016
 msgid "No program for text files is set."
 msgstr "NO PROGRAM FOR WORDZ. CAT CANNOT READ EITHER."
 
-#: src/window.c:1012
+#: src/window.c:1040
 #, c-format
 msgid "“%s” is a launcher"
 msgstr "“%s” IZ A LAUNCHR"
 
-#: src/window.c:1013
+#: src/window.c:1041
 #, c-format
 msgid ""
 "It calls itself “%s” and runs:\n"
@@ -2791,25 +2840,25 @@ msgstr ""
 "\n"
 "ONLY RUN IT IF U TRUST WHERE IT CAME FROM."
 
-#: src/window.c:1014
+#: src/window.c:1042
 msgid "(no command given)"
 msgstr "(NO COMMAND. JUST VOID.)"
 
-#: src/window.c:1018
+#: src/window.c:1046
 msgid "Open as text"
 msgstr "READ IT AS WORDZ"
 
-#: src/window.c:1098
+#: src/window.c:1126
 #, c-format
 msgid "“%s” is a Java program"
 msgstr "“%s” IZ A JAVA PROGRAM"
 
-#: src/window.c:1098
+#: src/window.c:1126
 #, c-format
 msgid "“%s” is a Windows program"
 msgstr "“%s” IZ A WINDOWS PROGRAM"
 
-#: src/window.c:1101
+#: src/window.c:1129
 msgid ""
 "Opening it runs it (through Java, when it's installed) with your rights, and "
 "it can do anything you can. Open it only if you trust where it came from."
@@ -2817,7 +2866,7 @@ msgstr ""
 "OPENIN IT RUNS IT (THRU JAVA, IF IZ INSTALLD) WIF UR RITES, AN IT CAN DO "
 "ANYTHING U CAN. ONLY OPEN IF U TRUST WER IT CAME FROM."
 
-#: src/window.c:1103
+#: src/window.c:1131
 msgid ""
 "Opening it runs it (through Wine, when it's installed) with your rights, and "
 "it can do anything you can. Open it only if you trust where it came from."
@@ -2825,15 +2874,15 @@ msgstr ""
 "OPENIN IT RUNS IT (THRU WINE, IF IZ INSTALLD) WIF UR RITES, AN IT CAN DO "
 "ANYTHING U CAN. ONLY OPEN IF U TRUST WER IT CAME FROM."
 
-#: src/window.c:1240
+#: src/window.c:1268
 msgid "Couldn't run it"
 msgstr "IT DID NOT RUN. CAT IZ UNIMPRESSED."
 
-#: src/window.c:1307 src/window.c:1381
+#: src/window.c:1335 src/window.c:1409
 msgid "No terminal found"
 msgstr "NO YELLBOX. HOW I YELL AT COMPUTR NAO?"
 
-#: src/window.c:1308 src/window.c:1382
+#: src/window.c:1336 src/window.c:1410
 msgid ""
 "Install a terminal (xterm, xfce4-terminal, konsole, …) or set the TERMINAL "
 "environment variable to the one you use."
@@ -2841,59 +2890,59 @@ msgstr ""
 "INSTALL A TERMINAL (xterm, xfce4-terminal, konsole, …) FOR TEH YELLBOX, OR "
 "SET TEH TERMINAL ENVIRONMENT VARIABLE TO TEH ONE U USE."
 
-#: src/window.c:1389
+#: src/window.c:1417
 msgid "New folder"
 msgstr "NU BOX"
 
-#: src/window.c:1389
+#: src/window.c:1417
 msgid "New Folder"
 msgstr "NU BOX"
 
-#: src/window.c:1396 src/window.c:1398
+#: src/window.c:1424 src/window.c:1426
 msgid "Couldn't create the folder"
 msgstr "CANT MAKE BOX. BASIC CAT NEEDS HAZ BEEN NEGLECTED."
 
-#: src/window.c:1412
+#: src/window.c:1440
 msgid "New file"
 msgstr "NU FILE"
 
-#: src/window.c:1412
+#: src/window.c:1440
 msgid "New File"
 msgstr "NU FILE"
 
-#: src/window.c:1420 src/window.c:1422
+#: src/window.c:1448 src/window.c:1450
 msgid "Couldn't create the file"
 msgstr "CANT MAKE FILE. CAT IZ DISAPPOINT."
 
-#: src/window.c:1442
+#: src/window.c:1470
 msgid "Rename"
 msgstr "NU NAME"
 
-#: src/window.c:1446
+#: src/window.c:1474
 #, c-format
 msgid "“%s” already exists."
 msgstr "“%s” IZ ALREADY HERE."
 
-#: src/window.c:1447 src/window.c:1453
+#: src/window.c:1475 src/window.c:1481
 msgid "Couldn't rename"
 msgstr "CANT CHANGE TEH NAME. FILE LIKES ITS OLD ONE."
 
-#: src/window.c:1511
+#: src/window.c:1539
 msgid "Some items couldn't be deleted"
 msgstr "SOME FINGZ WUDNT DELETE. SMALL REBELLION."
 
-#: src/window.c:1515
+#: src/window.c:1543
 #, c-format
 msgid "%u item deleted"
 msgid_plural "%u items deleted"
 msgstr[0] "%u FING DELETED FUREVER"
 msgstr[1] "%u FINGZ DELETED FUREVER"
 
-#: src/window.c:1591 src/window.c:1612
+#: src/window.c:1619 src/window.c:1640
 msgid "Can't move to trash"
 msgstr "CANT PUT IT IN TEH LITTERBOX"
 
-#: src/window.c:1600
+#: src/window.c:1628
 #, c-format
 msgid ""
 "%s: %s\n"
@@ -2912,15 +2961,15 @@ msgstr ""
 "\n"
 "DELETE 4 EVR INSTEAD?"
 
-#: src/window.c:1604
+#: src/window.c:1632
 msgid "Root can't move this to a trash"
 msgstr "ROOT CANT MOOV DIS 2 A LITTERBOX"
 
-#: src/window.c:1604 src/window.c:1612
+#: src/window.c:1632 src/window.c:1640
 msgid "Delete permanently"
 msgstr "DELETE FUREVER"
 
-#: src/window.c:1611
+#: src/window.c:1639
 #, c-format
 msgid ""
 "%s: %s\n"
@@ -2931,7 +2980,7 @@ msgstr ""
 "\n"
 "DELETE FUREVER INSTEAD?"
 
-#: src/window.c:1619
+#: src/window.c:1647
 #, c-format
 msgid "%u item moved to root's trash (/root/.local/share/Trash, not yours)"
 msgid_plural ""
@@ -2939,21 +2988,21 @@ msgid_plural ""
 msgstr[0] "%u ITEM MOOVD 2 ROOT LITTERBOX (/root/.local/share/Trash, NOT URS)"
 msgstr[1] "%u ITEMZ MOOVD 2 ROOT LITTERBOX (/root/.local/share/Trash, NOT URS)"
 
-#: src/window.c:1623
+#: src/window.c:1651
 #, c-format
 msgid "%u item moved to the trash"
 msgid_plural "%u items moved to the trash"
 msgstr[0] "%u FING SENT TO TEH LITTERBOX"
 msgstr[1] "%u FINGZ SENT TO TEH LITTERBOX"
 
-#: src/window.c:1634
+#: src/window.c:1662
 #, c-format
 msgid "Delete %u item permanently?"
 msgid_plural "Delete %u items permanently?"
 msgstr[0] "DELETE %u FING FUREVER?"
 msgstr[1] "DELETE %u FINGZ FUREVER?"
 
-#: src/window.c:1635
+#: src/window.c:1663
 #, c-format
 msgid ""
 "%s\n"
@@ -2964,224 +3013,224 @@ msgstr ""
 "\n"
 "GONE FUREVER. NO UNDO. SRS BSNS."
 
-#: src/window.c:1703
+#: src/window.c:1731
 #, c-format
 msgid "%u item cut"
 msgid_plural "%u items cut"
 msgstr[0] "%u FING CUT"
 msgstr[1] "%u FINGZ CUT"
 
-#: src/window.c:1705
+#: src/window.c:1733
 #, c-format
 msgid "%u item copied"
 msgid_plural "%u items copied"
 msgstr[0] "%u FING COPIED"
 msgstr[1] "%u FINGZ COPIED"
 
-#: src/window.c:1751
+#: src/window.c:1779
 msgid "Nothing to paste"
 msgstr "NOTHIN TO PASTE. U BROUGHT ME AIR."
 
-#: src/window.c:1780
+#: src/window.c:1808
 msgid "Extract to"
 msgstr "UNPACK TO WHERE?"
 
-#: src/window.c:1782
+#: src/window.c:1810
 msgid "Extract"
 msgstr "UNPACK"
 
-#: src/window.c:1808 src/window.c:1809
+#: src/window.c:1836 src/window.c:1837
 msgid "Compress"
 msgstr "PACK TIN"
 
-#: src/window.c:1816
+#: src/window.c:1844
 #, c-format
 msgid "Pack “%s” into an archive in the same folder:"
 msgstr "PACK “%s” INTO A TREAT TIN IN TEH SAME BOX:"
 
-#: src/window.c:1843
+#: src/window.c:1871
 #, c-format
 msgid "“%s” already exists. Pick another name."
 msgstr "“%s” IZ ALREADY HERE. PICK ANOTHER NAME, HOOMAN."
 
-#: src/window.c:1844
+#: src/window.c:1872
 msgid "Couldn't compress"
 msgstr "CANT PACK TEH TIN. LID WONT GO ON."
 
-#: src/window.c:1894
+#: src/window.c:1922
 msgid "Couldn't tell what kind of file this is"
 msgstr "WUT KIND OF FILE IZ DIS? CAT HAZ NO IDEA."
 
-#: src/window.c:1896
+#: src/window.c:1924
 msgid "Couldn't set the default program"
 msgstr "CANT SET DEFAULT PROGRAM. IT REJECTED MAH AUTHORITY."
 
-#: src/window.c:1900
+#: src/window.c:1928
 #, c-format
 msgid "%s opens with %s now"
 msgstr "%s OPENS WIF %s NAO"
 
-#: src/window.c:2077
+#: src/window.c:2111
 msgid "Date modified (newest first)"
 msgstr "LAST POKED (NEWEST FURST)"
 
-#: src/window.c:2096
+#: src/window.c:2130
 msgid "Back to name"
 msgstr "BACK TO NAMEZ"
 
-#: src/window.c:2102
+#: src/window.c:2136
 #, c-format
 msgid "Sort “%s”"
 msgstr "LINE UP “%s”"
 
-#: src/window.c:2147
+#: src/window.c:2181
 msgid "Set default"
 msgstr "MAKE DEFAULT"
 
-#: src/window.c:2157
+#: src/window.c:2191
 msgid "Other application…"
 msgstr "OTHR PROGRAM…"
 
-#: src/window.c:2160
+#: src/window.c:2194
 msgid "Check file type"
 msgstr "WAT IS DIS FILE REALLY"
 
-#: src/window.c:2163
+#: src/window.c:2197
 msgid "Open with"
 msgstr "OPEN WIF"
 
-#: src/window.c:2203 src/window.c:2284 src/window.c:2331
+#: src/window.c:2237 src/window.c:2319 src/window.c:2366
 msgid "Extract here"
 msgstr "UNPACK HERE"
 
-#: src/window.c:2204 src/window.c:2285 src/window.c:2332
+#: src/window.c:2238 src/window.c:2320 src/window.c:2367
 msgid "Extract to…"
 msgstr "UNPACK TO…"
 
-#: src/window.c:2206 src/window.c:2287 src/window.c:2334
+#: src/window.c:2240 src/window.c:2322 src/window.c:2369
 msgid "Compress…"
 msgstr "PACK A TREAT TIN…"
 
-#: src/window.c:2208 src/window.c:2289 src/window.c:2336
+#: src/window.c:2242 src/window.c:2324 src/window.c:2371
 msgid "Cut"
 msgstr "CUT"
 
-#: src/window.c:2212 src/window.c:2340
+#: src/window.c:2246 src/window.c:2375
 #, c-format
 msgid "Paste into “%s”"
 msgstr "PUT INTO “%s”"
 
-#: src/window.c:2217 src/window.c:2225
+#: src/window.c:2251 src/window.c:2259
 msgid "Paste"
 msgstr "PUT HERE"
 
-#: src/window.c:2220 src/window.c:2292 src/window.c:2346
+#: src/window.c:2254 src/window.c:2327 src/window.c:2381
 msgid "Rename…"
 msgstr "NU NAME…"
 
-#: src/window.c:2221 src/window.c:2293 src/window.c:2347
+#: src/window.c:2255 src/window.c:2328 src/window.c:2382
 msgid "Move to trash"
 msgstr "TO TEH LITTERBOX"
 
-#: src/window.c:2228
+#: src/window.c:2262
 msgid "New folder…"
 msgstr "NU BOX…"
 
-#: src/window.c:2229
+#: src/window.c:2263
 msgid "New file…"
 msgstr "NU FILE…"
 
 #. the highlighted folder, else this column's own
-#: src/window.c:2231 src/window.c:2351
+#: src/window.c:2265 src/window.c:2386
 msgid "Open terminal here"
 msgstr "OPEN YELLBOX HERE"
 
 #. the held item, in its column's repository
-#: src/window.c:2234 src/window.c:2296 src/window.c:2359
+#: src/window.c:2268 src/window.c:2331 src/window.c:2394
 msgid "Copy path"
 msgstr "COPY PATH"
 
-#: src/window.c:2236 src/window.c:2298 src/window.c:2356
+#: src/window.c:2270 src/window.c:2333 src/window.c:2391
 msgid "Checksums…"
 msgstr "CHECKSUMZ…"
 
-#: src/window.c:2239 src/window.c:2352
+#: src/window.c:2273 src/window.c:2387
 msgid "Add to bookmarks"
 msgstr "MARK FAVRIT SPOT"
 
-#: src/window.c:2243 src/window.c:2301 src/window.c:2361
+#: src/window.c:2277 src/window.c:2336 src/window.c:2396
 msgid "Properties…"
 msgstr "SNIFF…"
 
-#: src/window.c:2245
+#: src/window.c:2279 src/window.c:2714
 msgid "Show hidden files"
 msgstr "SHOW SECRET FILEZ"
 
-#: src/window.c:2279
+#: src/window.c:2314
 msgid "Show in column"
 msgstr "SHOW IN COLUMN"
 
-#: src/window.c:2296
+#: src/window.c:2331
 msgid "Copy paths"
 msgstr "COPY PATHS"
 
-#: src/window.c:2646
+#: src/window.c:2685
 msgid "Parent folder (Backspace, Alt+Up)"
 msgstr "UP TO TEH PARENT BOX (Backspace, Alt+Up)"
 
-#: src/window.c:2648
+#: src/window.c:2687
 msgid "Home (Alt+Home)"
 msgstr "HOME. MAH TERRITORY. (Alt+Home)"
 
-#: src/window.c:2650
+#: src/window.c:2689
 msgid "Computer: disks, USB sticks, network (Alt+/)"
 msgstr "TEH COMPUTR: DISKS, USB STICKS, NETWORK (Alt+/)"
 
-#: src/window.c:2654
-msgid "Bookmarks (Ctrl+D adds this folder)"
-msgstr "FAVRIT SPOTZ (Ctrl+D MARKS DIS BOX)"
+#: src/window.c:2693
+msgid "Bookmarks (Ctrl+B; Ctrl+D adds this folder)"
+msgstr "FAVRIT SPOTZ (Ctrl+B; Ctrl+D MARKS DIS BOX)"
 
-#: src/window.c:2658
+#: src/window.c:2698
 msgid "New window"
 msgstr "NU WINDOW"
 
-#: src/window.c:2664
+#: src/window.c:2704
 msgid "Open this folder as root…"
 msgstr "OPEN DIS BOX AS BOSS CAT…"
 
-#: src/window.c:2670
+#: src/window.c:2710
 msgid "Search here…"
 msgstr "SNIFF HERE…"
 
-#: src/window.c:2674
+#: src/window.c:2720
 msgid "Settings…"
 msgstr "CAT RULEZ…"
 
-#: src/window.c:2677
+#: src/window.c:2723
 msgid "About millerX"
 msgstr "ABOUT millerX"
 
-#: src/window.c:2727
+#: src/window.c:2773
 msgid ""
 "<b>You are root:</b> every change here is made as administrator. Be careful."
 msgstr ""
 "<b>U IZ BOSS CAT:</b> EVERY CHANGE HERE HAZ ADMINISTRATOR POWERZ. WATCH UR "
 "PAWZ."
 
-#: src/window.c:2817 src/window.c:2825
+#: src/window.c:2863 src/window.c:2871
 msgid "Not now"
 msgstr "NOT NAO"
 
-#: src/window.c:2817
+#: src/window.c:2863
 msgid ""
 "Files are still being copied, moved or packed. Restart when that is done."
 msgstr "FILEZ STILL BEIN COPIED, MOVED OR PACKED. NOM NOM WEN DAT IZ DUN."
 
-#: src/window.c:2825
+#: src/window.c:2871
 msgid "Files are still being deleted. Restart when that is done."
 msgstr "FILEZ IZ STILL BEIN DELETD. RESTART WEN DAT IZ DONE."
 
-#: src/window.c:2865
+#: src/window.c:2911
 msgid "Couldn't restart millerX"
 msgstr "millerX NO COME BAK. FOOD BOWL EMPTY."
 

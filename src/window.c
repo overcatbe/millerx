@@ -387,7 +387,9 @@ static void update_location(Win *w, GFile *f)
     }
     char *p = file_path(f);
     char *addr = net_address(p);               /* on a server: sftp://biz/var, not /run/user/…/net/biz/var */
-    char *shown = addr ? g_strdup(addr) : location_text(f);   /* "trash:///draft invoice.pdf", not …%20… */
+    char *tr = addr ? NULL : trash_shown(f);  /* in the trash: trash:///name, not …/Trash/files/name */
+    char *shown = addr ? g_strdup(addr) : tr ? g_strdup(tr) : location_text(f);
+    g_free(tr);
     gtk_entry_set_text(GTK_ENTRY(w->location), shown);
     g_free(shown);
     g_free(addr);
@@ -504,6 +506,18 @@ void win_open_path(Win *w, GFile *f)
         return;
     }
     GFile *keep = g_object_ref(f);     /* f may belong to a column we're about to drop */
+    GPtrArray *tchain = trash_is_root(keep) ? NULL : trash_chain(keep);
+    if (trash_is_root(keep) || tchain) {   /* the trash: its own column, then down to f inside it */
+        clear_columns(w);
+        GFile *tr = trash_root_file();
+        add_column(w, tr, tchain && tchain->len ? tchain : NULL);
+        g_object_unref(tr);
+        if (tchain)
+            g_ptr_array_unref(tchain);
+        update_location(w, keep);
+        g_object_unref(keep);
+        return;
+    }
     char *path = g_file_get_path(keep);
     char *net_root = net_mount_root(path);   /* on a server: the columns start at the server, not at / */
     clear_columns(w);
@@ -698,6 +712,13 @@ static void on_location(GtkEntry *e, Win *w)
         g_free(t);
         return;
     }
+    if (g_str_has_prefix(t, "trash:")) {        /* the trash, read by millerX itself (no GVfs needed) */
+        GFile *tr = trash_root_file();
+        win_open_path(w, tr);
+        g_object_unref(tr);
+        g_free(t);
+        return;
+    }
     char *exp = t[0] == '~' ? g_build_filename(g_get_home_dir(), t + 1, NULL) : g_strdup(t);
     /* an address as the bar shows it (trash:///a b) is read back the same way */
     GFile *f = strstr(exp, "://") ? g_file_parse_name(exp) : g_file_new_for_commandline_arg(exp);
@@ -726,9 +747,16 @@ void win_reload_all(Win *w)
     g_object_unref(target);
 }
 
+static void on_menu_hidden(GtkCheckMenuItem *mi, Win *w);
+
 void win_toggle_hidden(Win *w)
 {
     w->show_hidden = !w->show_hidden;
+    if (w->hidden_mi) {                 /* the ☰ menu's tick follows, without toggling back */
+        g_signal_handlers_block_by_func(w->hidden_mi, on_menu_hidden, w);
+        gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(w->hidden_mi), w->show_hidden);
+        g_signal_handlers_unblock_by_func(w->hidden_mi, on_menu_hidden, w);
+    }
     win_reload_all(w);
     win_status(w, w->show_hidden ? _("Hidden files shown") : _("Hidden files hidden"));
 }
@@ -1529,7 +1557,7 @@ static gpointer delete_thread(gpointer data)
     for (GList *l = d->files; l; l = l->next) {
         GError *err = NULL;
         /* the trash takes a trashed folder only as a whole (it refuses its contents one by one) */
-        gboolean ok = file_in_trash(l->data) ? g_file_delete(l->data, NULL, &err) : delete_tree(l->data, NULL, &err);
+        gboolean ok = file_in_trash(l->data) ? trash_delete(l->data, NULL, &err) : delete_tree(l->data, NULL, &err);
         if (!ok) {
             char *b = g_file_get_basename(l->data);
             g_ptr_array_add(d->errs, g_strdup_printf("%s: %s", b, err ? err->message : "?"));
@@ -2012,6 +2040,12 @@ static void on_hidden_toggled(GtkCheckMenuItem *mi, Win *w)
     win_toggle_hidden(w);
 }
 
+static void on_menu_hidden(GtkCheckMenuItem *mi, Win *w)
+{
+    if (gtk_check_menu_item_get_active(mi) != w->show_hidden)
+        win_toggle_hidden(w);
+}
+
 /* ---- per-folder sorting ------------------------------------------------------------ */
 /* a folder's order changed: its columns resort, every column redraws its ⇅ marks, and a gallery
  * showing that folder is made again */
@@ -2243,6 +2277,7 @@ void win_context_menu(Win *w, Column *c, GdkEventButton *ev)
     item(menu, w, c, files, NULL, A_PROPERTIES, _("Properties…"), "<Alt>Return", TRUE);
     sep(menu);
     GtkWidget *hid = gtk_check_menu_item_new_with_label(_("Show hidden files"));
+    gtk_accel_label_set_accel(GTK_ACCEL_LABEL(gtk_bin_get_child(GTK_BIN(hid))), GDK_KEY_h, GDK_CONTROL_MASK);
     gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(hid), w->show_hidden);
     g_signal_connect(hid, "toggled", G_CALLBACK(on_hidden_toggled), w);
     gtk_menu_shell_append(GTK_MENU_SHELL(menu), hid);
@@ -2398,6 +2433,10 @@ static gboolean on_key(GtkWidget *win, GdkEventKey *ev, Win *w)
     }
     if (ctrl && (k == GDK_KEY_h || k == GDK_KEY_H)) {
         win_toggle_hidden(w);
+        return TRUE;
+    }
+    if (ctrl && !shift && (k == GDK_KEY_b || k == GDK_KEY_B) && w->bm_button) {   /* the bookmarks menu */
+        gtk_button_clicked(GTK_BUTTON(w->bm_button));
         return TRUE;
     }
     if (ctrl && (k == GDK_KEY_l || k == GDK_KEY_L)) {
@@ -2651,7 +2690,8 @@ Win *win_new(GtkApplication *app, GFile *start)
     g_signal_connect(root, "clicked", G_CALLBACK(on_root), w);
     w->bm_menu = gtk_menu_new();
     gtk_menu_attach_to_widget(GTK_MENU(w->bm_menu), w->window, NULL);
-    GtkWidget *bm = tool_button("user-bookmarks", _("Bookmarks (Ctrl+D adds this folder)"));
+    GtkWidget *bm = tool_button("user-bookmarks", _("Bookmarks (Ctrl+B; Ctrl+D adds this folder)"));
+    w->bm_button = bm;
     g_object_set_data(G_OBJECT(bm), "bm", GINT_TO_POINTER(1));
     g_signal_connect(bm, "clicked", G_CALLBACK(places_clicked), w);
     GtkWidget *main_menu = gtk_menu_new();
@@ -2671,6 +2711,12 @@ Win *win_new(GtkApplication *app, GFile *start)
     gtk_accel_label_set_accel(GTK_ACCEL_LABEL(gtk_bin_get_child(GTK_BIN(mi))), GDK_KEY_f, GDK_CONTROL_MASK);
     g_signal_connect_swapped(mi, "activate", G_CALLBACK(search_open), w);
     gtk_menu_shell_append(GTK_MENU_SHELL(main_menu), mi);
+    w->hidden_mi = mi = gtk_check_menu_item_new_with_label(_("Show hidden files"));
+    gtk_accel_label_set_accel(GTK_ACCEL_LABEL(gtk_bin_get_child(GTK_BIN(mi))), GDK_KEY_h, GDK_CONTROL_MASK);
+    gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(mi), w->show_hidden);
+    g_signal_connect(mi, "toggled", G_CALLBACK(on_menu_hidden), w);
+    gtk_menu_shell_append(GTK_MENU_SHELL(main_menu), mi);
+    gtk_menu_shell_append(GTK_MENU_SHELL(main_menu), gtk_separator_menu_item_new());
     mi = gtk_menu_item_new_with_label(_("Settings…"));
     g_signal_connect(mi, "activate", G_CALLBACK(on_settings), w);
     gtk_menu_shell_append(GTK_MENU_SHELL(main_menu), mi);

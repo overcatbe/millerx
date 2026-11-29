@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: millerx\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 15:43+0200\n"
+"POT-Creation-Date: 2026-11-29 18:49+0200\n"
 "PO-Revision-Date: 2026-11-23 10:15+0200\n"
 "Last-Translator: rizitis <elahistos@yahoo.gr>\n"
 "Language-Team: Greek\n"
@@ -52,76 +52,76 @@ msgstr "%s: άλλαξε ενώ συμπιεζόταν"
 msgid "Finishing the archive"
 msgstr "Ολοκλήρωση συμπίεσης του αρχείου"
 
-#: src/column.c:172 src/column.c:325 src/window.c:599
+#: src/column.c:189 src/column.c:382 src/window.c:613
 #, c-format
 msgid "%s: %d item"
 msgid_plural "%s: %d items"
 msgstr[0] "%s: %d στοιχείο"
 msgstr[1] "%s: %d στοιχεία"
 
-#: src/column.c:813
+#: src/column.c:870
 #, c-format
 msgid "Jump: %s"
 msgstr "Μετάβαση: %s"
 
-#: src/column.c:815
+#: src/column.c:872
 #, c-format
 msgid "Jump: %s (no match)"
 msgstr "Μετάβαση: %s (χωρίς αποτέλεσμα)"
 
-#: src/column.c:872
+#: src/column.c:929
 msgid "Inside a trashed folder: delete the whole folder, or put it back first"
 msgstr ""
 "Μέσα σε φάκελο του κάδου: διαγράψτε ολόκληρο τον φάκελο ή επαναφέρετέ τον "
 "πρώτα"
 
-#: src/column.c:1131
+#: src/column.c:1188
 msgid "Couldn't make the link"
 msgstr "Δεν ήταν δυνατή η δημιουργία του συνδέσμου"
 
-#: src/column.c:1157
+#: src/column.c:1214
 msgid "Copy here"
 msgstr "Αντιγραφή εδώ"
 
-#: src/column.c:1157
+#: src/column.c:1214
 msgid "Move here"
 msgstr "Μετακίνηση εδώ"
 
-#: src/column.c:1157
+#: src/column.c:1214
 msgid "Link here"
 msgstr "Σύνδεσμος εδώ"
 
-#: src/column.c:1165 src/dialogs.c:27 src/dialogs.c:886 src/git.c:190
-#: src/net.c:506 src/net.c:901 src/netset.c:45 src/netset.c:215
+#: src/column.c:1222 src/dialogs.c:27 src/dialogs.c:886 src/git.c:190
+#: src/net.c:509 src/net.c:931 src/netset.c:45 src/netset.c:215
 #: src/netset.c:651 src/netstore.c:222 src/udisks.c:561 src/window.c:306
-#: src/window.c:317 src/window.c:925 src/window.c:968 src/window.c:1017
-#: src/window.c:1105 src/window.c:1781 src/window.c:1809 src/window.c:2714
+#: src/window.c:317 src/window.c:953 src/window.c:996 src/window.c:1045
+#: src/window.c:1133 src/window.c:1809 src/window.c:1837 src/window.c:2760
 msgid "Cancel"
 msgstr "Ακύρωση"
 
-#: src/column.c:1290 src/sorting.c:119
+#: src/column.c:1347 src/sorting.c:119
 msgid "name"
 msgstr "όνομα"
 
-#: src/column.c:1291
+#: src/column.c:1348
 msgid "size"
 msgstr "μέγεθος"
 
 #. largest first
-#: src/column.c:1292
+#: src/column.c:1349
 msgid "newest"
 msgstr "νεότερα"
 
 #. deleted last first
-#: src/column.c:1293
+#: src/column.c:1350
 msgid "oldest"
 msgstr "παλαιότερα"
 
-#: src/column.c:1321
+#: src/column.c:1378
 msgid "Sort:"
 msgstr "Ταξινόμηση:"
 
-#: src/column.c:1465 src/dialogs.c:1085
+#: src/column.c:1522 src/dialogs.c:1085
 msgid "Sort by name again"
 msgstr "Ξανά ταξινόμηση κατά όνομα"
 
@@ -254,7 +254,7 @@ msgid_plural "Properties: %u items"
 msgstr[0] "Ιδιότητες: %u στοιχείο"
 msgstr[1] "Ιδιότητες: %u στοιχεία"
 
-#: src/dialogs.c:660 src/places.c:239 src/window.c:1815
+#: src/dialogs.c:660 src/places.c:237 src/window.c:1843
 #, c-format
 msgid "%u item"
 msgid_plural "%u items"
@@ -454,7 +454,7 @@ msgid "None. Right-click a folder → Sort … to give it its own order."
 msgstr ""
 "Κανένας. Δεξί κλικ σε φάκελο → Ταξινόμηση … για να έχει τη δική του σειρά."
 
-#: src/dialogs.c:1076 src/netset.c:231 src/window.c:2077
+#: src/dialogs.c:1076 src/netset.c:231 src/window.c:2111
 msgid "Name"
 msgstr "Όνομα"
 
@@ -462,15 +462,15 @@ msgstr "Όνομα"
 msgid "Date (newest first)"
 msgstr "Ημερομηνία (νεότερα πρώτα)"
 
-#: src/dialogs.c:1078 src/window.c:2077
+#: src/dialogs.c:1078 src/window.c:2111
 msgid "Size (largest first)"
 msgstr "Μέγεθος (μεγαλύτερα πρώτα)"
 
-#: src/dialogs.c:1079 src/preview.c:1759 src/window.c:2078
+#: src/dialogs.c:1079 src/preview.c:1759 src/window.c:2112
 msgid "Type"
 msgstr "Τύπος"
 
-#: src/dialogs.c:1081 src/window.c:2090
+#: src/dialogs.c:1081 src/window.c:2124
 msgid "Reversed"
 msgstr "Αντίστροφα"
 
@@ -601,7 +601,7 @@ msgstr "Χρώμα επισήμανσης"
 msgid "Follow the theme"
 msgstr "Σύμφωνα με το θέμα"
 
-#: src/dialogs.c:1327 src/window.c:2637
+#: src/dialogs.c:1327 src/window.c:2676
 msgid "millerX"
 msgstr "millerX"
 
@@ -727,7 +727,7 @@ msgstr ""
 "εμφανίζεται πάντα μεγάλο. Οι φάκελοι δικτύου (NFS, Samba, sshfs) μπορεί να "
 "είναι αργοί με αυτές."
 
-#: src/dialogs.c:1407 src/places.c:997
+#: src/dialogs.c:1407 src/places.c:995
 msgid "Show"
 msgstr "Εμφάνιση"
 
@@ -835,8 +835,8 @@ msgstr ""
 msgid "Recognise"
 msgstr "Αναγνώριση"
 
-#: src/dialogs.c:1463 src/dialogs.c:1470 src/window.c:929 src/window.c:970
-#: src/window.c:1021
+#: src/dialogs.c:1463 src/dialogs.c:1470 src/window.c:957 src/window.c:998
+#: src/window.c:1049
 msgid "Run"
 msgstr "Εκτέλεση"
 
@@ -882,7 +882,7 @@ msgstr ""
 msgid "Trusted (they run without asking while they stay the same file):"
 msgstr "Έμπιστα (εκτελούνται χωρίς ερώτηση όσο παραμένουν το ίδιο αρχείο):"
 
-#: src/dialogs.c:1488 src/dialogs.c:1792 src/window.c:2238 src/window.c:2300
+#: src/dialogs.c:1488 src/dialogs.c:1792 src/window.c:2272 src/window.c:2335
 msgid "Compare"
 msgstr "Σύγκριση"
 
@@ -1039,7 +1039,7 @@ msgstr "_Κλείσιμο"
 msgid "reading…"
 msgstr "ανάγνωση…"
 
-#: src/dialogs.c:1785 src/window.c:2209 src/window.c:2290 src/window.c:2337
+#: src/dialogs.c:1785 src/window.c:2243 src/window.c:2325 src/window.c:2372
 msgid "Copy"
 msgstr "Αντιγραφή"
 
@@ -1526,8 +1526,8 @@ msgstr ""
 msgid "A new server"
 msgstr "Ένας νέος διακομιστής"
 
-#: src/mount/millerx-mount.c:627 src/net.c:507 src/net.c:902 src/netset.c:214
-#: src/netset.c:510 src/netset.c:652 src/places.c:1138
+#: src/mount/millerx-mount.c:627 src/net.c:510 src/net.c:932 src/netset.c:214
+#: src/netset.c:510 src/netset.c:652 src/places.c:1136
 msgid "Connect"
 msgstr "Σύνδεση"
 
@@ -1548,8 +1548,8 @@ msgstr "Αυτός ο κωδικός δεν έγινε αποδεκτός. "
 msgid "The password for the share:"
 msgstr "Ο κωδικός για τον κοινόχρηστο φάκελο:"
 
-#: src/mount/millerx-mount.c:739 src/mount/millerx-mount.c:968 src/net.c:617
-#: src/net.c:621 src/net.c:724
+#: src/mount/millerx-mount.c:739 src/mount/millerx-mount.c:968 src/net.c:622
+#: src/net.c:626 src/net.c:744
 msgid "Not connected."
 msgstr "Δεν συνδέθηκε."
 
@@ -1575,7 +1575,7 @@ msgid "This system's kernel has no smb (cifs) support."
 msgstr "Ο πυρήνας αυτού του συστήματος δεν υποστηρίζει smb (cifs)."
 
 #: src/mount/millerx-mount.c:771 src/mount/millerx-mount.c:859
-#: src/mount/millerx-mount.c:905 src/mount/millerx-mount.c:986 src/net.c:623
+#: src/mount/millerx-mount.c:905 src/mount/millerx-mount.c:986 src/net.c:628
 msgid "It couldn't be connected."
 msgstr "Δεν ήταν δυνατή η σύνδεση."
 
@@ -1619,7 +1619,7 @@ msgstr ""
 "Κάτι το χρησιμοποιεί ακόμα (ένα πρόγραμμα ή ένα τερματικό ανοιχτό μέσα του). "
 "Κλείστε το και δοκιμάστε ξανά."
 
-#: src/mount/millerx-mount.c:1028 src/mount/millerx-mount.c:1040 src/net.c:831
+#: src/mount/millerx-mount.c:1028 src/mount/millerx-mount.c:1040 src/net.c:851
 msgid "It couldn't be let go of."
 msgstr "Δεν ήταν δυνατή η αποσύνδεση."
 
@@ -1658,80 +1658,80 @@ msgstr ""
 msgid "That domain has characters a domain can't have."
 msgstr "Αυτός ο τομέας έχει χαρακτήρες που δεν επιτρέπονται σε τομέα."
 
-#: src/net.c:526
+#: src/net.c:529
 msgid "Remember it (in millerX's password file, behind the master password)"
 msgstr ""
 "Απομνημόνευση (στο αρχείο κωδικών του millerX, πίσω από τον κύριο κωδικό)"
 
-#: src/net.c:559
+#: src/net.c:562
 msgid "Show or hide it"
 msgstr "Εμφάνιση ή απόκρυψη"
 
 #. the stored (or just typed) one wasn't accepted: ask, and try again
-#: src/net.c:595 src/net.c:716
+#: src/net.c:598 src/net.c:736
 #, c-format
 msgid "The passphrase of the key %s:"
 msgstr "Η φράση πρόσβασης του κλειδιού %s:"
 
-#: src/net.c:596 src/net.c:718
+#: src/net.c:599 src/net.c:738
 #, c-format
 msgid "The password for %s:"
 msgstr "Ο κωδικός για %s:"
 
-#: src/net.c:600
+#: src/net.c:603
 msgid "That passphrase wasn't accepted."
 msgstr "Αυτή η φράση πρόσβασης δεν έγινε αποδεκτή."
 
-#: src/net.c:600
+#: src/net.c:603
 msgid "That password wasn't accepted."
 msgstr "Αυτός ο κωδικός δεν έγινε αποδεκτός."
 
-#: src/net.c:624 src/places.c:611
+#: src/net.c:629 src/places.c:609
 #, c-format
 msgid "Couldn't connect to %s"
 msgstr "Δεν ήταν δυνατή η σύνδεση με %s"
 
-#: src/net.c:643
+#: src/net.c:648
 msgid "Network places need millerx-mount"
 msgstr "Οι θέσεις δικτύου χρειάζονται το millerx-mount"
 
-#: src/net.c:644
+#: src/net.c:649
 msgid ""
 "It comes with millerX; this installation doesn't have it. Reinstall millerX."
 msgstr ""
 "Συνοδεύει το millerX· αυτή η εγκατάσταση δεν το έχει. Εγκαταστήστε ξανά το "
 "millerX."
 
-#: src/net.c:672 src/net.c:853
+#: src/net.c:677 src/net.c:873
 msgid "Couldn't start millerx-mount"
 msgstr "Δεν ήταν δυνατή η εκκίνηση του millerx-mount"
 
-#: src/net.c:678 src/places.c:644
+#: src/net.c:683 src/places.c:642
 #, c-format
 msgid "Connecting to %s …"
 msgstr "Σύνδεση με %s …"
 
-#: src/net.c:717
+#: src/net.c:737
 msgid "(ssh's own)"
 msgstr "(του ίδιου του ssh)"
 
-#: src/net.c:829
+#: src/net.c:849
 msgid "Disconnected."
 msgstr "Αποσυνδέθηκε."
 
-#: src/net.c:832
+#: src/net.c:852
 msgid "Couldn't disconnect"
 msgstr "Δεν ήταν δυνατή η αποσύνδεση"
 
-#: src/net.c:857
+#: src/net.c:877
 msgid "Disconnecting …"
 msgstr "Αποσύνδεση …"
 
-#: src/net.c:875
+#: src/net.c:903
 msgid "It works."
 msgstr "Λειτουργεί."
 
-#: src/net.c:876
+#: src/net.c:904
 #, c-format
 msgid "Connected to %s."
 msgstr "Συνδέθηκε με %s."
@@ -1803,7 +1803,7 @@ msgstr ""
 msgid "New connection"
 msgstr "Νέα σύνδεση"
 
-#: src/netset.c:212 src/netset.c:325 src/netset.c:411 src/window.c:1636
+#: src/netset.c:212 src/netset.c:325 src/netset.c:411 src/window.c:1664
 msgid "Delete"
 msgstr "Διαγραφή"
 
@@ -1983,7 +1983,7 @@ msgstr " · με απομνημονευμένη φράση πρόσβασης"
 msgid " · password remembered"
 msgstr " · με απομνημονευμένο κωδικό"
 
-#: src/netset.c:510 src/places.c:1136
+#: src/netset.c:510 src/places.c:1134
 msgid "Disconnect"
 msgstr "Αποσύνδεση"
 
@@ -2095,7 +2095,7 @@ msgstr ""
 "κρυπτογράφηση: μόνο σε δίκτυα που εμπιστεύεστε). Η διεύθυνση μιας "
 "αποθηκευμένης σύνδεσης χρησιμοποιεί τον αποθηκευμένο κωδικό της."
 
-#: src/netset.c:706 src/places.c:642
+#: src/netset.c:706 src/places.c:640
 msgid "Not a server address"
 msgstr "Δεν είναι διεύθυνση διακομιστή"
 
@@ -2201,7 +2201,7 @@ msgstr "Προστέθηκε σελιδοδείκτης: %s"
 msgid "Bookmark removed: %s"
 msgstr "Ο σελιδοδείκτης αφαιρέθηκε: %s"
 
-#: src/places.c:121 src/window.c:707
+#: src/places.c:121 src/window.c:728
 #, c-format
 msgid "Not found: %s"
 msgstr "Δεν βρέθηκε: %s"
@@ -2220,31 +2220,32 @@ msgstr "Αφαίρεση «%s»"
 msgid "Bookmark “%s”"
 msgstr "Σελιδοδείκτης «%s»"
 
-#: src/places.c:238 src/window.c:408
+#. read by millerX itself: no GVfs needed
+#: src/places.c:236 src/window.c:410
 msgid "Trash"
 msgstr "Κάδος απορριμμάτων"
 
-#: src/places.c:239
+#: src/places.c:237
 msgid "empty"
 msgstr "άδειος"
 
-#: src/places.c:380
+#: src/places.c:378
 msgid "File System"
 msgstr "Σύστημα αρχείων"
 
-#: src/places.c:492 src/places.c:1146
+#: src/places.c:490 src/places.c:1144
 msgid "Connect to server…"
 msgstr "Σύνδεση με διακομιστή…"
 
-#: src/places.c:587
+#: src/places.c:585
 msgid "Not mounted: click to mount it."
 msgstr "Μη προσαρτημένο: κάντε κλικ για προσάρτηση."
 
-#: src/places.c:588
+#: src/places.c:586
 msgid "Encrypted: click to unlock it."
 msgstr "Κρυπτογραφημένο: κάντε κλικ για ξεκλείδωμα."
 
-#: src/places.c:589
+#: src/places.c:587
 msgid ""
 "sftp://, smb:// and rsh:// through millerx-mount; your saved connections are "
 "in Settings → Network. Click to enter an address."
@@ -2253,128 +2254,128 @@ msgstr ""
 "συνδέσεις σας βρίσκονται στις Ρυθμίσεις → Δίκτυο. Κάντε κλικ για να "
 "εισαγάγετε διεύθυνση."
 
-#: src/places.c:591
+#: src/places.c:589
 msgid "Not connected: click to connect."
 msgstr "Μη συνδεδεμένο: κάντε κλικ για σύνδεση."
 
-#: src/places.c:642
+#: src/places.c:640
 msgid "Use sftp://, smb://, ftp://, dav:// or nfs:// in front of the server."
 msgstr ""
 "Γράψτε sftp://, smb://, ftp://, dav:// ή nfs:// μπροστά από τον διακομιστή."
 
-#: src/places.c:736 src/places.c:833
+#: src/places.c:734 src/places.c:831
 #, c-format
 msgid "Couldn't mount %s"
 msgstr "Δεν ήταν δυνατή η προσάρτηση του %s"
 
-#: src/places.c:746 src/places.c:1174
+#: src/places.c:744 src/places.c:1172
 #, c-format
 msgid "Mounted: %s"
 msgstr "Προσαρτήθηκε: %s"
 
-#: src/places.c:761 src/places.c:855
+#: src/places.c:759 src/places.c:853
 #, c-format
 msgid "Mounting %s …"
 msgstr "Προσάρτηση του %s …"
 
-#: src/places.c:775
+#: src/places.c:773
 #, c-format
 msgid "Couldn't eject %s"
 msgstr "Δεν ήταν δυνατή η εξαγωγή του %s"
 
-#: src/places.c:775 src/places.c:864
+#: src/places.c:773 src/places.c:862
 #, c-format
 msgid "Couldn't unmount %s"
 msgstr "Δεν ήταν δυνατή η αποπροσάρτηση του %s"
 
-#: src/places.c:780 src/places.c:869
+#: src/places.c:778 src/places.c:867
 #, c-format
 msgid "%s: safe to remove"
 msgstr "%s: μπορεί να αφαιρεθεί με ασφάλεια"
 
-#: src/places.c:782 src/places.c:869
+#: src/places.c:780 src/places.c:867
 #, c-format
 msgid "%s unmounted"
 msgstr "Το %s αποπροσαρτήθηκε"
 
-#: src/places.c:840
+#: src/places.c:838
 #, c-format
 msgid "Mounted %s at %s"
 msgstr "Το %s προσαρτήθηκε στο %s"
 
-#: src/places.c:864
+#: src/places.c:862
 #, c-format
 msgid "Couldn't make %s safe to remove"
 msgstr "Δεν ήταν δυνατή η ασφαλής αφαίρεση του %s"
 
-#: src/places.c:892
+#: src/places.c:890
 #, c-format
 msgid "Writing what is left to %s and unmounting …"
 msgstr "Γράφεται ό,τι απομένει στο %s και αποπροσαρτάται …"
 
-#: src/places.c:894
+#: src/places.c:892
 #, c-format
 msgid "Switching %s off …"
 msgstr "Απενεργοποιείται το %s …"
 
-#: src/places.c:987
+#: src/places.c:985
 #, c-format
 msgid "%s (%s) is mounted at %s"
 msgstr "Το %s (%s) είναι προσαρτημένο στο %s"
 
-#: src/places.c:989 src/window.c:926 src/window.c:1107 src/window.c:2192
-#: src/window.c:2195 src/window.c:2273 src/window.c:2275 src/window.c:2323
-#: src/window.c:2326
+#: src/places.c:987 src/window.c:954 src/window.c:1135 src/window.c:2226
+#: src/window.c:2229 src/window.c:2308 src/window.c:2310 src/window.c:2358
+#: src/window.c:2361
 msgid "Open"
 msgstr "Άνοιγμα"
 
-#: src/places.c:991
+#: src/places.c:989
 #, c-format
 msgid "%s plugged in (%s). It is encrypted."
 msgstr "Συνδέθηκε το %s (%s). Είναι κρυπτογραφημένο."
 
-#: src/places.c:992 src/places.c:1129
+#: src/places.c:990 src/places.c:1127
 msgid "Unlock…"
 msgstr "Ξεκλείδωμα…"
 
-#: src/places.c:994
+#: src/places.c:992
 #, c-format
 msgid "%s plugged in (%s)."
 msgstr "Συνδέθηκε το %s (%s)."
 
-#: src/places.c:995 src/places.c:1127
+#: src/places.c:993 src/places.c:1125
 msgid "Mount"
 msgstr "Προσάρτηση"
 
-#: src/places.c:1076
+#: src/places.c:1074
 msgid "Hidden. Settings → Network shows it again."
 msgstr "Κρυφό. Οι Ρυθμίσεις → Δίκτυο το εμφανίζουν ξανά."
 
-#: src/places.c:1119 src/window.c:2193 src/window.c:2324
+#: src/places.c:1117 src/window.c:2227 src/window.c:2359
 msgid "Open in new window"
 msgstr "Άνοιγμα σε νέο παράθυρο"
 
-#: src/places.c:1131
+#: src/places.c:1129
 msgid "Unmount"
 msgstr "Αποπροσάρτηση"
 
-#: src/places.c:1133
+#: src/places.c:1131
 msgid "Safe to remove"
 msgstr "Ασφαλής αφαίρεση"
 
-#: src/places.c:1140
+#: src/places.c:1138
 msgid "Hide"
 msgstr "Απόκρυψη"
 
-#: src/places.c:1142
+#: src/places.c:1140
 msgid "Edit connections…"
 msgstr "Επεξεργασία συνδέσεων…"
 
-#: src/places.c:1147
+#: src/places.c:1145
 msgid "Refresh (F5)"
 msgstr "Ανανέωση (F5)"
 
-#: src/places.c:1187
+#: src/places.c:1185
 #, c-format
 msgid "Drive connected: %s (drive button to open)"
 msgstr "Συνδέθηκε μονάδα: %s (ανοίγει με το κουμπί μονάδων)"
@@ -2435,7 +2436,7 @@ msgid "Files"
 msgstr "Αρχεία"
 
 #. on a server: its address
-#: src/preview.c:1679 src/preview.c:1806
+#: src/preview.c:1679 src/preview.c:1808
 msgid "Where"
 msgstr "Θέση"
 
@@ -2468,11 +2469,11 @@ msgstr "Στοιχεία"
 msgid "Modified"
 msgstr "Τροποποιήθηκε"
 
-#: src/preview.c:1794
+#: src/preview.c:1793
 msgid "Deleted from"
 msgstr "Διαγράφηκε από"
 
-#: src/preview.c:1799
+#: src/preview.c:1801
 msgid "Deleted"
 msgstr "Διαγράφηκε"
 
@@ -2573,61 +2574,61 @@ msgstr "τύπος"
 msgid "name, Z to A"
 msgstr "όνομα, Ω έως Α"
 
-#: src/trash.c:39
+#: src/trash.c:394 src/trash.c:453
 msgid "It doesn't say where it came from."
 msgstr "Δεν αναφέρει από πού προήλθε."
 
-#: src/trash.c:47
+#: src/trash.c:402
 msgid "Where it says it came from leads somewhere else (. or ..)."
 msgstr "Η προέλευση που αναφέρει οδηγεί κάπου αλλού (. ή ..)."
 
-#: src/trash.c:49 src/trash.c:53
+#: src/trash.c:404 src/trash.c:408
 msgid "Where it lies in the trash can't be found out."
 msgstr "Δεν μπορεί να βρεθεί πού βρίσκεται στον κάδο."
 
-#: src/trash.c:60 src/trash.c:68 src/trash.c:71 src/trash.c:74
+#: src/trash.c:415 src/trash.c:423 src/trash.c:426 src/trash.c:429
 msgid "The trash it lies in isn't yours."
 msgstr "Ο κάδος στον οποίο βρίσκεται δεν είναι δικός σας."
 
-#: src/trash.c:78
+#: src/trash.c:433
 msgid "It says it came from another disk than the one its trash is on."
 msgstr ""
 "Αναφέρει ότι προήλθε από άλλο δίσκο από αυτόν όπου βρίσκεται ο κάδος του."
 
-#: src/trash.c:108
+#: src/trash.c:454 src/trash.c:464
 msgid "Not put back"
 msgstr "Δεν επανήλθε"
 
-#: src/trash.c:163
+#: src/trash.c:524
 msgid "Couldn't put it back"
 msgstr "Δεν ήταν δυνατή η επαναφορά"
 
-#: src/trash.c:173
+#: src/trash.c:535
 #, c-format
 msgid "%u item put back where it was"
 msgid_plural "%u items put back where they were"
 msgstr[0] "Επαναφέρθηκε %u στοιχείο εκεί που ήταν"
 msgstr[1] "Επαναφέρθηκαν %u στοιχεία εκεί που ήταν"
 
-#: src/trash.c:208
+#: src/trash.c:588
 #, c-format
 msgid "Trash emptied: %u item deleted, %u couldn't be"
 msgid_plural "Trash emptied: %u items deleted, %u couldn't be"
 msgstr[0] "Ο κάδος άδειασε: διαγράφηκε %u στοιχείο, %u όχι"
 msgstr[1] "Ο κάδος αδειάστηκε: διαγράφηκαν %u στοιχεία, %u όχι"
 
-#: src/trash.c:212
+#: src/trash.c:592
 #, c-format
 msgid "Trash emptied: %u item deleted"
 msgid_plural "Trash emptied: %u items deleted"
 msgstr[0] "Ο κάδος άδειασε: διαγράφηκε %u στοιχείο"
 msgstr[1] "Ο κάδος αδειάστηκε: διαγράφηκαν %u στοιχεία"
 
-#: src/trash.c:227
+#: src/trash.c:603
 msgid "The trash is empty"
 msgstr "Ο κάδος είναι άδειος"
 
-#: src/trash.c:230
+#: src/trash.c:606
 #, c-format
 msgid ""
 "The %u item in the trash is deleted for good, on every disk. This can't be "
@@ -2642,27 +2643,27 @@ msgstr[1] ""
 "Όλα τα %u στοιχεία του κάδου διαγράφονται οριστικά, σε όλους τους δίσκους. "
 "Αυτό δεν αναιρείται."
 
-#: src/trash.c:234
+#: src/trash.c:610
 msgid "Empty the trash?"
 msgstr "Άδειασμα του κάδου;"
 
-#: src/trash.c:234
+#: src/trash.c:610
 msgid "Empty trash"
 msgstr "Άδειασμα κάδου"
 
-#: src/trash.c:240
+#: src/trash.c:616
 msgid "Emptying the trash…"
 msgstr "Άδειασμα του κάδου…"
 
-#: src/trash.c:316
+#: src/trash.c:692
 msgid "Put back"
 msgstr "Επαναφορά"
 
-#: src/trash.c:317 src/window.c:2222 src/window.c:2294 src/window.c:2348
+#: src/trash.c:693 src/window.c:2256 src/window.c:2329 src/window.c:2383
 msgid "Delete permanently…"
 msgstr "Οριστική διαγραφή…"
 
-#: src/trash.c:320
+#: src/trash.c:696
 msgid "Empty trash…"
 msgstr "Άδειασμα κάδου…"
 
@@ -2805,7 +2806,7 @@ msgstr ""
 "\n"
 "Χρειάζονται δικαιώματα root."
 
-#: src/window.c:293 src/window.c:2241 src/window.c:2354
+#: src/window.c:293 src/window.c:2275 src/window.c:2389
 msgid "Open as root…"
 msgstr "Άνοιγμα ως root…"
 
@@ -2821,36 +2822,36 @@ msgstr "ROOT: Υπολογιστής"
 msgid "Computer"
 msgstr "Υπολογιστής"
 
-#: src/window.c:396 src/window.c:414
+#: src/window.c:398 src/window.c:416
 #, c-format
 msgid "ROOT: %s"
 msgstr "ROOT: %s"
 
-#: src/window.c:554
+#: src/window.c:568
 msgid "Computer: click a disk to open it, right-click to eject"
 msgstr "Υπολογιστής: κλικ σε δίσκο για άνοιγμα, δεξί κλικ για εξαγωγή"
 
 #. TRANSLATORS: "/boot: 28 items, 3 selected" (the plural goes by the 28)
-#: src/window.c:597
+#: src/window.c:611
 #, c-format
 msgid "%s: %d item, %d selected"
 msgid_plural "%s: %d items, %d selected"
 msgstr[0] "%s: %d στοιχείο, %d επιλεγμένα"
 msgstr[1] "%s: %d στοιχεία, %d επιλεγμένα"
 
-#: src/window.c:733
+#: src/window.c:761
 msgid "Hidden files shown"
 msgstr "Τα κρυφά αρχεία εμφανίζονται"
 
-#: src/window.c:733
+#: src/window.c:761
 msgid "Hidden files hidden"
 msgstr "Τα κρυφά αρχεία αποκρύπτονται"
 
-#: src/window.c:889
+#: src/window.c:917
 msgid "Trusted"
 msgstr "Έμπιστο"
 
-#: src/window.c:890
+#: src/window.c:918
 msgid ""
 "Run it, and from now on without asking, as long as it stays the same file. "
 "Settings → Programs lists what you trusted."
@@ -2858,7 +2859,7 @@ msgstr ""
 "Εκτέλεση τώρα, και από εδώ και πέρα χωρίς ερώτηση, όσο παραμένει το ίδιο "
 "αρχείο. Οι Ρυθμίσεις → Προγράμματα δείχνουν τι έχετε ορίσει ως έμπιστο."
 
-#: src/window.c:898
+#: src/window.c:926
 msgid ""
 "You trusted it before, but it has changed since: an update, or another file "
 "under the same name."
@@ -2866,29 +2867,29 @@ msgstr ""
 "Το είχατε ορίσει ως έμπιστο, αλλά έχει αλλάξει από τότε: μια ενημέρωση ή "
 "άλλο αρχείο με το ίδιο όνομα."
 
-#: src/window.c:908
+#: src/window.c:936
 msgid "Couldn't remember it as trusted."
 msgstr "Δεν ήταν δυνατή η αποθήκευσή του ως έμπιστο."
 
-#: src/window.c:923
+#: src/window.c:951
 #, c-format
 msgid "“%s” is a script"
 msgstr "Το «%s» είναι σενάριο εντολών"
 
-#: src/window.c:924
+#: src/window.c:952
 msgid "Run it, or open it to read what it does?"
 msgstr "Εκτέλεση ή άνοιγμα για να δείτε τι κάνει;"
 
-#: src/window.c:927
+#: src/window.c:955
 msgid "Run in terminal"
 msgstr "Εκτέλεση σε τερματικό"
 
-#: src/window.c:964
+#: src/window.c:992
 #, c-format
 msgid "“%s” is a program"
 msgstr "Το «%s» είναι πρόγραμμα"
 
-#: src/window.c:966
+#: src/window.c:994
 msgid ""
 "Whatever its name says, this file is a program. It runs with your rights and "
 "can do anything you can. Run it only if you trust where it came from."
@@ -2897,16 +2898,16 @@ msgstr ""
 "τα δικαιώματά σας και μπορεί να κάνει ό,τι μπορείτε κι εσείς. Εκτελέστε το "
 "μόνο αν εμπιστεύεστε την προέλευσή του."
 
-#: src/window.c:988
+#: src/window.c:1016
 msgid "No program for text files is set."
 msgstr "Δεν έχει οριστεί πρόγραμμα για αρχεία κειμένου."
 
-#: src/window.c:1012
+#: src/window.c:1040
 #, c-format
 msgid "“%s” is a launcher"
 msgstr "Το «%s» είναι εκκινητής"
 
-#: src/window.c:1013
+#: src/window.c:1041
 #, c-format
 msgid ""
 "It calls itself “%s” and runs:\n"
@@ -2921,25 +2922,25 @@ msgstr ""
 "\n"
 "Εκτελέστε τον μόνο αν εμπιστεύεστε την προέλευσή του."
 
-#: src/window.c:1014
+#: src/window.c:1042
 msgid "(no command given)"
 msgstr "(δεν δίνεται εντολή)"
 
-#: src/window.c:1018
+#: src/window.c:1046
 msgid "Open as text"
 msgstr "Άνοιγμα ως κείμενο"
 
-#: src/window.c:1098
+#: src/window.c:1126
 #, c-format
 msgid "“%s” is a Java program"
 msgstr "Το «%s» είναι πρόγραμμα Java"
 
-#: src/window.c:1098
+#: src/window.c:1126
 #, c-format
 msgid "“%s” is a Windows program"
 msgstr "Το «%s» είναι πρόγραμμα Windows"
 
-#: src/window.c:1101
+#: src/window.c:1129
 msgid ""
 "Opening it runs it (through Java, when it's installed) with your rights, and "
 "it can do anything you can. Open it only if you trust where it came from."
@@ -2948,7 +2949,7 @@ msgstr ""
 "δικαιώματά σας και μπορεί να κάνει ό,τι μπορείτε κι εσείς. Ανοίξτε το μόνο "
 "αν εμπιστεύεστε την προέλευσή του."
 
-#: src/window.c:1103
+#: src/window.c:1131
 msgid ""
 "Opening it runs it (through Wine, when it's installed) with your rights, and "
 "it can do anything you can. Open it only if you trust where it came from."
@@ -2957,15 +2958,15 @@ msgstr ""
 "δικαιώματά σας και μπορεί να κάνει ό,τι μπορείτε κι εσείς. Ανοίξτε το μόνο "
 "αν εμπιστεύεστε την προέλευσή του."
 
-#: src/window.c:1240
+#: src/window.c:1268
 msgid "Couldn't run it"
 msgstr "Δεν ήταν δυνατή η εκτέλεση"
 
-#: src/window.c:1307 src/window.c:1381
+#: src/window.c:1335 src/window.c:1409
 msgid "No terminal found"
 msgstr "Δεν βρέθηκε τερματικό"
 
-#: src/window.c:1308 src/window.c:1382
+#: src/window.c:1336 src/window.c:1410
 msgid ""
 "Install a terminal (xterm, xfce4-terminal, konsole, …) or set the TERMINAL "
 "environment variable to the one you use."
@@ -2973,59 +2974,59 @@ msgstr ""
 "Εγκαταστήστε ένα τερματικό (xterm, xfce4-terminal, konsole, …) ή ορίστε τη "
 "μεταβλητή περιβάλλοντος TERMINAL σε αυτό που χρησιμοποιείτε."
 
-#: src/window.c:1389
+#: src/window.c:1417
 msgid "New folder"
 msgstr "Νέος φάκελος"
 
-#: src/window.c:1389
+#: src/window.c:1417
 msgid "New Folder"
 msgstr "Νέος φάκελος"
 
-#: src/window.c:1396 src/window.c:1398
+#: src/window.c:1424 src/window.c:1426
 msgid "Couldn't create the folder"
 msgstr "Δεν ήταν δυνατή η δημιουργία του φακέλου"
 
-#: src/window.c:1412
+#: src/window.c:1440
 msgid "New file"
 msgstr "Νέο αρχείο"
 
-#: src/window.c:1412
+#: src/window.c:1440
 msgid "New File"
 msgstr "Νέο αρχείο"
 
-#: src/window.c:1420 src/window.c:1422
+#: src/window.c:1448 src/window.c:1450
 msgid "Couldn't create the file"
 msgstr "Δεν ήταν δυνατή η δημιουργία του αρχείου"
 
-#: src/window.c:1442
+#: src/window.c:1470
 msgid "Rename"
 msgstr "Μετονομασία"
 
-#: src/window.c:1446
+#: src/window.c:1474
 #, c-format
 msgid "“%s” already exists."
 msgstr "Το «%s» υπάρχει ήδη."
 
-#: src/window.c:1447 src/window.c:1453
+#: src/window.c:1475 src/window.c:1481
 msgid "Couldn't rename"
 msgstr "Δεν ήταν δυνατή η μετονομασία"
 
-#: src/window.c:1511
+#: src/window.c:1539
 msgid "Some items couldn't be deleted"
 msgstr "Ορισμένα στοιχεία δεν διαγράφηκαν"
 
-#: src/window.c:1515
+#: src/window.c:1543
 #, c-format
 msgid "%u item deleted"
 msgid_plural "%u items deleted"
 msgstr[0] "Διαγράφηκε %u στοιχείο"
 msgstr[1] "Διαγράφηκαν %u στοιχεία"
 
-#: src/window.c:1591 src/window.c:1612
+#: src/window.c:1619 src/window.c:1640
 msgid "Can't move to trash"
 msgstr "Δεν είναι δυνατή η μετακίνηση στον κάδο"
 
-#: src/window.c:1600
+#: src/window.c:1628
 #, c-format
 msgid ""
 "%s: %s\n"
@@ -3045,15 +3046,15 @@ msgstr ""
 "\n"
 "Οριστική διαγραφή αντί γι' αυτό;"
 
-#: src/window.c:1604
+#: src/window.c:1632
 msgid "Root can't move this to a trash"
 msgstr "Το root δεν μπορεί να το μετακινήσει σε κάδο"
 
-#: src/window.c:1604 src/window.c:1612
+#: src/window.c:1632 src/window.c:1640
 msgid "Delete permanently"
 msgstr "Οριστική διαγραφή"
 
-#: src/window.c:1611
+#: src/window.c:1639
 #, c-format
 msgid ""
 "%s: %s\n"
@@ -3064,7 +3065,7 @@ msgstr ""
 "\n"
 "Οριστική διαγραφή αντί γι' αυτό;"
 
-#: src/window.c:1619
+#: src/window.c:1647
 #, c-format
 msgid "%u item moved to root's trash (/root/.local/share/Trash, not yours)"
 msgid_plural ""
@@ -3076,21 +3077,21 @@ msgstr[1] ""
 "%u στοιχεία μετακινήθηκαν στον κάδο του root (/root/.local/share/Trash, όχι "
 "στον δικό σας)"
 
-#: src/window.c:1623
+#: src/window.c:1651
 #, c-format
 msgid "%u item moved to the trash"
 msgid_plural "%u items moved to the trash"
 msgstr[0] "Μετακινήθηκε %u στοιχείο στον κάδο"
 msgstr[1] "Μετακινήθηκαν %u στοιχεία στον κάδο"
 
-#: src/window.c:1634
+#: src/window.c:1662
 #, c-format
 msgid "Delete %u item permanently?"
 msgid_plural "Delete %u items permanently?"
 msgstr[0] "Οριστική διαγραφή %u στοιχείου;"
 msgstr[1] "Οριστική διαγραφή %u στοιχείων;"
 
-#: src/window.c:1635
+#: src/window.c:1663
 #, c-format
 msgid ""
 "%s\n"
@@ -3101,224 +3102,224 @@ msgstr ""
 "\n"
 "Αυτό δεν αναιρείται."
 
-#: src/window.c:1703
+#: src/window.c:1731
 #, c-format
 msgid "%u item cut"
 msgid_plural "%u items cut"
 msgstr[0] "Αποκόπηκε %u στοιχείο"
 msgstr[1] "Αποκόπηκαν %u στοιχεία"
 
-#: src/window.c:1705
+#: src/window.c:1733
 #, c-format
 msgid "%u item copied"
 msgid_plural "%u items copied"
 msgstr[0] "Αντιγράφηκε %u στοιχείο"
 msgstr[1] "Αντιγράφηκαν %u στοιχεία"
 
-#: src/window.c:1751
+#: src/window.c:1779
 msgid "Nothing to paste"
 msgstr "Τίποτα για επικόλληση"
 
-#: src/window.c:1780
+#: src/window.c:1808
 msgid "Extract to"
 msgstr "Αποσυμπίεση σε"
 
-#: src/window.c:1782
+#: src/window.c:1810
 msgid "Extract"
 msgstr "Αποσυμπίεση"
 
-#: src/window.c:1808 src/window.c:1809
+#: src/window.c:1836 src/window.c:1837
 msgid "Compress"
 msgstr "Συμπίεση"
 
-#: src/window.c:1816
+#: src/window.c:1844
 #, c-format
 msgid "Pack “%s” into an archive in the same folder:"
 msgstr "Συμπίεση του «%s» σε αρχείο στον ίδιο φάκελο:"
 
-#: src/window.c:1843
+#: src/window.c:1871
 #, c-format
 msgid "“%s” already exists. Pick another name."
 msgstr "Το «%s» υπάρχει ήδη. Επιλέξτε άλλο όνομα."
 
-#: src/window.c:1844
+#: src/window.c:1872
 msgid "Couldn't compress"
 msgstr "Δεν ήταν δυνατή η συμπίεση"
 
-#: src/window.c:1894
+#: src/window.c:1922
 msgid "Couldn't tell what kind of file this is"
 msgstr "Δεν ήταν δυνατό να αναγνωριστεί το είδος του αρχείου"
 
-#: src/window.c:1896
+#: src/window.c:1924
 msgid "Couldn't set the default program"
 msgstr "Δεν ήταν δυνατός ο ορισμός του προεπιλεγμένου προγράμματος"
 
-#: src/window.c:1900
+#: src/window.c:1928
 #, c-format
 msgid "%s opens with %s now"
 msgstr "Το %s ανοίγει τώρα με %s"
 
-#: src/window.c:2077
+#: src/window.c:2111
 msgid "Date modified (newest first)"
 msgstr "Ημερομηνία τροποποίησης (νεότερα πρώτα)"
 
-#: src/window.c:2096
+#: src/window.c:2130
 msgid "Back to name"
 msgstr "Πίσω στο όνομα"
 
-#: src/window.c:2102
+#: src/window.c:2136
 #, c-format
 msgid "Sort “%s”"
 msgstr "Ταξινόμηση «%s»"
 
-#: src/window.c:2147
+#: src/window.c:2181
 msgid "Set default"
 msgstr "Ορισμός ως προεπιλογή"
 
-#: src/window.c:2157
+#: src/window.c:2191
 msgid "Other application…"
 msgstr "Άλλη εφαρμογή…"
 
-#: src/window.c:2160
+#: src/window.c:2194
 msgid "Check file type"
 msgstr "Έλεγχος τύπου αρχείου"
 
-#: src/window.c:2163
+#: src/window.c:2197
 msgid "Open with"
 msgstr "Άνοιγμα με"
 
-#: src/window.c:2203 src/window.c:2284 src/window.c:2331
+#: src/window.c:2237 src/window.c:2319 src/window.c:2366
 msgid "Extract here"
 msgstr "Αποσυμπίεση εδώ"
 
-#: src/window.c:2204 src/window.c:2285 src/window.c:2332
+#: src/window.c:2238 src/window.c:2320 src/window.c:2367
 msgid "Extract to…"
 msgstr "Αποσυμπίεση σε…"
 
-#: src/window.c:2206 src/window.c:2287 src/window.c:2334
+#: src/window.c:2240 src/window.c:2322 src/window.c:2369
 msgid "Compress…"
 msgstr "Συμπίεση…"
 
-#: src/window.c:2208 src/window.c:2289 src/window.c:2336
+#: src/window.c:2242 src/window.c:2324 src/window.c:2371
 msgid "Cut"
 msgstr "Αποκοπή"
 
-#: src/window.c:2212 src/window.c:2340
+#: src/window.c:2246 src/window.c:2375
 #, c-format
 msgid "Paste into “%s”"
 msgstr "Επικόλληση στο «%s»"
 
-#: src/window.c:2217 src/window.c:2225
+#: src/window.c:2251 src/window.c:2259
 msgid "Paste"
 msgstr "Επικόλληση"
 
-#: src/window.c:2220 src/window.c:2292 src/window.c:2346
+#: src/window.c:2254 src/window.c:2327 src/window.c:2381
 msgid "Rename…"
 msgstr "Μετονομασία…"
 
-#: src/window.c:2221 src/window.c:2293 src/window.c:2347
+#: src/window.c:2255 src/window.c:2328 src/window.c:2382
 msgid "Move to trash"
 msgstr "Μετακίνηση στον κάδο"
 
-#: src/window.c:2228
+#: src/window.c:2262
 msgid "New folder…"
 msgstr "Νέος φάκελος…"
 
-#: src/window.c:2229
+#: src/window.c:2263
 msgid "New file…"
 msgstr "Νέο αρχείο…"
 
 #. the highlighted folder, else this column's own
-#: src/window.c:2231 src/window.c:2351
+#: src/window.c:2265 src/window.c:2386
 msgid "Open terminal here"
 msgstr "Άνοιγμα τερματικού εδώ"
 
 #. the held item, in its column's repository
-#: src/window.c:2234 src/window.c:2296 src/window.c:2359
+#: src/window.c:2268 src/window.c:2331 src/window.c:2394
 msgid "Copy path"
 msgstr "Αντιγραφή διαδρομής"
 
-#: src/window.c:2236 src/window.c:2298 src/window.c:2356
+#: src/window.c:2270 src/window.c:2333 src/window.c:2391
 msgid "Checksums…"
 msgstr "Αθροίσματα ελέγχου…"
 
-#: src/window.c:2239 src/window.c:2352
+#: src/window.c:2273 src/window.c:2387
 msgid "Add to bookmarks"
 msgstr "Προσθήκη στους σελιδοδείκτες"
 
-#: src/window.c:2243 src/window.c:2301 src/window.c:2361
+#: src/window.c:2277 src/window.c:2336 src/window.c:2396
 msgid "Properties…"
 msgstr "Ιδιότητες…"
 
-#: src/window.c:2245
+#: src/window.c:2279 src/window.c:2714
 msgid "Show hidden files"
 msgstr "Εμφάνιση κρυφών αρχείων"
 
-#: src/window.c:2279
+#: src/window.c:2314
 msgid "Show in column"
 msgstr "Εμφάνιση σε στήλη"
 
-#: src/window.c:2296
+#: src/window.c:2331
 msgid "Copy paths"
 msgstr "Αντιγραφή διαδρομών"
 
-#: src/window.c:2646
+#: src/window.c:2685
 msgid "Parent folder (Backspace, Alt+Up)"
 msgstr "Γονικός φάκελος (Backspace, Alt+Πάνω)"
 
-#: src/window.c:2648
+#: src/window.c:2687
 msgid "Home (Alt+Home)"
 msgstr "Προσωπικός φάκελος (Alt+Home)"
 
-#: src/window.c:2650
+#: src/window.c:2689
 msgid "Computer: disks, USB sticks, network (Alt+/)"
 msgstr "Υπολογιστής: δίσκοι, USB, δίκτυο (Alt+/)"
 
-#: src/window.c:2654
-msgid "Bookmarks (Ctrl+D adds this folder)"
-msgstr "Σελιδοδείκτες (το Ctrl+D προσθέτει αυτόν τον φάκελο)"
+#: src/window.c:2693
+msgid "Bookmarks (Ctrl+B; Ctrl+D adds this folder)"
+msgstr "Σελιδοδείκτες (Ctrl+B· το Ctrl+D προσθέτει αυτόν τον φάκελο)"
 
-#: src/window.c:2658
+#: src/window.c:2698
 msgid "New window"
 msgstr "Νέο παράθυρο"
 
-#: src/window.c:2664
+#: src/window.c:2704
 msgid "Open this folder as root…"
 msgstr "Άνοιγμα αυτού του φακέλου ως root…"
 
-#: src/window.c:2670
+#: src/window.c:2710
 msgid "Search here…"
 msgstr "Αναζήτηση εδώ…"
 
-#: src/window.c:2674
+#: src/window.c:2720
 msgid "Settings…"
 msgstr "Ρυθμίσεις…"
 
-#: src/window.c:2677
+#: src/window.c:2723
 msgid "About millerX"
 msgstr "Σχετικά με το millerX"
 
-#: src/window.c:2727
+#: src/window.c:2773
 msgid ""
 "<b>You are root:</b> every change here is made as administrator. Be careful."
 msgstr "<b>Είστε root:</b> κάθε αλλαγή εδώ γίνεται ως διαχειριστής. Προσοχή."
 
-#: src/window.c:2817 src/window.c:2825
+#: src/window.c:2863 src/window.c:2871
 msgid "Not now"
 msgstr "Όχι τώρα"
 
-#: src/window.c:2817
+#: src/window.c:2863
 msgid ""
 "Files are still being copied, moved or packed. Restart when that is done."
 msgstr ""
 "Γίνεται ακόμα αντιγραφή, μετακίνηση ή συμπίεση αρχείων. Κάντε επανεκκίνηση "
 "όταν τελειώσει."
 
-#: src/window.c:2825
+#: src/window.c:2871
 msgid "Files are still being deleted. Restart when that is done."
 msgstr "Διαγράφονται ακόμα αρχεία. Κάντε επανεκκίνηση όταν τελειώσει αυτό."
 
-#: src/window.c:2865
+#: src/window.c:2911
 msgid "Couldn't restart millerX"
 msgstr "Δεν ήταν δυνατή η επανεκκίνηση του millerX"
 

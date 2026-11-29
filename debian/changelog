@@ -1,3 +1,12 @@
+millerx (0.9.2) unstable; urgency=medium
+
+  * The Trash window reads the trash folders itself, no GVfs needed.
+  * Ctrl+B opens the bookmarks menu.
+  * Show hidden files in the main menu too; a hidden folder you type or
+    bookmark opens even with hidden files off.
+
+ -- overcatbe <1771834+overcatbe@users.noreply.github.com>  Sun, 29 Nov 2026 23:00:00 +0200
+
 millerx (0.9.1) unstable; urgency=medium
 
   * Network places without GVfs: sftp, smb and rsh as folders, through

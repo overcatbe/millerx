@@ -66,6 +66,11 @@
   </keywords>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.9.2" date="2026-11-29">
+      <description>
+        <p>The Trash window reads the trash folders itself, no GVfs needed, so it works on any desktop. Ctrl+B opens the bookmarks. Show hidden files is in the menu too, and a hidden folder you type or bookmark opens even with hidden files off.</p>
+      </description>
+    </release>
     <release version="0.9.1" date="2026-11-29">
       <description>
         <p>Network places without GVfs: sftp, smb and rsh as folders every program can open, through millerx-mount. Settings, Network: a page per connection, remembered passwords in one encrypted file behind a master password. Connect to server works again. Windows and Java programs ask before they run; Put back only from a trash that is yours.</p>

@@ -231,10 +231,8 @@ void places_fill_bookmarks(Win *w)
     }
     /* the trash last, always there (no ✕); its icon says whether there is anything in it */
     gtk_menu_shell_append(GTK_MENU_SHELL(m), gtk_separator_menu_item_new());
-    GFile *trash = g_file_new_for_uri("trash:///");
-    GFileInfo *ti = g_file_query_info(trash, "trash::item-count", G_FILE_QUERY_INFO_NONE, NULL, NULL);
-    guint32 tn = ti ? g_file_info_get_attribute_uint32(ti, "trash::item-count") : 0;
-    g_clear_object(&ti);
+    GFile *trash = trash_root_file();
+    guint tn = trash_count();             /* read by millerX itself: no GVfs needed */
     GtkWidget *tmi = menu_item_new(_("Trash"), NULL, tn ? "user-trash-full" : "user-trash");
     char *ttip = tn ? g_strdup_printf(ngettext("%u item", "%u items", tn), tn) : g_strdup(_("empty"));
     gtk_widget_set_tooltip_text(tmi, ttip);
