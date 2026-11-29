@@ -4,6 +4,8 @@
  * from, put items back, delete them for good, empty it. It shows the trash of every disk. */
 #include "millerx.h"
 #include <string.h>
+#include <sys/stat.h>
+#include <unistd.h>
 
 gboolean file_in_trash(GFile *f)
 {
@@ -22,6 +24,66 @@ gboolean trash_top(GFile *f)
     return top;
 }
 
+/* Before an item goes back: can where it lies and where it says it came from be believed? GVfs
+ * reads every disk's .Trash-UID and every .trashinfo in it; a stick can bring a .Trash-1000 that
+ * isn't yours, or a .trashinfo whose Path= says ~/.config/autostart/… or ../../, and Put back would
+ * write the item there. So, whatever GVfs does itself:
+ *   - the trash folder the item really lies in (standard::target-uri) is yours: the home's, or on a
+ *     disk a .Trash-UID that is no link, yours and closed to others (0700), or .Trash/UID inside a
+ *     sticky .Trash (the freedesktop spec's checks)
+ *   - the original path has no . or .. folder, and for a disk's trash it is on that disk
+ * NULL: fine; else why not (for the message). */
+static const char *restore_refused(const char *item, const char *orig)
+{
+    if (!orig || orig[0] != '/' || strpbrk(orig, "\n\r"))
+        return _("It doesn't say where it came from.");
+    char **parts = g_strsplit(orig, "/", -1);
+    gboolean dots = FALSE;
+    for (int i = 0; parts[i]; i++)
+        if (!strcmp(parts[i], ".") || !strcmp(parts[i], ".."))
+            dots = TRUE;
+    g_strfreev(parts);
+    if (dots)
+        return _("Where it says it came from leads somewhere else (. or ..).");
+    if (!item)
+        return _("Where it lies in the trash can't be found out.");
+    /* the trash folder: what's above files/ */
+    const char *f = g_strrstr(item, "/files/");
+    if (!f)
+        return _("Where it lies in the trash can't be found out.");
+    char *trash = g_strndup(item, (gsize) (f - item));
+    char *home_trash = g_build_filename(g_get_user_data_dir(), "Trash", NULL);
+    const char *why = NULL;
+    struct stat st, top_st;
+    if (!strcmp(trash, home_trash)) {
+        if (stat(trash, &st) != 0 || !S_ISDIR(st.st_mode) || st.st_uid != getuid())
+            why = _("The trash it lies in isn't yours.");
+    } else {
+        char *base = g_path_get_basename(trash), *up = g_path_get_dirname(trash), *top = NULL;
+        char *own = g_strdup_printf(".Trash-%u", (unsigned) getuid()), *uid = g_strdup_printf("%u", (unsigned) getuid());
+        if (!strcmp(base, own)) {
+            top = g_strdup(up);
+        } else if (!strcmp(base, uid) && g_str_has_suffix(up, "/.Trash")) {
+            if (lstat(up, &top_st) != 0 || !S_ISDIR(top_st.st_mode) || !(top_st.st_mode & S_ISVTX))
+                why = _("The trash it lies in isn't yours.");
+            top = g_path_get_dirname(up);
+        } else {
+            why = _("The trash it lies in isn't yours.");
+        }
+        if (!why && (lstat(trash, &st) != 0 || !S_ISDIR(st.st_mode) || st.st_uid != getuid() || (st.st_mode & 077)))
+            why = _("The trash it lies in isn't yours.");
+        if (!why && top && strcmp(top, "/")) {
+            size_t tl = strlen(top);
+            if (strncmp(orig, top, tl) || orig[tl] != '/')
+                why = _("It says it came from another disk than the one its trash is on.");
+        }
+        g_free(base), g_free(up), g_free(top), g_free(own), g_free(uid);
+    }
+    g_free(trash);
+    g_free(home_trash);
+    return why;
+}
+
 /* Put items back where they were deleted from. The folder they came from is made again if it is
  * gone; something new in their place goes through the usual question (skip, keep both, replace). */
 void win_restore(Win *w, GList *files)
@@ -30,10 +92,22 @@ void win_restore(Win *w, GList *files)
     gboolean for_all = FALSE;
     Choice all = CH_SKIP;
     for (GList *l = files; l; l = l->next) {
-        GFileInfo *fi = g_file_query_info(l->data, "trash::orig-path", G_FILE_QUERY_INFO_NONE, NULL, NULL);
+        GFileInfo *fi = g_file_query_info(l->data, "trash::orig-path,standard::target-uri", G_FILE_QUERY_INFO_NONE,
+                                          NULL, NULL);
         const char *orig = fi ? g_file_info_get_attribute_byte_string(fi, "trash::orig-path") : NULL;
         if (!orig) {
             g_clear_object(&fi);
+            continue;
+        }
+        const char *target = g_file_info_get_attribute_string(fi, "standard::target-uri");
+        char *item = target ? g_filename_from_uri(target, NULL, NULL) : NULL;
+        const char *why = restore_refused(item, orig);
+        g_free(item);
+        if (why) {
+            char *m = g_strdup_printf("%s\n\n%s", orig, why);
+            win_error(w, _("Not put back"), m);
+            g_free(m);
+            g_object_unref(fi);
             continue;
         }
         GFile *dest = g_file_new_for_path(orig);

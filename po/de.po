@@ -2513,3 +2513,33 @@ msgstr ""
 "Beim Öffnen wird es ausgeführt (über Wine, wenn es installiert ist), mit "
 "deinen Rechten, und es kann alles, was du kannst. Öffne es nur, wenn du der "
 "Quelle vertraust."
+
+#: src/trash.c
+#, fuzzy
+msgid "Not put back"
+msgstr "Nicht zurückgelegt"
+
+#: src/trash.c
+#, fuzzy
+msgid "It doesn't say where it came from."
+msgstr "Es steht nicht dabei, woher es kam."
+
+#: src/trash.c
+#, fuzzy
+msgid "Where it says it came from leads somewhere else (. or ..)."
+msgstr "Wo es herkommen soll, führt woandershin (. oder ..)."
+
+#: src/trash.c
+#, fuzzy
+msgid "Where it lies in the trash can't be found out."
+msgstr "Wo es im Papierkorb liegt, lässt sich nicht herausfinden."
+
+#: src/trash.c
+#, fuzzy
+msgid "The trash it lies in isn't yours."
+msgstr "Der Papierkorb, in dem es liegt, gehört nicht dir."
+
+#: src/trash.c
+#, fuzzy
+msgid "It says it came from another disk than the one its trash is on."
+msgstr "Es soll von einem anderen Datenträger kommen als dem, auf dem sein Papierkorb liegt."

@@ -2525,3 +2525,33 @@ msgstr ""
 "Αν το ανοίξετε, θα εκτελεστεί (μέσω Wine, αν είναι εγκατεστημένο) με τα "
 "δικαιώματά σας και μπορεί να κάνει ό,τι μπορείτε κι εσείς. Ανοίξτε το μόνο "
 "αν εμπιστεύεστε την προέλευσή του."
+
+#: src/trash.c
+#, fuzzy
+msgid "Not put back"
+msgstr "Δεν επανήλθε"
+
+#: src/trash.c
+#, fuzzy
+msgid "It doesn't say where it came from."
+msgstr "Δεν αναφέρει από πού προήλθε."
+
+#: src/trash.c
+#, fuzzy
+msgid "Where it says it came from leads somewhere else (. or ..)."
+msgstr "Η προέλευση που αναφέρει οδηγεί κάπου αλλού (. ή ..)."
+
+#: src/trash.c
+#, fuzzy
+msgid "Where it lies in the trash can't be found out."
+msgstr "Δεν μπορεί να βρεθεί πού βρίσκεται στον κάδο."
+
+#: src/trash.c
+#, fuzzy
+msgid "The trash it lies in isn't yours."
+msgstr "Ο κάδος στον οποίο βρίσκεται δεν είναι δικός σας."
+
+#: src/trash.c
+#, fuzzy
+msgid "It says it came from another disk than the one its trash is on."
+msgstr "Αναφέρει ότι προήλθε από άλλο δίσκο από αυτόν όπου βρίσκεται ο κάδος του."
