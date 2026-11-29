@@ -815,6 +815,7 @@ static void settings_changed(GtkWidget *any, Set *s)
     nl.cache_max_mb = gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(s->cache_mb));
     nl.cache_days = gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(s->cache_days));
     nl.cache_auto = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(s->cache_auto));
+    gboolean hidden_flipped = nl.show_hidden != s->shown.show_hidden;   /* the box was just ticked or unticked */
     /* only what was changed here: a field this window still shows as it was keeps what it is now,
      * changed elsewhere meanwhile (the preview's width dragged, another Settings window) */
 #define TAKE(f) do { if (nl.f == s->shown.f) nl.f = LOOK.f; else s->shown.f = nl.f; } while (0)
@@ -828,6 +829,14 @@ static void settings_changed(GtkWidget *any, Set *s)
 #undef TAKE
 #undef TAKE_S
     app_apply_look(s->w->app, &nl);
+    /* Show hidden files: the box is what millerX starts with, and ticking it switches every open
+     * window now too (random_guy, kgha: they expected it at once); Ctrl+H stays per window */
+    if (hidden_flipped)
+        for (GList *l = gtk_application_get_windows(GTK_APPLICATION(s->w->app)); l; l = l->next) {
+            Win *w = g_object_get_data(G_OBJECT(l->data), "millerx-win");
+            if (w && !w->dead && w->show_hidden != LOOK.show_hidden)
+                win_toggle_hidden(w);
+        }
     g_free(col);
     g_free(hcol);
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Settings → Show hidden files switches the open windows too**, not only how millerX starts
+  (random_guy, kgha). Ctrl+H and the menu still switch one window.
+
 ## 0.9.2 (2026-11-29)
 
 The Trash without GVfs, and wishes from the LinuxQuestions thread (thanks, random_guy and kgha).
