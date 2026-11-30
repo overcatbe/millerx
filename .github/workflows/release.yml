@@ -46,8 +46,9 @@ jobs:
         with: { name: arch, path: out/*.pkg.tar.zst }
 
   slackware:
-    # Built on Slackware 15.0 (unofficial image by an SBo admin), so the package runs on
-    # 15.0 and on -current. It's our own SlackBuild, run the way a user runs it.
+    # Built on Slackware 15.0 (unofficial image by an SBo admin), for 15.0. -current has newer
+    # libraries (libsodium.so.26, not 15.0's .23): its own package, the job below. Both are our
+    # own SlackBuild, run the way a user runs it.
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -72,9 +73,27 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: slackware, path: out/*.txz }
 
+  slackware-current:
+    # the same for Slackware -current: millerx-…-1_SBo_current.txz
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build .txz in Slackware -current
+        run: |
+          ver=$(sed -n "s/^  version : '\(.*\)',/\1/p" meson.build)
+          git archive --prefix=millerx-$ver/ -o slackware/millerx-$ver.tar.gz HEAD
+          mkdir -p out
+          docker run --rm -v "$PWD:/src" -e VERSION=$ver aclemons/slackware:current-full bash -ec '
+            cd /src/slackware
+            PKGTYPE=txz TAG=_SBo_current OUTPUT=/src/out ./millerx.SlackBuild
+          '
+          ls -l out
+      - uses: actions/upload-artifact@v4
+        with: { name: slackware-current, path: out/*.txz }
+
   release:
     if: startsWith(github.ref, 'refs/tags/')
-    needs: [deb, arch, slackware]
+    needs: [deb, arch, slackware, slackware-current]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4

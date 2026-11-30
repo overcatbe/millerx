@@ -316,8 +316,9 @@ the background. It works with any window manager or desktop on X11.
 Packages for **Slackware**, **Debian/Ubuntu** and **Arch** are attached to every
 [release](https://github.com/overcatbe/millerx/releases).
 
-- **Slackware**: the ready-built `millerx-*_SBo.txz` (built on 15.0, runs on -current too):
-  `installpkg millerx-*.txz` as root. Or build it yourself: download the `.SlackBuild.tar.gz`
+- **Slackware**: two ready-built packages, one per release: `millerx-*_SBo.txz` for **15.0**,
+  `millerx-*_SBo_current.txz` for **-current** (its libraries are newer, so 15.0's package doesn't
+  start there). As root: `upgradepkg --install-new millerx-*.txz`. Or build it yourself: download the `.SlackBuild.tar.gz`
   and the source tarball, then as root:
   `./millerx.SlackBuild && installpkg /tmp/millerx-*_SBo.tgz`
 - **Debian / Ubuntu**: `sudo apt install ./millerx_*.deb`
