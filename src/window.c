@@ -615,6 +615,13 @@ static void status_count(Win *w, Column *c, int selected)
     g_free(p);
 }
 
+/* the count again without the rest (the gallery's picks marked in their column: column_mark_files) */
+void win_column_status(Win *w, Column *c)
+{
+    if (g_list_find(w->columns, c))
+        status_count(w, c, column_n_selected(c));
+}
+
 void win_column_selected(Win *w, Column *c)
 {
     if (!g_list_find(w->columns, c))

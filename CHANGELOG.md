@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.3.1 (2026-11-30)
+
+Two small fixes from the LinuxQuestions thread (thanks, random_guy).
+
+- **Esc in the gallery** clears the picked files, in the gallery and in their column, as Esc does
+  in the columns.
+- **The status line counts the gallery's picks** ("4 items, 3 selected"); it only counted what
+  was picked in the columns.
+
 ## 0.9.3 (2026-11-30)
 
 One fix from the LinuxQuestions thread (thanks, random_guy and kgha).

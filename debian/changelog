@@ -1,3 +1,9 @@
+millerx (0.9.3.1) unstable; urgency=medium
+
+  * Esc in the gallery clears the picked files; the status line counts them.
+
+ -- overcatbe <1771834+overcatbe@users.noreply.github.com>  Mon, 30 Nov 2026 19:00:00 +0200
+
 millerx (0.9.3) unstable; urgency=medium
 
   * Settings, Show hidden files switches the open windows too.

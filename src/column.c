@@ -591,6 +591,7 @@ void column_mark_files(Column *c, GList *files)
         g_clear_object(&f);
     }
     g_signal_handlers_unblock_by_func(sel, on_selection, c);
+    win_column_status(c->win, c);     /* the status line counts the gallery's picks too (random_guy) */
 }
 
 static void on_activated(GtkTreeView *v, GtkTreePath *path, GtkTreeViewColumn *col, Column *c)

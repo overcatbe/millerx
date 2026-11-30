@@ -4,7 +4,10 @@ A small, native file browser with **Miller columns**: every folder from `/` down
 where you are sits in its own column, and the selected file is previewed on the right.
 Like a mind map of your disk. Written in C with GTK 3 and GIO.
 
-> **New in 0.9.3:** **Settings → Show hidden files** switches the open windows at once, not only
+> **New in 0.9.3.1:** in the **gallery**, **Esc** clears the picked files and the **status line**
+> counts them, as in the columns (thanks, random_guy).
+>
+> **0.9.3:** **Settings → Show hidden files** switches the open windows at once, not only
 > how millerX starts (thanks, random_guy).
 >
 > **0.9.2:** **the Trash without GVfs**: millerX reads the trash folders itself, so the
@@ -17,13 +20,6 @@ Like a mind map of your disk. Written in C with GTK 3 and GIO.
 > remembered passwords in **one encrypted file** behind a master password, no keyring needed ·
 > **Connect to server…** works again · Windows and Java programs **ask before they run** · Put back
 > only from a trash that is yours.
->
-> **0.9.0:** **millerX Unleashed is a setting now**: Settings → Unleash →
-> **Clicks and drags**, Classic (right-click selects, as always; also the touch-screen way) or
-> Unleashed (right-click and drag only hold, folders open under a drag) · **USB sticks without
-> GVfs**, straight from udisks2, with a notice when one is plugged in and **Safe to remove**;
-> **Automount** off by default (thanks, SCerovec) · **"Restart now"** after an update · the copy
-> bar counts **bytes** (thanks, kgha) · clearer **"You may not read it"** messages (thanks, brobr).
 >
 > Older releases, and all the details: [CHANGELOG](CHANGELOG.md).
 

@@ -281,6 +281,7 @@ void win_open_path(Win *w, GFile *f);
 void win_chain_finished(Win *w);
 Column *win_last_column(Win *w);
 void win_column_selected(Win *w, Column *c);
+void win_column_status(Win *w, Column *c);   /* just the status line's count */
 void win_focus_next(Win *w, Column *c);
 void win_focus_prev(Win *w, Column *c);
 gboolean win_scroll_end(gpointer w);

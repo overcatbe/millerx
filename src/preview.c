@@ -1185,7 +1185,9 @@ static gboolean on_grid_key(GtkWidget *grid, GdkEventKey *ev, Preview *p)
     guint k = ev->keyval;
     GList *files = thumbs_files(sel);
     gboolean one = !files->next, done = TRUE;
-    if (k == GDK_KEY_Menu || (shift && k == GDK_KEY_F10))
+    if (k == GDK_KEY_Escape && !ctrl && !shift && !alt)
+        gtk_flow_box_unselect_all(GTK_FLOW_BOX(grid));    /* nothing picked any more, here and in the column */
+    else if (k == GDK_KEY_Menu || (shift && k == GDK_KEY_F10))
         win_file_menu(p->win, files, NULL, GTK_WIDGET(sel->data));
     else if (ctrl && !shift && (k == GDK_KEY_c || k == GDK_KEY_C || k == GDK_KEY_x || k == GDK_KEY_X))
         win_clip_set(p->win, g_list_copy_deep(files, obj_copy, NULL), k == GDK_KEY_x || k == GDK_KEY_X);
