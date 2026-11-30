@@ -4,7 +4,10 @@ A small, native file browser with **Miller columns**: every folder from `/` down
 where you are sits in its own column, and the selected file is previewed on the right.
 Like a mind map of your disk. Written in C with GTK 3 and GIO.
 
-> **New in 0.9.2:** **the Trash without GVfs**: millerX reads the trash folders itself, so the
+> **New in 0.9.3:** **Settings → Show hidden files** switches the open windows at once, not only
+> how millerX starts (thanks, random_guy).
+>
+> **0.9.2:** **the Trash without GVfs**: millerX reads the trash folders itself, so the
 > Trash window works on any desktop, also a bare IceWM (thanks, random_guy and kgha) · **Ctrl+B**
 > opens the bookmarks · **Show hidden files** (Ctrl+H) is in the ☰ menu too, and a hidden folder
 > you type or bookmark (~/.config) opens even with hidden files off.
@@ -22,51 +25,7 @@ Like a mind map of your disk. Written in C with GTK 3 and GIO.
 > **Automount** off by default (thanks, SCerovec) · **"Restart now"** after an update · the copy
 > bar counts **bytes** (thanks, kgha) · clearer **"You may not read it"** messages (thanks, brobr).
 >
-> **0.8.8:** **Trusted programs**: the "is a program" question has a **Trusted** button,
-> and what you trusted runs without asking while it stays the same file; what your distribution
-> installed doesn't ask at all (thanks, SCerovec) · **middle-click a file** to open it · the
-> status line counts right after a multi-select and shows "28 items, 3 selected" · **Esc**
-> unselects · **Git actions** in the right-click menu, with a small Commit window, and green/red
-> names (thanks, random_guy) · Settings got a **Programs** and a **Tools** tab.
->
-> **0.8.6:** security fixes from rizitis' review: a program or launcher **asks before it
-> runs** · language files are checked · no previews as root · hardened build · optional
-> **Recognise files by content** (thanks, SCerovec) · after a move or trash millerX stays on the
-> parent folder. See [Security in 0.8.6](#security-in-086).
->
-> **0.8.5:** fixes a **crash in Settings** (since 0.8.3) · **Extract to…** picks any folder
-> to unpack into · Open with → **Other application…** (every installed program) and **Check file
-> type** (what the file really is, whatever its name says) · Greek complete again.
->
-> **0.8.4:** gallery icons **fill their tiles** · **Tiny** thumbnails (about 64 px) ·
-> **links** in italics with the link emblem · **New file** in the right-click menu · **Ctrl+Shift**
-> when dropping makes links.
->
-> **0.8.3:** the gallery shows **files only** (no folder tiles) · a folder's size and
-> gallery wait until its column is filled · **Properties of several items** in one window, mixed
-> permissions shown with a dash · **drag with the right button** (or Alt when dropping): Copy,
-> Move or **Link here** · **Compare** two files (meld, kdiff3, kompare, diffuse or your own tool).
->
-> **0.8.2:** **your own languages**: Settings → Language → "Your own…" adds a language
-> file · extra fun ones to download: [pirate, pirate-salty and LOLCAT](extras/languages/) · a busy
-> folder no longer recounts its size over and over.
->
-> **0.8.1:** Greek revised by a native speaker (thanks, rizitis!) · the preview no longer
-> stretches when millerX starts in a folder.
->
-> **0.8.0:** the preview's name is a title across the top.
->
-> **0.7.9:** the window resizes freely again (the height no longer jumps) · window titles
-> show the folder's name, so windows can be told apart in the panel.
->
-> **0.7.7–0.7.8:** languages: German and Greek, plus two joke languages, **Wizard** and
-> **Wienerisch** (Settings → Language, with "Restart now") · a clicked thumbnail lights up in its
-> column · `man millerx`.
->
-> **0.7.6:** search (Ctrl+F) · a Trash window · "Show in folder" · Checksums… · Blender pictures ·
-> thumbnail sizes · Open with → Set default.
->
-> All the details: [CHANGELOG](CHANGELOG.md).
+> Older releases, and all the details: [CHANGELOG](CHANGELOG.md).
 
 ### Miller columns
 

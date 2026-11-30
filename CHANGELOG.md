@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.9.3 (2026-11-30)
+
+One fix from the LinuxQuestions thread (thanks, random_guy and kgha).
 
 - **Settings → Show hidden files switches the open windows too**, not only how millerX starts
   (random_guy, kgha). Ctrl+H and the menu still switch one window.

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: millerx\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 18:49+0200\n"
+"POT-Creation-Date: 2026-11-29 21:04+0200\n"
 "PO-Revision-Date: 2026-11-23 10:15+0200\n"
 "Last-Translator: rizitis <elahistos@yahoo.gr>\n"
 "Language-Team: Greek\n"
@@ -91,7 +91,7 @@ msgstr "Μετακίνηση εδώ"
 msgid "Link here"
 msgstr "Σύνδεσμος εδώ"
 
-#: src/column.c:1222 src/dialogs.c:27 src/dialogs.c:886 src/git.c:190
+#: src/column.c:1222 src/dialogs.c:27 src/dialogs.c:895 src/git.c:190
 #: src/net.c:509 src/net.c:931 src/netset.c:45 src/netset.c:215
 #: src/netset.c:651 src/netstore.c:222 src/udisks.c:561 src/window.c:306
 #: src/window.c:317 src/window.c:953 src/window.c:996 src/window.c:1045
@@ -121,7 +121,7 @@ msgstr "παλαιότερα"
 msgid "Sort:"
 msgstr "Ταξινόμηση:"
 
-#: src/column.c:1522 src/dialogs.c:1085
+#: src/column.c:1522 src/dialogs.c:1094
 msgid "Sort by name again"
 msgstr "Ξανά ταξινόμηση κατά όνομα"
 
@@ -192,7 +192,7 @@ msgstr "Χωρίς ιδιότητες"
 msgid "Properties: %s"
 msgstr "Ιδιότητες: %s"
 
-#: src/dialogs.c:238 src/dialogs.c:463 src/dialogs.c:646 src/dialogs.c:1242
+#: src/dialogs.c:238 src/dialogs.c:463 src/dialogs.c:646 src/dialogs.c:1251
 #: src/window.c:292
 msgid "Close"
 msgstr "Κλείσιμο"
@@ -202,7 +202,7 @@ msgid "Link to"
 msgstr "Σύνδεσμος προς"
 
 #. the folders' contents counted in the background, the files' added
-#: src/dialogs.c:282 src/dialogs.c:682 src/dialogs.c:694 src/dialogs.c:1419
+#: src/dialogs.c:282 src/dialogs.c:682 src/dialogs.c:694 src/dialogs.c:1428
 #: src/preview.c:1627 src/preview.c:1762
 msgid "Size"
 msgstr "Μέγεθος"
@@ -321,89 +321,89 @@ msgstr "Δεν σας ανήκουν όλα: μόνο για ανάγνωση."
 msgid "Permissions"
 msgstr "Δικαιώματα"
 
-#: src/dialogs.c:840
+#: src/dialogs.c:849
 msgid "Couldn't save the settings"
 msgstr "Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων"
 
-#: src/dialogs.c:885
+#: src/dialogs.c:894
 msgid "Add a language file"
 msgstr "Προσθήκη αρχείου γλώσσας"
 
-#: src/dialogs.c:886 src/git.c:475
+#: src/dialogs.c:895 src/git.c:475
 msgid "Add"
 msgstr "Προσθήκη"
 
-#: src/dialogs.c:888
+#: src/dialogs.c:897
 msgid "Language files (.po, .mo)"
 msgstr "Αρχεία γλώσσας (.po, .mo)"
 
-#: src/dialogs.c:906
+#: src/dialogs.c:915
 #, c-format
 msgid "Couldn't add “%s”"
 msgstr "Δεν ήταν δυνατή η προσθήκη του «%s»"
 
-#: src/dialogs.c:961
+#: src/dialogs.c:970
 msgid "video frames, music covers, AVIF and HEIC pictures"
 msgstr "καρέ βίντεο, εξώφυλλα μουσικής, εικόνες AVIF και HEIC"
 
-#: src/dialogs.c:962
+#: src/dialogs.c:971
 msgid "videos and music show their icon, AVIF/HEIC too"
 msgstr ""
 "τα βίντεο και η μουσική δείχνουν το εικονίδιό τους, το ίδιο και τα AVIF/HEIC"
 
-#: src/dialogs.c:962
+#: src/dialogs.c:971
 msgid "ffmpeg (Slackware: l/ffmpeg)"
 msgstr "ffmpeg (Slackware: l/ffmpeg)"
 
-#: src/dialogs.c:963
+#: src/dialogs.c:972
 msgid "the first page of PDFs"
 msgstr "η πρώτη σελίδα των PDF"
 
-#: src/dialogs.c:964
+#: src/dialogs.c:973
 msgid "PDFs show their icon"
 msgstr "τα PDF δείχνουν το εικονίδιό τους"
 
-#: src/dialogs.c:964
+#: src/dialogs.c:973
 msgid "poppler (Debian/Ubuntu: poppler-utils)"
 msgstr "poppler (Debian/Ubuntu: poppler-utils)"
 
-#: src/dialogs.c:965
+#: src/dialogs.c:974
 msgid "“Open as root”"
 msgstr "«Άνοιγμα ως root»"
 
-#: src/dialogs.c:966
+#: src/dialogs.c:975
 msgid "no root window"
 msgstr "χωρίς παράθυρο root"
 
-#: src/dialogs.c:966
+#: src/dialogs.c:975
 msgid "polkit, plus an authentication agent"
 msgstr "polkit, μαζί με έναν πράκτορα πιστοποίησης"
 
-#: src/dialogs.c:967
+#: src/dialogs.c:976
 msgid "the pictures saved in Blender (.blend) files"
 msgstr "οι εικόνες που είναι αποθηκευμένες σε αρχεία Blender (.blend)"
 
-#: src/dialogs.c:968
+#: src/dialogs.c:977
 msgid ".blend files show their icon"
 msgstr "τα αρχεία .blend δείχνουν το εικονίδιό τους"
 
-#: src/dialogs.c:968
+#: src/dialogs.c:977
 msgid "Blender (it comes with it; also found in /opt/blender*)"
 msgstr "Blender (το περιέχει· αναζητείται και στο /opt/blender*)"
 
-#: src/dialogs.c:969
+#: src/dialogs.c:978
 msgid "Git actions in the right-click menu (inside a repository)"
 msgstr "Ενέργειες Git στο μενού δεξιού κλικ (μέσα σε αποθετήριο)"
 
-#: src/dialogs.c:970
+#: src/dialogs.c:979
 msgid "no Git actions"
 msgstr "χωρίς ενέργειες Git"
 
-#: src/dialogs.c:970
+#: src/dialogs.c:979
 msgid "git"
 msgstr "git"
 
-#: src/dialogs.c:991
+#: src/dialogs.c:1000
 #, c-format
 msgid ""
 "✗ not installed: %s.\n"
@@ -414,25 +414,25 @@ msgstr ""
 "<small>Εγκαταστήστε το %s\n"
 "για %s.</small>"
 
-#: src/dialogs.c:1009
+#: src/dialogs.c:1018
 #, c-format
 msgid "%s in %u thumbnail (%u deleted)"
 msgid_plural "%s in %u thumbnails (%u deleted)"
 msgstr[0] "%s σε %u μικρογραφία (%u διαγράφηκαν)"
 msgstr[1] "%s σε %u μικρογραφίες (%u διαγράφηκαν)"
 
-#: src/dialogs.c:1011
+#: src/dialogs.c:1020
 #, c-format
 msgid "%s in %u thumbnail"
 msgid_plural "%s in %u thumbnails"
 msgstr[0] "%s σε %u μικρογραφία"
 msgstr[1] "%s σε %u μικρογραφίες"
 
-#: src/dialogs.c:1021
+#: src/dialogs.c:1030
 msgid "Clear the thumbnail cache?"
 msgstr "Εκκαθάριση της προσωρινής μνήμης μικρογραφιών;"
 
-#: src/dialogs.c:1022
+#: src/dialogs.c:1031
 msgid ""
 "All thumbnails in ~/.cache/thumbnails are deleted. Thunar and file dialogs "
 "use them too; everything is made again when it's needed."
@@ -441,51 +441,51 @@ msgstr ""
 "διάλογοι αρχείων τις χρησιμοποιούν επίσης· όλες δημιουργούνται ξανά όταν "
 "χρειαστούν."
 
-#: src/dialogs.c:1023
+#: src/dialogs.c:1032
 msgid "Clear"
 msgstr "Εκκαθάριση"
 
-#: src/dialogs.c:1025
+#: src/dialogs.c:1034
 msgid "clearing…"
 msgstr "εκκαθάριση…"
 
-#: src/dialogs.c:1060
+#: src/dialogs.c:1069
 msgid "None. Right-click a folder → Sort … to give it its own order."
 msgstr ""
 "Κανένας. Δεξί κλικ σε φάκελο → Ταξινόμηση … για να έχει τη δική του σειρά."
 
-#: src/dialogs.c:1076 src/netset.c:231 src/window.c:2111
+#: src/dialogs.c:1085 src/netset.c:231 src/window.c:2111
 msgid "Name"
 msgstr "Όνομα"
 
-#: src/dialogs.c:1077
+#: src/dialogs.c:1086
 msgid "Date (newest first)"
 msgstr "Ημερομηνία (νεότερα πρώτα)"
 
-#: src/dialogs.c:1078 src/window.c:2111
+#: src/dialogs.c:1087 src/window.c:2111
 msgid "Size (largest first)"
 msgstr "Μέγεθος (μεγαλύτερα πρώτα)"
 
-#: src/dialogs.c:1079 src/preview.c:1759 src/window.c:2112
+#: src/dialogs.c:1088 src/preview.c:1759 src/window.c:2112
 msgid "Type"
 msgstr "Τύπος"
 
-#: src/dialogs.c:1081 src/window.c:2124
+#: src/dialogs.c:1090 src/window.c:2124
 msgid "Reversed"
 msgstr "Αντίστροφα"
 
-#: src/dialogs.c:1135
+#: src/dialogs.c:1144
 msgid ""
 "None. When millerX asks before running something, “Trusted” adds it here."
 msgstr ""
 "Κανένα. Όταν το millerX ρωτά πριν εκτελέσει κάτι, το «Έμπιστο» το προσθέτει "
 "εδώ."
 
-#: src/dialogs.c:1149
+#: src/dialogs.c:1158
 msgid "Not trusted any more: it asks again"
 msgstr "Όχι πια έμπιστο: θα ρωτά ξανά"
 
-#: src/dialogs.c:1211
+#: src/dialogs.c:1220
 #, c-format
 msgid ""
 "%s goes into ~/.config/gtk-3.0/gtk.css, in a block marked as millerX's; the "
@@ -497,7 +497,7 @@ msgstr ""
 "χρησιμοποιούν την επόμενη φορά που θα ξεκινήσουν. Μπορείτε να το αφαιρέσετε "
 "ξανά από εδώ."
 
-#: src/dialogs.c:1215
+#: src/dialogs.c:1224
 msgid ""
 "millerX's block is taken out of ~/.config/gtk-3.0/gtk.css; the rest of that "
 "file stays. GTK 3 programs use the theme's colour again the next time they "
@@ -507,121 +507,121 @@ msgstr ""
 "υπόλοιπο αρχείο μένει. Τα προγράμματα GTK 3 χρησιμοποιούν ξανά το χρώμα του "
 "θέματος την επόμενη φορά που θα ξεκινήσουν."
 
-#: src/dialogs.c:1218
+#: src/dialogs.c:1227
 msgid "Use this highlight in all GTK programs?"
 msgstr "Χρήση αυτής της επισήμανσης σε όλα τα προγράμματα GTK;"
 
-#: src/dialogs.c:1218
+#: src/dialogs.c:1227
 msgid "Remove it from all GTK programs?"
 msgstr "Αφαίρεση από όλα τα προγράμματα GTK;"
 
-#: src/dialogs.c:1219
+#: src/dialogs.c:1228
 msgid "Use it"
 msgstr "Χρήση"
 
-#: src/dialogs.c:1219
+#: src/dialogs.c:1228
 msgid "Remove"
 msgstr "Αφαίρεση"
 
-#: src/dialogs.c:1222
+#: src/dialogs.c:1231
 msgid "Couldn't write ~/.config/gtk-3.0/gtk.css"
 msgstr "Δεν ήταν δυνατή η εγγραφή στο ~/.config/gtk-3.0/gtk.css"
 
-#: src/dialogs.c:1242
+#: src/dialogs.c:1251
 msgid "millerX settings"
 msgstr "Ρυθμίσεις millerX"
 
-#: src/dialogs.c:1253
+#: src/dialogs.c:1262
 msgid "Look"
 msgstr "Εμφάνιση"
 
 #. TRANSLATORS: a tab of the settings: how millerX behaves (clicks and drags, updates)
-#: src/dialogs.c:1261
+#: src/dialogs.c:1270
 msgid "Unleash"
 msgstr "Unleash"
 
-#: src/dialogs.c:1262 src/dialogs.c:1398
+#: src/dialogs.c:1271 src/dialogs.c:1407
 msgid "Thumbnails"
 msgstr "Μικρογραφίες"
 
-#: src/dialogs.c:1263
+#: src/dialogs.c:1272
 msgid "Folders"
 msgstr "Φάκελοι"
 
-#: src/dialogs.c:1264
+#: src/dialogs.c:1273
 msgid "Programs"
 msgstr "Προγράμματα"
 
-#: src/dialogs.c:1265
+#: src/dialogs.c:1274
 msgid "Tools"
 msgstr "Εργαλεία"
 
 #. TRANSLATORS: a tab of the settings: servers (sftp, smb, rsh) and their passwords
-#: src/dialogs.c:1267
+#: src/dialogs.c:1276
 msgid "Network"
 msgstr "Δίκτυο"
 
-#: src/dialogs.c:1281
+#: src/dialogs.c:1290
 msgid "Column dividers"
 msgstr "Διαχωριστικά στηλών"
 
-#: src/dialogs.c:1282
+#: src/dialogs.c:1291
 msgid "Follow the theme (20 % lighter / darker)"
 msgstr "Σύμφωνα με το θέμα (20 % πιο φωτεινό / πιο σκούρο)"
 
-#: src/dialogs.c:1283 src/dialogs.c:1311
+#: src/dialogs.c:1292 src/dialogs.c:1320
 msgid "Own colour"
 msgstr "Δικό μου χρώμα"
 
-#: src/dialogs.c:1300
+#: src/dialogs.c:1309
 msgid "Colour"
 msgstr "Χρώμα"
 
-#: src/dialogs.c:1303
+#: src/dialogs.c:1312
 msgid "Width (px)"
 msgstr "Πλάτος (px)"
 
-#: src/dialogs.c:1305
+#: src/dialogs.c:1314
 msgid "Solid"
 msgstr "Συμπαγές"
 
-#: src/dialogs.c:1306
+#: src/dialogs.c:1315
 msgid "Fading at the ends"
 msgstr "Σβήνει στις άκρες"
 
-#: src/dialogs.c:1308
+#: src/dialogs.c:1317
 msgid "Style"
 msgstr "Στυλ"
 
-#: src/dialogs.c:1309
+#: src/dialogs.c:1318
 msgid "Highlight colour"
 msgstr "Χρώμα επισήμανσης"
 
-#: src/dialogs.c:1310
+#: src/dialogs.c:1319
 msgid "Follow the theme"
 msgstr "Σύμφωνα με το θέμα"
 
-#: src/dialogs.c:1327 src/window.c:2676
+#: src/dialogs.c:1336 src/window.c:2676
 msgid "millerX"
 msgstr "millerX"
 
-#: src/dialogs.c:1328
+#: src/dialogs.c:1337
 msgid "Use for all GTK programs…"
 msgstr "Χρήση σε όλα τα προγράμματα GTK…"
 
-#: src/dialogs.c:1329
+#: src/dialogs.c:1338
 msgid "Remove from all"
 msgstr "Αφαίρεση από όλα"
 
-#: src/dialogs.c:1335 src/dialogs.c:1350
+#: src/dialogs.c:1344 src/dialogs.c:1359
 msgid "System"
 msgstr "Σύστημα"
 
-#: src/dialogs.c:1337
+#: src/dialogs.c:1346
 msgid "Browsing"
 msgstr "Περιήγηση"
 
-#: src/dialogs.c:1340
+#: src/dialogs.c:1349
 msgid ""
 "Where new columns start. A column you drag keeps its own width; double-click "
 "its divider to bring it back to this one."
@@ -629,32 +629,32 @@ msgstr ""
 "Από πού ξεκινούν οι νέες στήλες. Μια στήλη που σύρετε κρατά το δικό της "
 "πλάτος· διπλό κλικ στο διαχωριστικό της την επαναφέρει σε αυτό."
 
-#: src/dialogs.c:1342
+#: src/dialogs.c:1351
 msgid "Column width (px)"
 msgstr "Πλάτος στήλης (px)"
 
-#: src/dialogs.c:1343
+#: src/dialogs.c:1352
 msgid "Folders first"
 msgstr "Πρώτα οι φάκελοι"
 
-#: src/dialogs.c:1345
+#: src/dialogs.c:1354
 msgid "Sort by name"
 msgstr "Ταξινόμηση κατά όνομα"
 
-#: src/dialogs.c:1346
+#: src/dialogs.c:1355
 msgid "Show hidden files when millerX starts"
 msgstr "Εμφάνιση κρυφών αρχείων κατά την εκκίνηση του millerX"
 
-#: src/dialogs.c:1348
+#: src/dialogs.c:1357
 msgid "Hidden files"
 msgstr "Κρυφά αρχεία"
 
-#: src/dialogs.c:1351
+#: src/dialogs.c:1360
 msgid "English"
 msgstr "Αγγλικά"
 
 #. its file is gone
-#: src/dialogs.c:1363
+#: src/dialogs.c:1372
 msgid ""
 "System: the language your computer is set to (English where there is no "
 "translation). Takes effect the next time millerX starts."
@@ -662,11 +662,11 @@ msgstr ""
 "Σύστημα: η γλώσσα στην οποία είναι ρυθμισμένος ο υπολογιστής σας (Αγγλικά "
 "όπου δεν υπάρχει μετάφραση). Ισχύει από την επόμενη εκκίνηση του millerX."
 
-#: src/dialogs.c:1368
+#: src/dialogs.c:1377
 msgid "Your own…"
 msgstr "Δική σας…"
 
-#: src/dialogs.c:1369
+#: src/dialogs.c:1378
 #, c-format
 msgid ""
 "Add a language file (.po or .mo), for example one from millerX's extras on "
@@ -677,48 +677,48 @@ msgstr ""
 "του millerX στο GitHub. Για να γράψετε τη δική σας, αντιγράψτε το %s και "
 "συμπληρώστε τις γραμμές msgstr· όσες μείνουν κενές παραμένουν στα Αγγλικά."
 
-#: src/dialogs.c:1377 src/dialogs.c:1379
+#: src/dialogs.c:1386 src/dialogs.c:1388
 msgid "Language"
 msgstr "Γλώσσα"
 
-#: src/dialogs.c:1383
+#: src/dialogs.c:1392
 msgid "Takes effect after a restart."
 msgstr "Ισχύει μετά από επανεκκίνηση."
 
-#: src/dialogs.c:1385 src/window.c:123
+#: src/dialogs.c:1394 src/window.c:123
 msgid "Restart now"
 msgstr "Επανεκκίνηση τώρα"
 
-#: src/dialogs.c:1390
+#: src/dialogs.c:1399
 msgid "Preview"
 msgstr "Προεπισκόπηση"
 
-#: src/dialogs.c:1393
+#: src/dialogs.c:1402
 msgid "Minimum width (px)"
 msgstr "Ελάχιστο πλάτος (px)"
 
 #. it takes the rest of the window
-#: src/dialogs.c:1394
+#: src/dialogs.c:1403
 msgid "Show names under thumbnails"
 msgstr "Εμφάνιση ονομάτων κάτω από τις μικρογραφίες"
 
-#: src/dialogs.c:1396
+#: src/dialogs.c:1405
 msgid "Gallery"
 msgstr "Συλλογή"
 
-#: src/dialogs.c:1400
+#: src/dialogs.c:1409
 msgid "Always"
 msgstr "Πάντα"
 
-#: src/dialogs.c:1401
+#: src/dialogs.c:1410
 msgid "Not in network folders"
 msgstr "Όχι σε φακέλους δικτύου"
 
-#: src/dialogs.c:1402
+#: src/dialogs.c:1411
 msgid "Never (plain icons)"
 msgstr "Ποτέ (απλά εικονίδια)"
 
-#: src/dialogs.c:1405
+#: src/dialogs.c:1414
 msgid ""
 "Pictures in the gallery under a folder. A file you click is always shown "
 "big. Network folders (NFS, Samba, sshfs) can be slow with them."
@@ -727,27 +727,27 @@ msgstr ""
 "εμφανίζεται πάντα μεγάλο. Οι φάκελοι δικτύου (NFS, Samba, sshfs) μπορεί να "
 "είναι αργοί με αυτές."
 
-#: src/dialogs.c:1407 src/places.c:995
+#: src/dialogs.c:1416 src/places.c:995
 msgid "Show"
 msgstr "Εμφάνιση"
 
-#: src/dialogs.c:1409
+#: src/dialogs.c:1418
 msgid "Tiny (about 64 px)"
 msgstr "Πολύ μικρές (περίπου 64 px)"
 
-#: src/dialogs.c:1410
+#: src/dialogs.c:1419
 msgid "Small (about 100 px)"
 msgstr "Μικρές (περίπου 100 px)"
 
-#: src/dialogs.c:1411
+#: src/dialogs.c:1420
 msgid "Medium (about 200 px)"
 msgstr "Μεσαίες (περίπου 200 px)"
 
-#: src/dialogs.c:1412
+#: src/dialogs.c:1421
 msgid "Large (about 400 px)"
 msgstr "Μεγάλες (περίπου 400 px)"
 
-#: src/dialogs.c:1416
+#: src/dialogs.c:1425
 msgid ""
 "How big the gallery's pictures are. Large ones are made again the first time "
 "(bigger thumbnails, a bigger cache); a wide pane gets more of them per row, "
@@ -757,61 +757,61 @@ msgstr ""
 "την πρώτη φορά (μεγαλύτερες μικρογραφίες, μεγαλύτερη προσωρινή μνήμη)· ένα "
 "φαρδύ πλαίσιο δείχνει περισσότερες ανά σειρά, όχι μεγαλύτερες."
 
-#: src/dialogs.c:1420
+#: src/dialogs.c:1429
 msgid "Cache (shared with Thunar)"
 msgstr "Προσωρινή μνήμη (κοινή με το Thunar)"
 
-#: src/dialogs.c:1421
+#: src/dialogs.c:1430
 msgid "measuring…"
 msgstr "μέτρηση…"
 
-#: src/dialogs.c:1423
+#: src/dialogs.c:1432
 msgid "Clear…"
 msgstr "Εκκαθάριση…"
 
-#: src/dialogs.c:1427
+#: src/dialogs.c:1436
 msgid "Now"
 msgstr "Τώρα"
 
-#: src/dialogs.c:1430
+#: src/dialogs.c:1439
 msgid "Keep at most (MB)"
 msgstr "Διατήρηση έως (MB)"
 
-#: src/dialogs.c:1433
+#: src/dialogs.c:1442
 msgid "Forget unused after (days)"
 msgstr "Διαγραφή αχρησιμοποίητων μετά από (ημέρες)"
 
-#: src/dialogs.c:1434
+#: src/dialogs.c:1443
 msgid "Once a day when millerX starts"
 msgstr "Μία φορά την ημέρα κατά την εκκίνηση του millerX"
 
-#: src/dialogs.c:1436
+#: src/dialogs.c:1445
 msgid "Clean up"
 msgstr "Καθαρισμός"
 
-#: src/dialogs.c:1438
+#: src/dialogs.c:1447
 msgid "Optional helpers (millerX works without them; untick to not use one)"
 msgstr ""
 "Προαιρετικά βοηθητικά προγράμματα (το millerX λειτουργεί και χωρίς αυτά· "
 "αποεπιλέξτε για να μη χρησιμοποιείται κάποιο)"
 
-#: src/dialogs.c:1441
+#: src/dialogs.c:1450
 msgid "Folders sorted their own way (all others: by name)"
 msgstr "Φάκελοι με δική τους ταξινόμηση (όλοι οι άλλοι: κατά όνομα)"
 
-#: src/dialogs.c:1451
+#: src/dialogs.c:1460
 msgid "Recognise files"
 msgstr "Αναγνώριση αρχείων"
 
-#: src/dialogs.c:1453
+#: src/dialogs.c:1462
 msgid "By name, like other file managers"
 msgstr "Από το όνομα, όπως άλλοι διαχειριστές αρχείων"
 
-#: src/dialogs.c:1454
+#: src/dialogs.c:1463
 msgid "By content, when you open a file"
 msgstr "Από το περιεχόμενο, όταν ανοίγετε ένα αρχείο"
 
-#: src/dialogs.c:1457
+#: src/dialogs.c:1466
 msgid ""
 "Other file managers go by the name: a “holiday.jpg” that is really a program "
 "shows as a picture and opens in the picture viewer. By content, millerX also "
@@ -831,20 +831,20 @@ msgstr ""
 "σύμφωνα με το όνομα. Δεν είναι πρόγραμμα προστασίας από ιούς: εντοπίζει "
 "μεταμφιεσμένα αρχεία, όχι κάθε κόλπο."
 
-#: src/dialogs.c:1462
+#: src/dialogs.c:1471
 msgid "Recognise"
 msgstr "Αναγνώριση"
 
-#: src/dialogs.c:1463 src/dialogs.c:1470 src/window.c:957 src/window.c:998
+#: src/dialogs.c:1472 src/dialogs.c:1479 src/window.c:957 src/window.c:998
 #: src/window.c:1049
 msgid "Run"
 msgstr "Εκτέλεση"
 
-#: src/dialogs.c:1464
+#: src/dialogs.c:1473
 msgid "Ask before running programs, scripts and launchers"
 msgstr "Ερώτηση πριν την εκτέλεση προγραμμάτων, σεναρίων εντολών και εκκινητών"
 
-#: src/dialogs.c:1467
+#: src/dialogs.c:1476
 msgid ""
 "On: a double-click on a program, a script or a launcher (.desktop) says what "
 "it is and asks first; what you trusted runs at once. Off: everything runs at "
@@ -855,11 +855,11 @@ msgstr ""
 "αμέσως. Ανενεργό: όλα εκτελούνται αμέσως, χωρίς ερώτηση, ακόμα και ένα "
 "«διακοπές.jpg» που στην πραγματικότητα είναι πρόγραμμα."
 
-#: src/dialogs.c:1471
+#: src/dialogs.c:1480
 msgid "Trust system programs (owned by root)"
 msgstr "Εμπιστοσύνη στα προγράμματα του συστήματος (ανήκουν στο root)"
 
-#: src/dialogs.c:1474
+#: src/dialogs.c:1483
 msgid ""
 "On: what your distribution installed runs without asking, also after "
 "updates: a program, script or launcher that belongs to root, in folders that "
@@ -878,15 +878,15 @@ msgstr ""
 "USB sticks) ρωτούν ακόμα. Ανενεργό: ρωτούν κι αυτά, και το «Έμπιστο» τα "
 "θυμάται όσο παραμένουν το ίδιο αρχείο."
 
-#: src/dialogs.c:1482
+#: src/dialogs.c:1491
 msgid "Trusted (they run without asking while they stay the same file):"
 msgstr "Έμπιστα (εκτελούνται χωρίς ερώτηση όσο παραμένουν το ίδιο αρχείο):"
 
-#: src/dialogs.c:1488 src/dialogs.c:1792 src/window.c:2272 src/window.c:2335
+#: src/dialogs.c:1497 src/dialogs.c:1801 src/window.c:2272 src/window.c:2335
 msgid "Compare"
 msgstr "Σύγκριση"
 
-#: src/dialogs.c:1491
+#: src/dialogs.c:1500
 msgid ""
 "Two files selected → Compare. \"auto\": meld, kdiff3, kompare or diffuse, "
 "whichever is there; none: the differences as text. Or your own command (the "
@@ -896,11 +896,11 @@ msgstr ""
 "όποιο υπάρχει· αν κανένα: οι διαφορές ως κείμενο. Ή η δική σας εντολή (τα "
 "δύο αρχεία προστίθενται στο τέλος)."
 
-#: src/dialogs.c:1494
+#: src/dialogs.c:1503
 msgid "Compare with"
 msgstr "Σύγκριση με"
 
-#: src/dialogs.c:1496
+#: src/dialogs.c:1505
 msgid ""
 "Tools are part of millerX, not something added from outside. Each is off "
 "until you switch it on."
@@ -908,15 +908,15 @@ msgstr ""
 "Τα εργαλεία είναι μέρος του millerX, όχι κάτι που προστέθηκε απ' έξω. Το "
 "καθένα είναι ανενεργό μέχρι να το ενεργοποιήσετε."
 
-#: src/dialogs.c:1502 src/git.c:479
+#: src/dialogs.c:1511 src/git.c:479
 msgid "Git"
 msgstr "Git"
 
-#: src/dialogs.c:1505
+#: src/dialogs.c:1514
 msgid "Colour file names by their Git state"
 msgstr "Χρωματισμός ονομάτων αρχείων ανάλογα με την κατάστασή τους στο Git"
 
-#: src/dialogs.c:1509
+#: src/dialogs.c:1518
 msgid ""
 "Inside a repository: green for new files, red for changed ones; a folder "
 "shows what's in it. millerX asks git about the folder you look at, and again "
@@ -931,17 +931,17 @@ msgstr ""
 "να κάνουν το git να εκτελέσει προγράμματα (filters, includes) μένει χωρίς "
 "χρώματα."
 
-#: src/dialogs.c:1516
+#: src/dialogs.c:1525
 msgid "Devices"
 msgstr "Συσκευές"
 
-#: src/dialogs.c:1517
+#: src/dialogs.c:1526
 msgid "Automount: a stick plugged in mounts itself and opens a window"
 msgstr ""
 "Αυτόματη προσάρτηση: ένα στικάκι που συνδέεται προσαρτάται μόνο του και "
 "ανοίγει ένα παράθυρο"
 
-#: src/dialogs.c:1520
+#: src/dialogs.c:1529
 msgid ""
 "Off: millerX only tells you what was plugged in (its name, device, file "
 "system and size), with a button to mount it; you see where it was mounted, "
@@ -956,19 +956,19 @@ msgstr ""
 "δίσκοι προσαρτώνται μόνοι τους και ανοίγουν σε νέο παράθυρο. Τα "
 "κρυπτογραφημένα περιμένουν πάντα εσάς."
 
-#: src/dialogs.c:1530
+#: src/dialogs.c:1539
 msgid "Clicks and drags"
 msgstr "Κλικ και σύρσιμο"
 
-#: src/dialogs.c:1532
+#: src/dialogs.c:1541
 msgid "Classic: right-click selects"
 msgstr "Κλασικό: το δεξί κλικ επιλέγει"
 
-#: src/dialogs.c:1533
+#: src/dialogs.c:1542
 msgid "Unleashed: right-click and drag only hold"
 msgstr "Unleashed: το δεξί κλικ και το σύρσιμο μόνο κρατούν"
 
-#: src/dialogs.c:1536
+#: src/dialogs.c:1545
 msgid ""
 "Classic: a right-click selects what it is on (and opens a folder); a drag "
 "carries the selection. Also the way for touch screens. Unleashed: a right-"
@@ -985,15 +985,15 @@ msgstr ""
 "φάκελος πάνω στον οποίο σταματάτε για λίγο κατά το σύρσιμο ανοίγει, ώστε να "
 "κατεβείτε και να το αφήσετε μέσα."
 
-#: src/dialogs.c:1542
+#: src/dialogs.c:1551
 msgid "Updates"
 msgstr "Ενημερώσεις"
 
-#: src/dialogs.c:1543
+#: src/dialogs.c:1552
 msgid "Offer a restart when millerX was updated"
 msgstr "Πρόταση επανεκκίνησης όταν το millerX ενημερωθεί"
 
-#: src/dialogs.c:1546
+#: src/dialogs.c:1555
 msgid ""
 "After a package upgrade the running millerX is still the old one. On: a bar "
 "says so, with “Restart now”, and your windows come back where they were. "
@@ -1004,46 +1004,46 @@ msgstr ""
 "επιστρέφουν εκεί που ήταν. Ανενεργό: καμία μπάρα· η νέα έκδοση ξεκινά την "
 "επόμενη φορά που θα ανοίξετε το millerX."
 
-#: src/dialogs.c:1602
+#: src/dialogs.c:1611
 msgid "Files in Miller columns, from / to where you are."
 msgstr "Αρχεία σε στήλες Miller, από το / μέχρι εκεί που βρίσκεστε."
 
-#: src/dialogs.c:1689
+#: src/dialogs.c:1698
 msgid "✗ matches none of them"
 msgstr "✗ δεν ταιριάζει με κανένα"
 
-#: src/dialogs.c:1692
+#: src/dialogs.c:1701
 #, c-format
 msgid "✓ matches %s"
 msgstr "✓ ταιριάζει με το %s"
 
-#: src/dialogs.c:1696
+#: src/dialogs.c:1705
 msgid "…when the file is read"
 msgstr "…μόλις διαβαστεί το αρχείο"
 
-#: src/dialogs.c:1719
+#: src/dialogs.c:1728
 #, c-format
 msgid "✗ couldn't read the file: %s"
 msgstr "✗ δεν ήταν δυνατή η ανάγνωση του αρχείου: %s"
 
-#: src/dialogs.c:1762
+#: src/dialogs.c:1771
 #, c-format
 msgid "Checksums: %s"
 msgstr "Αθροίσματα ελέγχου: %s"
 
-#: src/dialogs.c:1765
+#: src/dialogs.c:1774
 msgid "_Close"
 msgstr "_Κλείσιμο"
 
-#: src/dialogs.c:1777
+#: src/dialogs.c:1786
 msgid "reading…"
 msgstr "ανάγνωση…"
 
-#: src/dialogs.c:1785 src/window.c:2243 src/window.c:2325 src/window.c:2372
+#: src/dialogs.c:1794 src/window.c:2243 src/window.c:2325 src/window.c:2372
 msgid "Copy"
 msgstr "Αντιγραφή"
 
-#: src/dialogs.c:1795
+#: src/dialogs.c:1804
 msgid "paste the checksum you were given"
 msgstr "επικολλήστε το άθροισμα ελέγχου που σας δόθηκε"
 
