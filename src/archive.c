@@ -43,6 +43,52 @@ static void set_err(GError **err, struct archive *a, const char *what)
                     a && archive_error_string(a) ? archive_error_string(a) : _("unknown error"));
 }
 
+/* zip encryption needs a libarchive built with a crypto library; asked once */
+gboolean arc_can_encrypt(void)
+{
+    static int can = -1;
+    if (can < 0) {
+        struct archive *a = archive_write_new();
+        can = archive_write_set_format_zip(a) == ARCHIVE_OK
+              && archive_write_set_format_option(a, "zip", "encryption", "aes256") == ARCHIVE_OK;
+        archive_write_free(a);
+    }
+    return can;
+}
+
+/* an encrypted archive libarchive can't open (7z, rar): one clear sentence instead of its own */
+static gboolean locked_elsewhere(struct archive *a, struct archive_entry *e)
+{
+    if ((archive_format(a) & ARCHIVE_FORMAT_BASE_MASK) == ARCHIVE_FORMAT_ZIP)
+        return FALSE;           /* zip: we ask for the password ourselves */
+    const char *s = archive_error_string(a);
+    return archive_read_has_encrypted_entries(a) > 0 || (e && archive_entry_is_encrypted(e))
+           || (s && strstr(s, "ncrypt"));
+}
+
+static void set_locked(GError **err)
+{
+    if (err && !*err)
+        g_set_error_literal(err, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED,
+                            _("it is encrypted, and millerX opens only encrypted zip files. Open it with 7-Zip "
+                              "or another archive program (Open with…)."));
+}
+
+/* the job's question, told whether the last answer was wrong: libarchive asks again when a
+ * password doesn't fit, and keeps a fitting one for the entries after */
+typedef struct {
+    ArcPassword ask;
+    gpointer data;
+    int asked;
+} PwAsk;
+
+static const char *pw_callback(struct archive *a, void *d)
+{
+    (void) a;
+    PwAsk *p = d;
+    return p->ask(p->data, p->asked++ > 0);
+}
+
 /* An entry name is only accepted relative and without "..": nothing may land outside the folder. */
 static char *safe_name(const char *name)
 {
@@ -62,11 +108,14 @@ static char *safe_name(const char *name)
 }
 
 gboolean arc_extract(const char *archive_path, const char *dir, GCancellable *cancel, ArcProgress cb,
-                     gpointer data, GError **err)
+                     ArcPassword ask, gpointer data, GError **err)
 {
     struct archive *a = archive_read_new(), *w = archive_write_disk_new();
     archive_read_support_filter_all(a);
     archive_read_support_format_all(a);
+    PwAsk pw = { ask, data, 0 };
+    if (ask)
+        archive_read_set_passphrase_callback(a, &pw, pw_callback);
     /* times yes, owners no; permissions masked by the umask; no writing through symlinks */
     archive_write_disk_set_options(w, ARCHIVE_EXTRACT_TIME | ARCHIVE_EXTRACT_SECURE_SYMLINKS
                                       | ARCHIVE_EXTRACT_SECURE_NODOTDOT);
@@ -79,14 +128,18 @@ gboolean arc_extract(const char *archive_path, const char *dir, GCancellable *ca
     GStatBuf st;
     double total = g_stat(archive_path, &st) == 0 && st.st_size > 0 ? (double) st.st_size : 1;
     if (archive_read_open_filename(a, archive_path, 65536) != ARCHIVE_OK) {
+        if (locked_elsewhere(a, NULL))
+            set_locked(err);
         set_err(err, a, _("Can't open the archive"));
         ok = FALSE;
     }
-    struct archive_entry *e;
+    struct archive_entry *e = NULL;
     int r, skipped = 0;
     gint64 last = 0;
     while (ok && (r = archive_read_next_header(a, &e)) != ARCHIVE_EOF) {
         if (r < ARCHIVE_WARN) {
+            if (locked_elsewhere(a, NULL))
+                set_locked(err);
             set_err(err, a, _("Broken archive"));
             ok = FALSE;
             break;
@@ -141,6 +194,8 @@ gboolean arc_extract(const char *archive_path, const char *dir, GCancellable *ca
                 }
             }
             if (ok && r < ARCHIVE_WARN && !g_cancellable_is_cancelled(cancel)) {
+                if (locked_elsewhere(a, e))
+                    set_locked(err);
                 set_err(err, a, rel);
                 ok = FALSE;
             }
@@ -186,22 +241,51 @@ static guint64 measure(char **paths)
     return sum;
 }
 
-gboolean arc_create(const char *out, int fmt, char **paths, const char *base, GCancellable *cancel,
-                    ArcProgress cb, gpointer data, GError **err)
+/* Fast and Best per format; Normal sets nothing (each format's own default). zstd stops at 19:
+ * 20-22 are its "ultra" levels, slow and memory-hungry on both ends. */
+static const char *level_value(int fmt, int level)
+{
+    static const char *FAST[] = { "1", "1", "1", "1", "1" }, *BEST[] = { "9", "9", "9", "19", "9" };
+    if (level == ARC_LEVEL_FAST)
+        return FAST[fmt];
+    if (level == ARC_LEVEL_BEST)
+        return BEST[fmt];
+    return NULL;
+}
+
+gboolean arc_create(const char *out, int fmt, int level, const char *password, int enc, char **paths,
+                    const char *base, GCancellable *cancel, ArcProgress cb, gpointer data, GError **err)
 {
     struct archive *a = archive_write_new();
     int r = ARCHIVE_OK;
     static int (*const FILTERS[])(struct archive *) = {
         NULL, archive_write_add_filter_gzip, archive_write_add_filter_xz, archive_write_add_filter_zstd, NULL
     };
-    if (fmt == 0)
+    const char *fname = fmt == ARC_ZIP ? "zip" : fmt == ARC_7Z ? "7zip" : NULL;   /* format or filter options */
+    if (fmt == ARC_ZIP)
         r = archive_write_set_format_zip(a);
-    else if (fmt == 4)
+    else if (fmt == ARC_7Z)
         r = archive_write_set_format_7zip(a);
     else
         r = archive_write_set_format_pax_restricted(a);
     if (r == ARCHIVE_OK && fmt > 0 && fmt < 4)
         r = FILTERS[fmt](a);
+    const char *lv = level_value(fmt, level);
+    if (r == ARCHIVE_OK && level == ARC_LEVEL_NONE && fname)
+        r = archive_write_set_format_option(a, fname, "compression", "store");
+    else if (r == ARCHIVE_OK && lv)
+        r = fname ? archive_write_set_format_option(a, fname, "compression-level", lv)
+                  : archive_write_set_filter_option(a, NULL, "compression-level", lv);
+    if (r == ARCHIVE_OK && password && *password) {
+        if (fmt != ARC_ZIP) {
+            g_set_error_literal(err, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED, _("only zip files can be encrypted"));
+            archive_write_free(a);
+            return FALSE;
+        }
+        r = archive_write_set_format_option(a, "zip", "encryption", enc == ARC_ENC_ZIPCRYPTO ? "zipcrypt" : "aes256");
+        if (r == ARCHIVE_OK)
+            r = archive_write_set_passphrase(a, password);
+    }
     if (r != ARCHIVE_OK || archive_write_open_filename(a, out) != ARCHIVE_OK) {
         set_err(err, a, _("Can't write this format"));
         archive_write_free(a);

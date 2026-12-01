@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.9.4 (2026-12-01)
+
+Wishes from the LinuxQuestions thread (thanks, brobr and SCerovec).
+
+- **Owner in the info panel**: `user : group` under Permissions, as in Properties; a number when
+  the system has no name for it, as often on NFS shares (brobr).
+- **The permission number next to the letters**: `-rw-r--r--  644`, and `4755`, `2755` or `1777`
+  when setuid, setgid or sticky is on (SCerovec).
+- **Compress → Save in**: the archive can go to another folder; the current one is the default.
+  Not into a folder that is being packed.
+- **Compress → Compression**: None, Fast, Normal or Best. Normal is each format's own default;
+  None (stored) only for zip and 7z.
+- **Zip with a password**: AES-256 (the default) or ZipCrypto, at least 12 characters, typed
+  twice. The contents are locked; the names and sizes of the files inside stay visible. The
+  password is never stored. Other formats can't have one.
+- **Extract asks for a zip's password** and asks again when it is wrong; Cancel stops. An
+  encrypted 7z or rar gets one clear sentence: open it with 7-Zip or another archive program.
+- The Compress dialog stays open on a problem (a name that exists), so nothing typed is lost.
+- **Properties: type the permission number** (644, 755, 4755) and press Enter, or close the
+  window; the boxes follow, and the number follows a click on a box. Several items at once get
+  the number too (empty while their permissions differ).
+- **Properties of a folder → Everything inside…**: one number for the files and one for the
+  folders in it (counted first), as a job with a bar and Cancel. Links are not followed, other
+  disks mounted inside are left alone, and what isn't yours is listed at the end. A folder you
+  can't enter yet is changed first, any other after its contents, so locking or unlocking a
+  whole tree both work. In a root window it changes everything, and says so.
+- The Properties window of one item was all English in German and Greek, and so were Merge and
+  Replace in the "already exists" question.
+
 ## 0.9.3.1 (2026-11-30)
 
 Two small fixes from the LinuxQuestions thread (thanks, random_guy).

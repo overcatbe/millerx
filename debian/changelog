@@ -1,3 +1,13 @@
+millerx (0.9.4) unstable; urgency=medium
+
+  * Zip with a password (AES-256 or ZipCrypto); Extract asks for it.
+  * Compress: Save in another folder, a compression level.
+  * Properties: the permission number can be typed, also for several items;
+    Everything inside a folder at once.
+  * The info panel shows the owner and the permission number.
+
+ -- overcatbe <1771834+overcatbe@users.noreply.github.com>  Tue, 01 Dec 2026 09:00:00 +0200
+
 millerx (0.9.3.1) unstable; urgency=medium
 
   * Esc in the gallery clears the picked files; the status line counts them.

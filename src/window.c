@@ -1829,10 +1829,87 @@ static void extract_to_dialog(Win *w, GList *files)
     g_list_free_full(archives, g_object_unref);
 }
 
-/* Asks for the archive's name and format, then packs the files (which share one folder) there. */
+/* ---- the Compress dialog ---- */
+typedef struct {
+    GtkWidget *dialog, *name, *fmt, *level, *pw, *pw2, *enc, *hint;
+    GList *pw_rows;          /* the password rows' widgets, off for anything but zip */
+} Pack;
+
+static const char *LEVEL_NAMES[] = { N_("None"), N_("Fast"), N_("Normal"), N_("Best") };
+
+/* the levels the format knows (tar formats always compress: no None), the choice kept if it can be */
+static void pack_fill_levels(Pack *k)
+{
+    int f = gtk_combo_box_get_active(GTK_COMBO_BOX(k->fmt));
+    const char *was = gtk_combo_box_get_active_id(GTK_COMBO_BOX(k->level));
+    char *keep = g_strdup(was ? was : "2");
+    gtk_combo_box_text_remove_all(GTK_COMBO_BOX_TEXT(k->level));
+    for (int i = f == ARC_ZIP || f == ARC_7Z ? ARC_LEVEL_NONE : ARC_LEVEL_FAST; i <= ARC_LEVEL_BEST; i++) {
+        char id[2] = { (char) ('0' + i), 0 };
+        gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(k->level), id, _(LEVEL_NAMES[i]));
+    }
+    if (!gtk_combo_box_set_active_id(GTK_COMBO_BOX(k->level), keep))
+        gtk_combo_box_set_active_id(GTK_COMBO_BOX(k->level), "1");      /* None on a tar: Fast */
+    g_free(keep);
+}
+
+/* the password rows on or off, the hint under them, and Compress only when all is right:
+ * a name, and no password or one of 12+ characters typed the same twice */
+static void pack_check(Pack *k)
+{
+    int f = gtk_combo_box_get_active(GTK_COMBO_BOX(k->fmt));
+    gboolean can = f == ARC_ZIP && arc_can_encrypt();
+    for (GList *l = k->pw_rows; l; l = l->next)
+        gtk_widget_set_sensitive(l->data, can);
+    const char *a = gtk_entry_get_text(GTK_ENTRY(k->pw)), *b = gtk_entry_get_text(GTK_ENTRY(k->pw2));
+    const char *hint = "";
+    char *nm = g_strstrip(g_strdup(gtk_entry_get_text(GTK_ENTRY(k->name))));
+    gboolean ok = *nm != 0;
+    g_free(nm);
+    if (f != ARC_ZIP)
+        hint = _("Only zip files can have a password.");
+    else if (!arc_can_encrypt())
+        hint = _("This system's libarchive was built without encryption.");
+    else if (*a && g_utf8_strlen(a, -1) < ARC_MIN_PASSWORD)
+        hint = _("The password needs at least 12 characters."), ok = FALSE;
+    else if ((*a || *b) && strcmp(a, b))   /* also only Repeat filled in: never an archive without the password meant */
+        hint = _("The two passwords are not the same."), ok = FALSE;
+    gtk_label_set_text(GTK_LABEL(k->hint), hint);
+    gtk_dialog_set_response_sensitive(GTK_DIALOG(k->dialog), GTK_RESPONSE_OK, ok);
+}
+
+static void pack_changed(GtkWidget *wd, Pack *k)
+{
+    if (wd == k->fmt)
+        pack_fill_levels(k);
+    pack_check(k);
+}
+
+static GtkWidget *pack_row(GtkWidget *grid, int row, const char *key, GtkWidget *v)
+{
+    GtkWidget *l = gtk_label_new(key);
+    gtk_label_set_xalign(GTK_LABEL(l), 1);
+    gtk_style_context_add_class(gtk_widget_get_style_context(l), "dim-label");
+    gtk_grid_attach(GTK_GRID(grid), l, 0, row, 1, 1);
+    gtk_grid_attach(GTK_GRID(grid), v, 1, row, 2, 1);
+    return l;
+}
+
+/* true when folder is one of the files being packed or lies inside one: the archive would pack itself */
+static gboolean inside_sources(GFile *folder, GList *files)
+{
+    for (GList *l = files; l; l = l->next)
+        if (g_file_equal(folder, l->data) || g_file_has_prefix(folder, l->data))
+            return TRUE;
+    return FALSE;
+}
+
+/* Asks for the archive's name, format, folder, level and an optional zip password, then packs
+ * the files (which share one folder). Problems show in the dialog, which stays open: nothing
+ * typed is lost. Format, level and encryption are kept for the session, the password never. */
 static void compress_dialog(Win *w, GList *files)
 {
-    static int last_format;          /* the format picked last time, this session */
+    static int last_format, last_level = ARC_LEVEL_NORMAL, last_enc = ARC_ENC_AES256;
     GFile *folder = g_file_get_parent(files->data);
     char *initial = files->next ? g_file_get_basename(folder) : g_file_get_basename(files->data);
     if (!files->next && !is_dir(files->data, FALSE)) {          /* "notes.txt" -> "notes" */
@@ -1840,51 +1917,115 @@ static void compress_dialog(Win *w, GList *files)
         if (dot && dot != initial)
             initial[dot - initial] = 0;
     }
-    GtkWidget *d = gtk_dialog_new_with_buttons(_("Compress"), GTK_WINDOW(w->window), GTK_DIALOG_MODAL,
-                                               _("Cancel"), GTK_RESPONSE_CANCEL, _("Compress"), GTK_RESPONSE_OK, NULL);
+    Pack k = { 0 };
+    GtkWidget *d = k.dialog = gtk_dialog_new_with_buttons(_("Compress"), GTK_WINDOW(w->window), GTK_DIALOG_MODAL,
+                                                          _("Cancel"), GTK_RESPONSE_CANCEL, _("Compress"),
+                                                          GTK_RESPONSE_OK, NULL);
     gtk_dialog_set_default_response(GTK_DIALOG(d), GTK_RESPONSE_OK);
     GtkWidget *grid = gtk_grid_new();
     gtk_grid_set_row_spacing(GTK_GRID(grid), 8);
     gtk_grid_set_column_spacing(GTK_GRID(grid), 8);
     g_object_set(grid, "margin", 12, NULL);
     char *what = files->next ? g_strdup_printf(ngettext("%u item", "%u items", g_list_length(files)), g_list_length(files)) : g_file_get_basename(files->data);
-    char *head = g_strdup_printf(_("Pack “%s” into an archive in the same folder:"), what);
+    char *head = g_strdup_printf(_("Pack “%s” into an archive:"), what);
     GtkWidget *l = gtk_label_new(head);
     gtk_label_set_xalign(GTK_LABEL(l), 0);
-    gtk_grid_attach(GTK_GRID(grid), l, 0, 0, 2, 1);
-    GtkWidget *e = gtk_entry_new();
-    gtk_entry_set_text(GTK_ENTRY(e), initial);
-    gtk_entry_set_activates_default(GTK_ENTRY(e), TRUE);
-    gtk_entry_set_width_chars(GTK_ENTRY(e), 32);
-    gtk_widget_set_hexpand(e, TRUE);
-    gtk_grid_attach(GTK_GRID(grid), e, 0, 1, 1, 1);
-    GtkWidget *fmt = gtk_combo_box_text_new();
+    gtk_grid_attach(GTK_GRID(grid), l, 0, 0, 3, 1);
+    int row = 1;
+    k.name = gtk_entry_new();
+    gtk_entry_set_text(GTK_ENTRY(k.name), initial);
+    gtk_entry_set_activates_default(GTK_ENTRY(k.name), TRUE);
+    gtk_entry_set_width_chars(GTK_ENTRY(k.name), 32);
+    gtk_widget_set_hexpand(k.name, TRUE);
+    gtk_grid_attach(GTK_GRID(grid), k.name, 0, row, 2, 1);
+    k.fmt = gtk_combo_box_text_new();
     for (int i = 0; i < ARC_N_FORMATS; i++)
-        gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(fmt), ARC_FORMATS[i].ext);
-    gtk_combo_box_set_active(GTK_COMBO_BOX(fmt), last_format);
-    gtk_grid_attach(GTK_GRID(grid), fmt, 1, 1, 1, 1);
+        gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(k.fmt), ARC_FORMATS[i].ext);
+    gtk_combo_box_set_active(GTK_COMBO_BOX(k.fmt), last_format);
+    gtk_grid_attach(GTK_GRID(grid), k.fmt, 2, row++, 1, 1);
+    GtkWidget *where = gtk_file_chooser_button_new(_("Save in"), GTK_FILE_CHOOSER_ACTION_SELECT_FOLDER);
+    gtk_file_chooser_set_current_folder_file(GTK_FILE_CHOOSER(where), folder, NULL);
+    pack_row(grid, row++, _("Save in"), where);
+    k.level = gtk_combo_box_text_new();
+    gtk_widget_set_halign(k.level, GTK_ALIGN_START);
+    pack_row(grid, row++, _("Compression"), k.level);
+    char lid[2] = { (char) ('0' + last_level), 0 };
+    pack_fill_levels(&k);
+    gtk_combo_box_set_active_id(GTK_COMBO_BOX(k.level), lid);
+    if (gtk_combo_box_get_active(GTK_COMBO_BOX(k.level)) < 0)
+        gtk_combo_box_set_active_id(GTK_COMBO_BOX(k.level), "1");
+    GtkWidget *sep = gtk_separator_new(GTK_ORIENTATION_HORIZONTAL);
+    gtk_grid_attach(GTK_GRID(grid), sep, 0, row++, 3, 1);
+    k.pw = password_entry_new();
+    gtk_entry_set_activates_default(GTK_ENTRY(k.pw), TRUE);
+    gtk_widget_set_tooltip_text(k.pw, _("Leave it empty for an archive without a password. The contents are "
+                                        "locked; the names and sizes of the files inside stay visible."));
+    k.pw_rows = g_list_prepend(k.pw_rows, pack_row(grid, row++, _("Password"), k.pw));
+    k.pw2 = password_entry_new();
+    gtk_entry_set_activates_default(GTK_ENTRY(k.pw2), TRUE);
+    k.pw_rows = g_list_prepend(k.pw_rows, pack_row(grid, row++, _("Repeat"), k.pw2));
+    k.enc = gtk_combo_box_text_new();
+    gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(k.enc), "AES-256");      /* ArcEnc order */
+    gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(k.enc), "ZipCrypto");
+    gtk_combo_box_set_active(GTK_COMBO_BOX(k.enc), last_enc);
+    gtk_widget_set_halign(k.enc, GTK_ALIGN_START);
+    gtk_widget_set_tooltip_text(k.enc, _("AES-256 is the strong one. ZipCrypto is the old method that every "
+                                         "zip program opens, also those built into other systems."));
+    k.pw_rows = g_list_prepend(k.pw_rows, pack_row(grid, row++, _("Encryption"), k.enc));
+    k.pw_rows = g_list_prepend(k.pw_rows, k.pw);
+    k.pw_rows = g_list_prepend(k.pw_rows, k.pw2);
+    k.pw_rows = g_list_prepend(k.pw_rows, k.enc);
+    k.hint = gtk_label_new("");
+    gtk_label_set_xalign(GTK_LABEL(k.hint), 0);
+    gtk_label_set_line_wrap(GTK_LABEL(k.hint), TRUE);
+    gtk_label_set_max_width_chars(GTK_LABEL(k.hint), 50);
+    gtk_style_context_add_class(gtk_widget_get_style_context(k.hint), "dim-label");
+    gtk_grid_attach(GTK_GRID(grid), k.hint, 1, row++, 2, 1);
     gtk_container_add(GTK_CONTAINER(gtk_dialog_get_content_area(GTK_DIALOG(d))), grid);
+    g_signal_connect(k.name, "changed", G_CALLBACK(pack_changed), &k);
+    g_signal_connect(k.fmt, "changed", G_CALLBACK(pack_changed), &k);
+    g_signal_connect(k.pw, "changed", G_CALLBACK(pack_changed), &k);
+    g_signal_connect(k.pw2, "changed", G_CALLBACK(pack_changed), &k);
+    pack_check(&k);
     gtk_widget_show_all(d);
-    gtk_widget_grab_focus(e);
-    int r = gtk_dialog_run(GTK_DIALOG(d));
-    char *name = g_strstrip(g_strdup(gtk_entry_get_text(GTK_ENTRY(e))));
-    int f = gtk_combo_box_get_active(GTK_COMBO_BOX(fmt));
-    gtk_widget_destroy(d);
-    if (r == GTK_RESPONSE_OK && *name && !strchr(name, '/') && f >= 0) {
-        last_format = f;
-        char *full = g_strconcat(name, ARC_FORMATS[f].ext, NULL);
-        GFile *out = g_file_get_child(folder, full);
-        if (g_file_query_exists(out, NULL)) {
-            char *msg = g_strdup_printf(_("“%s” already exists. Pick another name."), full);
-            win_error(w, _("Couldn't compress"), msg);
-            g_free(msg);
+    gtk_widget_grab_focus(k.name);
+    while (gtk_dialog_run(GTK_DIALOG(d)) == GTK_RESPONSE_OK) {
+        char *name = g_strstrip(g_strdup(gtk_entry_get_text(GTK_ENTRY(k.name))));
+        int f = gtk_combo_box_get_active(GTK_COMBO_BOX(k.fmt));
+        GFile *to = gtk_file_chooser_get_file(GTK_FILE_CHOOSER(where));
+        char *full = g_strconcat(name, f >= 0 ? ARC_FORMATS[f].ext : "", NULL);
+        GFile *out = to && *name && !strchr(name, '/') && f >= 0 ? g_file_get_child(to, full) : NULL;
+        char *problem = NULL;
+        gboolean started = FALSE;
+        if (!out)
+            problem = g_strdup(_("The name can't be empty or contain “/”."));
+        else if (inside_sources(to, files))
+            problem = g_strdup(_("The archive can't be saved inside what it packs. Pick another folder."));
+        else if (g_file_query_exists(out, NULL))
+            problem = g_strdup_printf(_("“%s” already exists. Pick another name."), full);
+        if (problem) {
+            gtk_label_set_text(GTK_LABEL(k.hint), problem);
+            g_free(problem);
         } else {
-            job_compress(w, files, out, f);
+            last_format = f;
+            const char *lv = gtk_combo_box_get_active_id(GTK_COMBO_BOX(k.level));
+            last_level = lv ? atoi(lv) : ARC_LEVEL_NORMAL;
+            last_enc = MAX(0, gtk_combo_box_get_active(GTK_COMBO_BOX(k.enc)));
+            const char *pw = f == ARC_ZIP && arc_can_encrypt() ? gtk_entry_get_text(GTK_ENTRY(k.pw)) : NULL;
+            job_compress(w, files, out, f, last_level, pw, last_enc);     /* the job keeps its own copy */
+            started = TRUE;
         }
-        g_object_unref(out);
+        g_clear_object(&out);
+        g_clear_object(&to);
         g_free(full);
+        g_free(name);
+        if (started)
+            break;
     }
-    g_free(name);
+    gtk_entry_set_text(GTK_ENTRY(k.pw), "");       /* nothing typed stays behind in the widgets */
+    gtk_entry_set_text(GTK_ENTRY(k.pw2), "");
+    gtk_widget_destroy(d);
+    g_list_free(k.pw_rows);
     g_free(head);
     g_free(what);
     g_free(initial);

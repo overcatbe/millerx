@@ -4,7 +4,12 @@ A small, native file browser with **Miller columns**: every folder from `/` down
 where you are sits in its own column, and the selected file is previewed on the right.
 Like a mind map of your disk. Written in C with GTK 3 and GIO.
 
-> **New in 0.9.3.1:** in the **gallery**, **Esc** clears the picked files and the **status line**
+> **New in 0.9.4:** **zip with a password** (AES-256 or ZipCrypto) and Extract asks for it ·
+> Compress gets **Save in** and a **compression level** · Properties: **type the permission
+> number** (644, 755), also for several items, and **Everything inside…** a folder at once ·
+> the info panel shows the **owner** and the **number** next to rwx (thanks, brobr and SCerovec).
+>
+> **0.9.3.1:** in the **gallery**, **Esc** clears the picked files and the **status line**
 > counts them, as in the columns (thanks, random_guy).
 >
 > **0.9.3:** **Settings → Show hidden files** switches the open windows at once, not only
@@ -14,12 +19,6 @@ Like a mind map of your disk. Written in C with GTK 3 and GIO.
 > Trash window works on any desktop, also a bare IceWM (thanks, random_guy and kgha) · **Ctrl+B**
 > opens the bookmarks · **Show hidden files** (Ctrl+H) is in the ☰ menu too, and a hidden folder
 > you type or bookmark (~/.config) opens even with hidden files off.
->
-> **0.9.1:** **network places without GVfs**: sftp, smb and rsh as folders every
-> program can open · **Settings → Network**, a page per connection (thanks, SCerovec, for rsh) ·
-> remembered passwords in **one encrypted file** behind a master password, no keyring needed ·
-> **Connect to server…** works again · Windows and Java programs **ask before they run** · Put back
-> only from a trash that is yours.
 >
 > Older releases, and all the details: [CHANGELOG](CHANGELOG.md).
 
@@ -56,7 +55,9 @@ millerX carries his name.
   A folder can have its own order (date, size, type, reversed), shown by a bar on top of
   its column and a ⇅ next to its name.
 - **Archives**: right-click → Extract here (loose files get a folder of their own) / Extract
-  to… (pick a folder), or Compress… to zip, tar.gz, tar.xz, tar.zst or 7z. In the background,
+  to… (pick a folder), or Compress… to zip, tar.gz, tar.xz, tar.zst or 7z, saved where you
+  like, with a compression level. Zip files can have a password (AES-256 or ZipCrypto, at least
+  12 characters; the names inside stay visible), and Extract asks for one. In the background,
   with Cancel; hostile archives can't write outside the folder.
 - **Resizable columns**: drag a divider for long names, double-click for the default width.
 - **More windows**: Ctrl+N, Menu → New window, or middle-click a folder (a middle-click on a
@@ -119,9 +120,11 @@ millerX carries his name.
   switches it off. Or Settings → Tools → **Automount** (off by default): it mounts itself and opens
   in a new window.
 - **Type to jump**: type the first letters of a name; the same letter again goes to the next match.
-- **Properties** with editable permissions, free space and folder totals. Several items selected:
-  one window for all of them; a box with a dash means some have that permission, a click sets it
-  for all.
+- **Properties** with editable permissions (boxes, or the number typed: 644, 755), free space and
+  folder totals. Several items selected: one window for all of them; a box with a dash means some
+  have that permission, a click sets it for all. **Everything inside…** a folder: one number for
+  its files, one for its folders, links never followed. The info panel shows the owner and the
+  number too.
 - **Open as root** through polkit (`pkexec`): the password is asked by your polkit agent,
   millerX never sees it. A root window shows a red warning bar.
 - **Highlight colour** of your own, chosen live in the settings, for millerX or for every

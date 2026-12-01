@@ -6,6 +6,8 @@
 #include <sys/stat.h>
 #include <fcntl.h>
 #include <unistd.h>
+#include <dirent.h>
+#include <errno.h>
 
 char *file_path(GFile *f)
 {
@@ -266,4 +268,66 @@ GIcon *link_icon(GIcon *icon)
     g_object_unref(em);
     g_object_unref(mark);
     return out;
+}
+
+/* ---- walking a folder tree (permissions for everything inside) ----------------------------- */
+static void walk_dir(int dfd, const char *rel, dev_t dev, TreeFn fn, TreeFail fail, gpointer data,
+                     GCancellable *cancel)
+{
+    int lfd = dup(dfd);
+    DIR *d = lfd >= 0 ? fdopendir(lfd) : NULL;
+    if (!d) {
+        if (lfd >= 0)
+            close(lfd);
+        fail(rel, errno, data);
+        return;
+    }
+    struct dirent *de;
+    while ((de = readdir(d)) && !g_cancellable_is_cancelled(cancel)) {
+        if (!strcmp(de->d_name, ".") || !strcmp(de->d_name, ".."))
+            continue;
+        char *path = g_build_filename(rel, de->d_name, NULL);
+        struct stat st;
+        if (fstatat(dfd, de->d_name, &st, AT_SYMLINK_NOFOLLOW) != 0) {
+            fail(path, errno, data);
+        } else if (S_ISLNK(st.st_mode) || st.st_dev != dev) {
+            /* links are never followed, other disks mounted inside are never entered */
+        } else if (S_ISDIR(st.st_mode)) {
+            /* Going in needs r and x. A folder we can't go into yet is changed first (600 -> 755:
+             * then its contents can be done); any other after its contents (755 -> 600 would shut
+             * us out of them). Root goes in anyway. */
+            gboolean first = faccessat(dfd, de->d_name, R_OK | X_OK, AT_EACCESS) != 0;
+            if (first)
+                fn(dfd, de->d_name, path, &st, data);
+            int sub = openat(dfd, de->d_name, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+            if (sub < 0) {
+                fail(path, errno, data);
+            } else {
+                walk_dir(sub, path, dev, fn, fail, data, cancel);
+                close(sub);
+            }
+            if (!first)
+                fn(dfd, de->d_name, path, &st, data);
+        } else {
+            fn(dfd, de->d_name, path, &st, data);
+        }
+        g_free(path);
+    }
+    closedir(d);
+}
+
+void tree_walk(const char *root, TreeFn fn, TreeFail fail, gpointer data, GCancellable *cancel)
+{
+    int fd = open(root, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    struct stat st;
+    if (fd < 0 || fstat(fd, &st) != 0) {
+        fail(root, errno, data);
+        if (fd >= 0)
+            close(fd);
+        return;
+    }
+    char *base = g_path_get_basename(root);
+    walk_dir(fd, base, st.st_dev, fn, fail, data, cancel);
+    g_free(base);
+    close(fd);
 }

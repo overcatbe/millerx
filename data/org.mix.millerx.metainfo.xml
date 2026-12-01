@@ -66,6 +66,11 @@
   </keywords>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.9.4" date="2026-12-01">
+      <description>
+        <p>Zip archives with a password, Save in and a compression level when packing, the permission number typed in Properties, also for everything inside a folder, and the owner in the info panel.</p>
+      </description>
+    </release>
     <release version="0.9.3.1" date="2026-11-30">
       <description>
         <p>Esc in the gallery clears the picked files, and the status line counts them.</p>

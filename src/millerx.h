@@ -10,6 +10,7 @@
 #define MILLERX_H
 
 #include <gtk/gtk.h>
+#include <sys/stat.h>
 
 /* translations: _() for a text, N_() where it is only listed (translated where it is shown),
  * ngettext() for "1 item" / "3 items". Without them (no msgfmt at build time) English only. */
@@ -334,23 +335,44 @@ char *blender_thumbnailer(void);   /* PATH, /opt/blender, newest /opt/blender-*;
 void preview_show_disk(Preview *p, const char *name, GIcon *icon, GFile *root, const char *where,
                        const char *device, const char *fs, const char *note);
 
+/* Everything inside root, root itself not: fn for each item (a folder after what is in it, or
+ * before when it can't be entered as it is),
+ * fail for what can't be read or entered. Never follows a link, never enters another disk mounted
+ * inside. path: "root's name/sub/item", for messages. Runs on any thread. */
+typedef void (*TreeFn)(int dfd, const char *name, const char *path, const struct stat *st, gpointer data);
+typedef void (*TreeFail)(const char *path, int err, gpointer data);
+void tree_walk(const char *root, TreeFn fn, TreeFail fail, gpointer data, GCancellable *cancel);
+
 /* ---- jobs (job.c) ------------------------------------------------------------ */
 typedef struct Job Job;
 Job *job_run(Win *w, gboolean move, GList *sources, GFile *dest);
 Job *job_extract(Win *w, GList *archives, GFile *to);   /* to NULL: next to each */
-Job *job_compress(Win *w, GList *sources, GFile *out, int format);
+/* password: NULL = none (zip only; the job keeps its own copy and wipes it) */
+Job *job_compress(Win *w, GList *sources, GFile *out, int format, int level, const char *password, int enc);
+/* the permissions of everything inside folder: files to file_mode, folders to dir_mode (-1: left
+ * as they are); count: how many items, for the bar */
+Job *job_chmod(Win *w, GFile *folder, int file_mode, int dir_mode, guint64 count);
 void job_cancel(Job *j);
 
 /* archive.c: packing and unpacking with libarchive (worker thread) */
 typedef struct { const char *name, *ext; } ArcFormat;
 extern const ArcFormat ARC_FORMATS[];
 extern const int ARC_N_FORMATS;
+#define ARC_ZIP 0                /* indexes into ARC_FORMATS */
+#define ARC_7Z 4
+/* how hard to pack; NONE (stored) only for zip and 7z; NORMAL = each format's own default */
+typedef enum { ARC_LEVEL_NONE, ARC_LEVEL_FAST, ARC_LEVEL_NORMAL, ARC_LEVEL_BEST } ArcLevel;
+typedef enum { ARC_ENC_AES256, ARC_ENC_ZIPCRYPTO } ArcEnc;
+#define ARC_MIN_PASSWORD 12      /* characters, below it Compress stays off */
 typedef void (*ArcProgress)(gpointer data, const char *name, double frac);
+/* asked when an entry needs a password; again: the last one was wrong. NULL = give up */
+typedef const char *(*ArcPassword)(gpointer data, gboolean again);
 char *arc_stem(const char *name);
+gboolean arc_can_encrypt(void);  /* libarchive built with crypto */
 gboolean arc_extract(const char *archive, const char *dir, GCancellable *cancel, ArcProgress cb,
-                     gpointer data, GError **err);
-gboolean arc_create(const char *out, int format, char **paths, const char *base, GCancellable *cancel,
-                    ArcProgress cb, gpointer data, GError **err);
+                     ArcPassword ask, gpointer data, GError **err);
+gboolean arc_create(const char *out, int format, int level, const char *password, int enc, char **paths,
+                    const char *base, GCancellable *cancel, ArcProgress cb, gpointer data, GError **err);
 
 /* ---- places (places.c) -------------------------------------------------------- */
 void places_fill_bookmarks(Win *w);
@@ -493,6 +515,9 @@ void thumbcache_auto_clean(void);
 /* ---- dialogs (dialogs.c) ------------------------------------------------------- */
 typedef enum { CH_CANCEL, CH_SKIP, CH_BOTH, CH_REPLACE } Choice;
 Choice dialog_conflict(Win *w, GFile *src, GFile *dst, gboolean merge, gboolean *for_all);
+char *dialog_password(Win *w, const char *archive, gboolean again);   /* NULL = cancelled */
+void password_free(char *pw);                                           /* wiped, then freed */
+GtkWidget *password_entry_new(void);                                    /* hidden, with an eye to peek */
 void dialog_properties(Win *w, GFile *f);
 void dialog_properties_multi(Win *w, GList *files);   /* several items: one window for all */
 void compare_files(Win *w, GFile *a, GFile *b);        /* the compare program, or diff -u in a window */

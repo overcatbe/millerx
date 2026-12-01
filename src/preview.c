@@ -1743,7 +1743,9 @@ void preview_show_file(Preview *p, GFile *f)
     preview_clear(p);
     p->current = g_object_ref(f);
     GError *err = NULL;
-    GFileInfo *info = mx_query_info(f, ATTRS, G_FILE_QUERY_INFO_NONE, NULL, &err);   /* the gate */
+    /* the gate; the owner only here, so the columns never look names up */
+    GFileInfo *info = mx_query_info(f, ATTRS ",unix::uid,unix::gid,owner::user,owner::group", G_FILE_QUERY_INFO_NONE,
+                                    NULL, &err);
     if (!info) {
         gtk_label_set_text(GTK_LABEL(p->title), err->message);
         g_error_free(err);
@@ -1785,7 +1787,22 @@ void preview_show_file(Preview *p, GFile *f)
         if (mode & S_ISGID) s[6] = (mode & S_IXGRP) ? 's' : 'S';
         if (mode & S_ISVTX) s[9] = (mode & S_IXOTH) ? 't' : 'T';
         s[10] = 0;
-        row(p, r++, _("Permissions"), s);
+        /* the chmod number too: 755, and 4755/2755/1777 only when setuid, setgid or sticky is on */
+        guint32 bits = mode & 07777;
+        char *both = g_strdup_printf(bits > 0777 ? "%s  %04o" : "%s  %03o", s, bits);
+        row(p, r++, _("Permissions"), both);
+        g_free(both);
+    }
+    if (g_file_info_has_attribute(info, "unix::uid")) {   /* as Properties shows it; a number when there's no name (NFS) */
+        const char *ou = g_file_info_get_attribute_string(info, "owner::user");
+        const char *og = g_file_info_get_attribute_string(info, "owner::group");
+        char *uid = g_strdup_printf("%u", g_file_info_get_attribute_uint32(info, "unix::uid"));
+        char *gid = g_strdup_printf("%u", g_file_info_get_attribute_uint32(info, "unix::gid"));
+        char *owner = g_strdup_printf("%s : %s", ou ? ou : uid, og ? og : gid);
+        row(p, r++, _("Owner"), owner);
+        g_free(owner);
+        g_free(gid);
+        g_free(uid);
     }
     char *path = g_file_get_path(f);
     char *orig = NULL, *when = NULL;

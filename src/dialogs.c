@@ -3,6 +3,7 @@
 /* Conflict question, properties, settings, about. */
 #include "millerx.h"
 #include <errno.h>
+#include <stdlib.h>
 #include <string.h>
 #include <sys/wait.h>
 #include <sys/stat.h>
@@ -27,7 +28,7 @@ Choice dialog_conflict(Win *w, GFile *src, GFile *dst, gboolean merge, gboolean 
     gtk_dialog_add_button(GTK_DIALOG(d), _("Cancel"), 1);
     gtk_dialog_add_button(GTK_DIALOG(d), _("Skip"), 2);
     gtk_dialog_add_button(GTK_DIALOG(d), _("Keep both"), 3);
-    gtk_dialog_add_button(GTK_DIALOG(d), merge ? "Merge" : "Replace", 4);
+    gtk_dialog_add_button(GTK_DIALOG(d), merge ? _("Merge") : _("Replace"), 4);
     gtk_dialog_set_default_response(GTK_DIALOG(d), 2);
     int r = gtk_dialog_run(GTK_DIALOG(d));
     *for_all = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(allc));
@@ -41,6 +42,63 @@ Choice dialog_conflict(Win *w, GFile *src, GFile *dst, gboolean merge, gboolean 
     case 4: return CH_REPLACE;
     default: return CH_CANCEL;
     }
+}
+
+/* ---- archive passwords ------------------------------------------------------------------ */
+void password_free(char *pw)
+{
+    if (pw) {
+        explicit_bzero(pw, strlen(pw));
+        g_free(pw);
+    }
+}
+
+static void peek_toggled(GtkEntry *e, GtkEntryIconPosition pos, GdkEvent *ev, gpointer d)
+{
+    (void) pos; (void) ev; (void) d;
+    gboolean show = !gtk_entry_get_visibility(e);
+    gtk_entry_set_visibility(e, show);
+    gtk_entry_set_icon_from_icon_name(e, GTK_ENTRY_ICON_SECONDARY,
+                                      show ? "view-conceal-symbolic" : "view-reveal-symbolic");
+}
+
+/* a hidden text field with an eye at the end that shows what was typed */
+GtkWidget *password_entry_new(void)
+{
+    GtkWidget *e = gtk_entry_new();
+    gtk_entry_set_visibility(GTK_ENTRY(e), FALSE);
+    gtk_entry_set_input_purpose(GTK_ENTRY(e), GTK_INPUT_PURPOSE_PASSWORD);
+    gtk_entry_set_icon_from_icon_name(GTK_ENTRY(e), GTK_ENTRY_ICON_SECONDARY, "view-reveal-symbolic");
+    gtk_entry_set_icon_tooltip_text(GTK_ENTRY(e), GTK_ENTRY_ICON_SECONDARY, _("Show the password"));
+    g_signal_connect(e, "icon-press", G_CALLBACK(peek_toggled), NULL);
+    return e;
+}
+
+/* An encrypted zip: its password, or NULL on Cancel. again: the last one didn't fit. Nothing is
+ * kept: the field is emptied before the window goes. */
+char *dialog_password(Win *w, const char *archive, gboolean again)
+{
+    GtkWidget *d = gtk_message_dialog_new(GTK_WINDOW(w->window), GTK_DIALOG_MODAL,
+                                          again ? GTK_MESSAGE_WARNING : GTK_MESSAGE_QUESTION, GTK_BUTTONS_NONE,
+                                          _("“%s” is encrypted"), archive);
+    gtk_message_dialog_format_secondary_text(GTK_MESSAGE_DIALOG(d), "%s",
+        again ? _("That password is wrong. Try again:") : _("Enter its password:"));
+    GtkWidget *e = password_entry_new();
+    gtk_entry_set_activates_default(GTK_ENTRY(e), TRUE);
+    gtk_box_pack_start(GTK_BOX(gtk_message_dialog_get_message_area(GTK_MESSAGE_DIALOG(d))), e, FALSE, FALSE, 0);
+    gtk_widget_show(e);
+    gtk_dialog_add_button(GTK_DIALOG(d), _("Cancel"), GTK_RESPONSE_CANCEL);
+    gtk_dialog_add_button(GTK_DIALOG(d), _("Extract"), GTK_RESPONSE_OK);
+    gtk_dialog_set_default_response(GTK_DIALOG(d), GTK_RESPONSE_OK);
+    gtk_widget_grab_focus(e);
+    int r = gtk_dialog_run(GTK_DIALOG(d));
+    const char *t = gtk_entry_get_text(GTK_ENTRY(e));
+    char *pw = r == GTK_RESPONSE_OK && *t ? g_strdup(t) : NULL;
+    gtk_entry_set_text(GTK_ENTRY(e), "");
+    gtk_widget_destroy(d);
+    if (r == GTK_RESPONSE_OK && !pw)       /* Extract with an empty field: a wrong password, ask again */
+        return dialog_password(w, archive, TRUE);
+    return pw;
 }
 
 /* ---- properties ------------------------------------------------------------------------- */
@@ -165,7 +223,8 @@ typedef struct {
     Win *w;
     char *path;
     gboolean mine, isdir;
-    GtkWidget *octal;
+    GtkWidget *octal;        /* the number, typed in: 644, 4755 */
+    GtkWidget *letters;      /* rwxr-xr-x, and "not yours" */
     GtkWidget *boxes[9];
 } Perm;
 
@@ -176,6 +235,9 @@ static void perm_free(Perm *p)
     g_free(p);
 }
 
+static void octal_changed(GtkEditable *e, Perm *p);
+
+/* the number, the letters and the boxes as the file really is now */
 static void show_octal(Perm *p, mode_t m)
 {
     char s[11];
@@ -183,11 +245,68 @@ static void show_octal(Perm *p, mode_t m)
     s[0] = p->isdir ? 'd' : '-';
     for (int i = 0; i < 9; i++)
         s[i + 1] = m & (1 << (8 - i)) ? rwx[i] : '-';
+    if (m & S_ISUID) s[3] = (m & S_IXUSR) ? 's' : 'S';
+    if (m & S_ISGID) s[6] = (m & S_IXGRP) ? 's' : 'S';
+    if (m & S_ISVTX) s[9] = (m & S_IXOTH) ? 't' : 'T';
     s[10] = 0;
-    char *t = g_strdup_printf("%s   %04o%s", s, (unsigned) (m & 07777), p->mine ? "" : _("   (not yours, read only)"));
-    gtk_label_set_text(GTK_LABEL(p->octal), t);
+    char *t = g_strdup_printf("%s%s", s, p->mine ? "" : _("   (not yours, read only)"));
+    gtk_label_set_text(GTK_LABEL(p->letters), t);
     g_free(t);
+    unsigned bits = m & 07777;
+    char *num = g_strdup_printf(bits > 0777 ? "%04o" : "%03o", bits);
+    g_signal_handlers_block_by_func(p->octal, octal_changed, p);
+    gtk_entry_set_text(GTK_ENTRY(p->octal), num);
+    g_signal_handlers_unblock_by_func(p->octal, octal_changed, p);
+    gtk_style_context_remove_class(gtk_widget_get_style_context(p->octal), "error");
+    g_free(num);
+    for (int i = 0; i < 9; i++) {
+        if (!p->boxes[i])
+            continue;
+        g_signal_handlers_block_matched(p->boxes[i], G_SIGNAL_MATCH_DATA, 0, 0, NULL, NULL, p);
+        gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(p->boxes[i]), m & (1 << (8 - i)));
+        g_signal_handlers_unblock_matched(p->boxes[i], G_SIGNAL_MATCH_DATA, 0, 0, NULL, NULL, p);
+    }
 }
+
+/* typing: red while it isn't a number chmod knows (3 or 4 digits 0-7); nothing changes yet */
+static void octal_changed(GtkEditable *e, Perm *p)
+{
+    (void) p;
+    const char *t = gtk_entry_get_text(GTK_ENTRY(e));
+    size_t n = strlen(t);
+    gboolean ok = (n == 3 || n == 4) && strspn(t, "01234567") == n;
+    GtkStyleContext *sc = gtk_widget_get_style_context(GTK_WIDGET(e));
+    if (ok)
+        gtk_style_context_remove_class(sc, "error");
+    else
+        gtk_style_context_add_class(sc, "error");
+}
+
+/* Enter, or closing the window: a valid number is applied; anything else goes back to the file's.
+ * Not on focus-out: that also comes when one only switches windows, halfway through "4755". */
+static void octal_apply(Perm *p)
+{
+    struct stat st;
+    if (stat(p->path, &st) != 0)
+        return;
+    const char *t = gtk_entry_get_text(GTK_ENTRY(p->octal));
+    size_t n = strlen(t);
+    if ((n == 3 || n == 4) && strspn(t, "01234567") == n) {
+        mode_t m = (mode_t) strtoul(t, NULL, 8);
+        if ((st.st_mode & 07777) != m && chmod(p->path, m) != 0)
+            win_error(p->w, _("Couldn't change permissions"), g_strerror(errno));
+        stat(p->path, &st);
+    }
+    show_octal(p, st.st_mode);
+}
+
+static void octal_activate(GtkEntry *e, Perm *p)
+{
+    (void) e;
+    octal_apply(p);
+}
+
+
 
 static void perm_toggled(GtkToggleButton *cb, Perm *p)
 {
@@ -207,15 +326,235 @@ static void perm_toggled(GtkToggleButton *cb, Perm *p)
         show_octal(p, st.st_mode);
 }
 
+/* ---- the permissions of everything inside a folder ------------------------------------- */
+typedef struct {
+    int refs;                 /* the dialog and the count thread */
+    GtkWidget *d, *fon, *fnum, *flet, *don, *dnum, *dlet, *count;
+    guint64 items;
+    gboolean counted;
+} Tree;
+
+typedef struct {
+    guint64 files, dirs, items;
+} Counts;
+
+static void tree_unref(Tree *t)
+{
+    if (--t->refs == 0)
+        g_free(t);
+}
+
+/* "644", "4755": a number chmod knows */
+static gboolean parse_octal(const char *t, int *m)
+{
+    size_t n = strlen(t);
+    if ((n != 3 && n != 4) || strspn(t, "01234567") != n)
+        return FALSE;
+    *m = (int) strtoul(t, NULL, 8);
+    return TRUE;
+}
+
+static void mode_letters(int m, char type, char s[11])
+{
+    const char *rwx = "rwxrwxrwx";
+    s[0] = type;
+    for (int i = 0; i < 9; i++)
+        s[i + 1] = m & (1 << (8 - i)) ? rwx[i] : '-';
+    if (m & S_ISUID) s[3] = (m & S_IXUSR) ? 's' : 'S';
+    if (m & S_ISGID) s[6] = (m & S_IXGRP) ? 's' : 'S';
+    if (m & S_ISVTX) s[9] = (m & S_IXOTH) ? 't' : 'T';
+    s[10] = 0;
+}
+
+/* each row's letters, red where the number is wrong; Change only when counted, one row on, all good */
+static void tree_check(GtkWidget *wd, Tree *t)
+{
+    (void) wd;
+    GtkWidget *on[] = { t->fon, t->don }, *num[] = { t->fnum, t->dnum }, *let[] = { t->flet, t->dlet };
+    gboolean ok = t->counted, any = FALSE;
+    for (int i = 0; i < 2; i++) {
+        gboolean active = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(on[i]));
+        int m;
+        gboolean valid = parse_octal(gtk_entry_get_text(GTK_ENTRY(num[i])), &m);
+        char s[11] = "";
+        if (valid)
+            mode_letters(m, i ? 'd' : '-', s);
+        gtk_label_set_text(GTK_LABEL(let[i]), s);
+        gtk_widget_set_sensitive(num[i], active);
+        GtkStyleContext *sc = gtk_widget_get_style_context(num[i]);
+        if (valid || !active)
+            gtk_style_context_remove_class(sc, "error");
+        else
+            gtk_style_context_add_class(sc, "error");
+        if (active) {
+            any = TRUE;
+            ok &= valid;
+        }
+    }
+    gtk_dialog_set_response_sensitive(GTK_DIALOG(t->d), GTK_RESPONSE_OK, ok && any);
+}
+
+static void count_one(int dfd, const char *name, const char *path, const struct stat *st, gpointer data)
+{
+    (void) dfd; (void) name; (void) path;
+    Counts *c = data;
+    c->items++;
+    if (S_ISDIR(st->st_mode))
+        c->dirs++;
+    else if (S_ISREG(st->st_mode))
+        c->files++;
+}
+
+static void count_fail(const char *path, int err, gpointer data)
+{
+    (void) path; (void) err; (void) data;
+}
+
+static void tree_count_thread(GTask *task, gpointer src, gpointer data, GCancellable *cancel)
+{
+    (void) src;
+    Counts *c = g_new0(Counts, 1);
+    tree_walk(data, count_one, count_fail, c, cancel);
+    g_task_return_pointer(task, c, g_free);
+}
+
+static void tree_counted(GObject *src, GAsyncResult *res, gpointer data)
+{
+    (void) src;
+    Tree *t = data;
+    Counts *c = g_task_propagate_pointer(G_TASK(res), NULL);
+    if (c && t->refs > 1) {                   /* the dialog is still open */
+        t->items = c->items;
+        t->counted = TRUE;
+        char *nf = g_strdup_printf("%'" G_GUINT64_FORMAT, c->files), *nd = g_strdup_printf("%'" G_GUINT64_FORMAT, c->dirs);
+        char *txt = g_strdup_printf(_("Inside: %s files and %s folders."), nf, nd);
+        gtk_label_set_text(GTK_LABEL(t->count), txt);
+        g_free(txt);
+        g_free(nd);
+        g_free(nf);
+        tree_check(NULL, t);
+    }
+    g_free(c);
+    tree_unref(t);
+}
+
+static GtkWidget *tree_row(GtkWidget *grid, int row, const char *what, int mode, GtkWidget **on, GtkWidget **num,
+                           GtkWidget **let)
+{
+    *on = gtk_check_button_new_with_label(what);
+    gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(*on), TRUE);
+    *num = gtk_entry_new();
+    gtk_entry_set_width_chars(GTK_ENTRY(*num), 5);
+    gtk_entry_set_max_length(GTK_ENTRY(*num), 4);
+    gtk_entry_set_input_purpose(GTK_ENTRY(*num), GTK_INPUT_PURPOSE_DIGITS);
+    char *t = g_strdup_printf(mode > 0777 ? "%04o" : "%03o", (unsigned) mode);
+    gtk_entry_set_text(GTK_ENTRY(*num), t);
+    g_free(t);
+    *let = gtk_label_new(NULL);
+    gtk_label_set_xalign(GTK_LABEL(*let), 0);
+    gtk_grid_attach(GTK_GRID(grid), *on, 0, row, 1, 1);
+    gtk_grid_attach(GTK_GRID(grid), *num, 1, row, 1, 1);
+    gtk_grid_attach(GTK_GRID(grid), *let, 2, row, 1, 1);
+    return *on;
+}
+
+/* Asks for the numbers for files and folders inside path (counted meanwhile), then runs the job.
+ * The folder itself is not touched: that is what the boxes above are for. */
+static void tree_dialog(Win *w, GtkWindow *parent, const char *path, mode_t mode)
+{
+    Tree *t = g_new0(Tree, 1);
+    t->refs = 2;
+    char *name = g_path_get_basename(path);
+    char *title = g_strdup_printf(_("Permissions inside “%s”"), name);
+    GtkWidget *d = t->d = gtk_dialog_new_with_buttons(title, parent, GTK_DIALOG_MODAL, _("Cancel"), GTK_RESPONSE_CANCEL,
+                                                      _("Change"), GTK_RESPONSE_OK, NULL);
+    gtk_dialog_set_default_response(GTK_DIALOG(d), GTK_RESPONSE_CANCEL);
+    GtkWidget *grid = gtk_grid_new();
+    gtk_grid_set_row_spacing(GTK_GRID(grid), 8);
+    gtk_grid_set_column_spacing(GTK_GRID(grid), 10);
+    g_object_set(grid, "margin", 12, NULL);
+    /* folders as the folder is; files the same without x (a folder needs x to be entered, a file
+     * usually shouldn't have it) and without setuid, setgid, sticky */
+    tree_row(grid, 0, _("Files"), mode & 0666, &t->fon, &t->fnum, &t->flet);
+    tree_row(grid, 1, _("Folders"), mode & 07777, &t->don, &t->dnum, &t->dlet);
+    t->count = gtk_label_new(_("Counting…"));
+    gtk_label_set_xalign(GTK_LABEL(t->count), 0);
+    gtk_grid_attach(GTK_GRID(grid), t->count, 0, 2, 3, 1);
+    int row = 3;
+    if (getuid() == 0) {
+        GtkWidget *warn = gtk_label_new(_("You are root: files of other users and of the system change too."));
+        gtk_label_set_xalign(GTK_LABEL(warn), 0);
+        gtk_label_set_line_wrap(GTK_LABEL(warn), TRUE);
+        gtk_label_set_max_width_chars(GTK_LABEL(warn), 50);
+        gtk_grid_attach(GTK_GRID(grid), warn, 0, row++, 3, 1);
+    }
+    GtkWidget *note = gtk_label_new(_("Links are not followed, and other disks mounted inside are left alone. "
+                                      "What isn't yours is listed at the end."));
+    gtk_label_set_xalign(GTK_LABEL(note), 0);
+    gtk_label_set_line_wrap(GTK_LABEL(note), TRUE);
+    gtk_label_set_max_width_chars(GTK_LABEL(note), 50);
+    gtk_style_context_add_class(gtk_widget_get_style_context(note), "dim-label");
+    gtk_grid_attach(GTK_GRID(grid), note, 0, row++, 3, 1);
+    gtk_container_add(GTK_CONTAINER(gtk_dialog_get_content_area(GTK_DIALOG(d))), grid);
+    GtkWidget *ws[] = { t->fon, t->don, t->fnum, t->dnum };
+    for (int i = 0; i < 4; i++)
+        g_signal_connect(ws[i], i < 2 ? "toggled" : "changed", G_CALLBACK(tree_check), t);
+    tree_check(NULL, t);
+    GCancellable *stop = g_cancellable_new();
+    GTask *task = g_task_new(NULL, stop, tree_counted, t);
+    g_task_set_task_data(task, g_strdup(path), g_free);
+    g_task_run_in_thread(task, tree_count_thread);
+    g_object_unref(task);
+    gtk_widget_show_all(d);
+    int r = gtk_dialog_run(GTK_DIALOG(d));
+    int fm = -1, dm = -1;
+    if (gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(t->fon)))
+        parse_octal(gtk_entry_get_text(GTK_ENTRY(t->fnum)), &fm);
+    if (gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(t->don)))
+        parse_octal(gtk_entry_get_text(GTK_ENTRY(t->dnum)), &dm);
+    guint64 items = t->items;
+    g_cancellable_cancel(stop);              /* a count still running stops */
+    gtk_widget_destroy(d);
+    tree_unref(t);                           /* the dialog's part; the count's when it returns */
+    g_object_unref(stop);
+    if (r == GTK_RESPONSE_OK && (fm >= 0 || dm >= 0)) {
+        if (w->dead) {
+            win_error(w, _("Couldn't change permissions"), _("The millerX window is closed."));
+        } else {
+            GFile *f = g_file_new_for_path(path);
+            job_chmod(w, f, fm, dm, items);
+            g_object_unref(f);
+        }
+    }
+    g_free(title);
+    g_free(name);
+}
+
+static void tree_clicked(GtkButton *b, Perm *p)
+{
+    struct stat st;
+    if (stat(p->path, &st) == 0)
+        tree_dialog(p->w, GTK_WINDOW(gtk_widget_get_toplevel(GTK_WIDGET(b))), p->path, st.st_mode);
+}
+
 static void unref_notify(gpointer data, GClosure *cl)
 {
     (void) cl;
     g_object_unref(data);
 }
 
+typedef struct MultiPerm MultiPerm;
+static void multi_octal_apply(MultiPerm *m);
+
 static void on_props_response(GtkDialog *d, int r, GCancellable *stop)
 {
     (void) r;
+    Perm *p = g_object_get_data(G_OBJECT(d), "perm");   /* a number typed but not yet applied */
+    if (p && p->mine)
+        octal_apply(p);
+    MultiPerm *m = g_object_get_data(G_OBJECT(d), "multi");
+    if (m)
+        multi_octal_apply(m);
     g_cancellable_cancel(stop);
     gtk_widget_destroy(GTK_WIDGET(d));
 }
@@ -264,12 +603,12 @@ void dialog_properties(Win *w, GFile *f)
     const char *ct = g_file_info_get_content_type(info);
     char *desc = ct ? g_content_type_get_description(ct) : g_strdup("?");
     char *type = ct ? g_strdup_printf("%s  (%s)", desc, ct) : g_strdup(desc);
-    prow(&r, "Type", type, NULL);
+    prow(&r, _("Type"), type, NULL);
     g_free(type);
     g_free(desc);
     GFile *parent = g_file_get_parent(f);
     char *loc = parent ? file_path(parent) : g_strdup("/");
-    prow(&r, "Location", loc, NULL);
+    prow(&r, _("Location"), loc, NULL);
     g_free(loc);
     g_clear_object(&parent);
     if (linfo && g_file_info_get_is_symlink(linfo)) {
@@ -304,17 +643,17 @@ void dialog_properties(Win *w, GFile *f)
         }
     } else {
         char *s = format_size_full(g_file_info_get_size(info));
-        prow(&r, "Size", s, NULL);
+        prow(&r, _("Size"), s, NULL);
         g_free(s);
     }
-    const char *tkeys[][2] = { { "time::modified", "Modified" }, { "time::access", "Accessed" },
-                               { "time::created", "Created" } };
+    const char *tkeys[][2] = { { "time::modified", N_("Modified") }, { "time::access", N_("Accessed") },
+                               { "time::created", N_("Created") } };
     for (int i = 0; i < 3; i++)
         if (g_file_info_has_attribute(info, tkeys[i][0])) {
             GDateTime *dt = g_date_time_new_from_unix_local(
                 (gint64) g_file_info_get_attribute_uint64(info, tkeys[i][0]));
             char *s = g_date_time_format(dt, "%Y-%m-%d %H:%M:%S");
-            prow(&r, tkeys[i][1], s, NULL);
+            prow(&r, _(tkeys[i][1]), s, NULL);
             g_free(s);
             g_date_time_unref(dt);
         }
@@ -323,7 +662,7 @@ void dialog_properties(Win *w, GFile *f)
     char *uid = g_strdup_printf("%u", g_file_info_get_attribute_uint32(info, "unix::uid"));
     char *gid = g_strdup_printf("%u", g_file_info_get_attribute_uint32(info, "unix::gid"));
     char *owner = g_strdup_printf("%s : %s", ou ? ou : uid, og ? og : gid);
-    prow(&r, "Owner", owner, NULL);
+    prow(&r, _("Owner"), owner, NULL);
     g_free(owner);
     g_free(uid);
     g_free(gid);
@@ -339,8 +678,8 @@ void dialog_properties(Win *w, GFile *f)
         GtkWidget *perm = gtk_grid_new();
         gtk_grid_set_column_spacing(GTK_GRID(perm), 10);
         gtk_grid_set_row_spacing(GTK_GRID(perm), 2);
-        const char *heads[] = { "Read", "Write", isdir ? "Enter" : "Exec" };
-        const char *who[] = { "Owner", "Group", "Others" };
+        const char *heads[] = { _("Read"), _("Write"), isdir ? _("Enter") : _("Exec") };
+        const char *who[] = { _("Owner"), _("Group"), _("Others") };
         for (int c = 0; c < 3; c++)
             gtk_grid_attach(GTK_GRID(perm), gtk_label_new(heads[c]), c + 1, 0, 1, 1);
         for (int rr = 0; rr < 3; rr++) {
@@ -351,6 +690,7 @@ void dialog_properties(Win *w, GFile *f)
                 int bit = 1 << (8 - (rr * 3 + c));
                 GtkWidget *cb = gtk_check_button_new();
                 gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(cb), mode & bit);
+                p->boxes[rr * 3 + c] = cb;
                 gtk_widget_set_sensitive(cb, p->mine);
                 gtk_widget_set_halign(cb, GTK_ALIGN_CENTER);
                 g_object_set_data(G_OBJECT(cb), "bit", GINT_TO_POINTER(bit));
@@ -358,13 +698,32 @@ void dialog_properties(Win *w, GFile *f)
                 gtk_grid_attach(GTK_GRID(perm), cb, c + 1, rr + 1, 1, 1);
             }
         }
-        p->octal = gtk_label_new(NULL);
-        gtk_label_set_xalign(GTK_LABEL(p->octal), 0);
+        p->octal = gtk_entry_new();
+        gtk_entry_set_width_chars(GTK_ENTRY(p->octal), 5);
+        gtk_entry_set_max_length(GTK_ENTRY(p->octal), 4);
+        gtk_entry_set_input_purpose(GTK_ENTRY(p->octal), GTK_INPUT_PURPOSE_DIGITS);
+        gtk_widget_set_sensitive(p->octal, p->mine);
+        gtk_widget_set_tooltip_text(p->octal, _("Type the number as for chmod (644, 755, 4755) and press Enter. "
+                                                "The boxes follow, and so does the number when you click a box."));
+        p->letters = gtk_label_new(NULL);
+        gtk_label_set_xalign(GTK_LABEL(p->letters), 0);
         show_octal(p, mode);
+        g_signal_connect(p->octal, "changed", G_CALLBACK(octal_changed), p);
+        g_signal_connect(p->octal, "activate", G_CALLBACK(octal_activate), p);
+        GtkWidget *line = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
+        gtk_box_pack_start(GTK_BOX(line), p->octal, FALSE, FALSE, 0);
+        gtk_box_pack_start(GTK_BOX(line), p->letters, FALSE, FALSE, 0);
         GtkWidget *box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 4);
         gtk_box_pack_start(GTK_BOX(box), perm, FALSE, FALSE, 0);
-        gtk_box_pack_start(GTK_BOX(box), p->octal, FALSE, FALSE, 0);
-        prow(&r, "Permissions", NULL, box);
+        gtk_box_pack_start(GTK_BOX(box), line, FALSE, FALSE, 0);
+        if (isdir) {
+            GtkWidget *inside = gtk_button_new_with_label(_("Everything inside…"));
+            gtk_widget_set_halign(inside, GTK_ALIGN_START);
+            gtk_widget_set_tooltip_text(inside, _("Set the permissions of all files and folders in this folder"));
+            g_signal_connect(inside, "clicked", G_CALLBACK(tree_clicked), p);
+            gtk_box_pack_start(GTK_BOX(box), inside, FALSE, FALSE, 0);
+        }
+        prow(&r, _("Permissions"), NULL, box);
         g_object_set_data_full(G_OBJECT(d), "perm", p, (GDestroyNotify) perm_free);
     }
     g_free(path);
@@ -531,11 +890,14 @@ void compare_files(Win *w, GFile *fa, GFile *fb)
 }
 
 /* ---- properties of several items: one window for all of them ---------------------------------- */
-typedef struct {
+struct MultiPerm {
     Win *w;
     GPtrArray *paths;       /* the selected items */
+    gboolean mine;          /* all of them ours: they can be changed */
     GtkWidget *boxes[9];
-} MultiPerm;
+    GtkWidget *octal;       /* the number when all have the same, empty when mixed; typed: for all */
+    GtkWidget *letters;
+};
 
 static void multi_free(MultiPerm *m)
 {
@@ -560,6 +922,65 @@ static void multi_show(MultiPerm *m)
         gtk_toggle_button_set_active(cb, on && !off);
         g_signal_handlers_unblock_matched(cb, G_SIGNAL_MATCH_DATA, 0, 0, NULL, NULL, m);
     }
+    int common = -1;                /* -2: they differ */
+    for (guint i = 0; i < m->paths->len && common != -2; i++) {
+        struct stat st;
+        if (stat(g_ptr_array_index(m->paths, i), &st) == 0)
+            common = common == -1 || common == (int) (st.st_mode & 07777) ? (int) (st.st_mode & 07777) : -2;
+    }
+    char num[8] = "", let[11] = "";
+    if (common >= 0) {
+        g_snprintf(num, sizeof num, common > 0777 ? "%04o" : "%03o", (unsigned) common);
+        mode_letters(common, '-', let);
+        let[0] = ' ';               /* files and folders may be mixed: no type letter */
+    }
+    g_signal_handlers_block_matched(m->octal, G_SIGNAL_MATCH_DATA, 0, 0, NULL, NULL, m);
+    gtk_entry_set_text(GTK_ENTRY(m->octal), num);
+    g_signal_handlers_unblock_matched(m->octal, G_SIGNAL_MATCH_DATA, 0, 0, NULL, NULL, m);
+    gtk_style_context_remove_class(gtk_widget_get_style_context(m->octal), "error");
+    gtk_label_set_text(GTK_LABEL(m->letters), g_strstrip(let));
+}
+
+static void multi_octal_changed(GtkEditable *e, MultiPerm *m)
+{
+    (void) m;
+    int mode;
+    const char *t = gtk_entry_get_text(GTK_ENTRY(e));
+    GtkStyleContext *sc = gtk_widget_get_style_context(GTK_WIDGET(e));
+    if (!*t || parse_octal(t, &mode))
+        gtk_style_context_remove_class(sc, "error");
+    else
+        gtk_style_context_add_class(sc, "error");
+}
+
+/* Enter or closing the window: a valid number goes to every item; anything else is put back */
+static void multi_octal_apply(MultiPerm *m)
+{
+    int mode, failed = 0;
+    const char *why = NULL;
+    if (m->mine && parse_octal(gtk_entry_get_text(GTK_ENTRY(m->octal)), &mode)) {
+        for (guint i = 0; i < m->paths->len; i++) {
+            const char *path = g_ptr_array_index(m->paths, i);
+            struct stat st;
+            if (stat(path, &st) == 0 && (int) (st.st_mode & 07777) != mode && chmod(path, (mode_t) mode) != 0) {
+                failed++;
+                why = g_strerror(errno);
+            }
+        }
+    }
+    if (failed) {
+        char *t = g_strdup_printf(ngettext("%d item wasn't changed: %s", "%d items weren't changed: %s", failed),
+                                  failed, why);
+        win_error(m->w, _("Couldn't change permissions"), t);
+        g_free(t);
+    }
+    multi_show(m);
+}
+
+static void multi_octal_activate(GtkEntry *e, MultiPerm *m)
+{
+    (void) e;
+    multi_octal_apply(m);
 }
 
 /* a click sets the bit on every item (or takes it from every item), "mixed" or not */
@@ -721,9 +1142,26 @@ void dialog_properties_multi(Win *w, GList *files)
             m->boxes[b] = cb;
         }
     }
+    m->mine = all_mine;
+    m->octal = gtk_entry_new();
+    gtk_entry_set_width_chars(GTK_ENTRY(m->octal), 5);
+    gtk_entry_set_max_length(GTK_ENTRY(m->octal), 4);
+    gtk_entry_set_input_purpose(GTK_ENTRY(m->octal), GTK_INPUT_PURPOSE_DIGITS);
+    gtk_entry_set_placeholder_text(GTK_ENTRY(m->octal), _("mixed"));
+    gtk_widget_set_sensitive(m->octal, all_mine);
+    gtk_widget_set_tooltip_text(m->octal, _("Type the number as for chmod (644, 755, 4755) and press Enter: all "
+                                            "of them get it."));
+    m->letters = gtk_label_new(NULL);
+    gtk_label_set_xalign(GTK_LABEL(m->letters), 0);
     multi_show(m);
+    g_signal_connect(m->octal, "changed", G_CALLBACK(multi_octal_changed), m);
+    g_signal_connect(m->octal, "activate", G_CALLBACK(multi_octal_activate), m);
+    GtkWidget *line = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
+    gtk_box_pack_start(GTK_BOX(line), m->octal, FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(line), m->letters, FALSE, FALSE, 0);
     GtkWidget *box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 4);
     gtk_box_pack_start(GTK_BOX(box), perm, FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(box), line, FALSE, FALSE, 0);
     GtkWidget *note = gtk_label_new(all_mine ? _("A dash: some have it, some don't. A click sets it for all of them.")
                                              : _("Not all of them are yours: read only."));
     gtk_label_set_xalign(GTK_LABEL(note), 0);

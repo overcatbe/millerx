@@ -6,9 +6,10 @@
 #include <errno.h>
 #include <string.h>
 #include <unistd.h>
+#include <fcntl.h>
 #include <pwd.h>
 
-typedef enum { K_COPY, K_EXTRACT, K_EXTRACT_TO, K_COMPRESS } Kind;   /* K_EXTRACT_TO: into dest */
+typedef enum { K_COPY, K_EXTRACT, K_EXTRACT_TO, K_COMPRESS, K_CHMOD } Kind;   /* K_EXTRACT_TO: into dest */
 
 struct Job {
     Win *win;
@@ -16,7 +17,11 @@ struct Job {
     gboolean move;
     GFile *out;              /* K_COMPRESS: the archive to write */
     int format;              /* K_COMPRESS: index into ARC_FORMATS */
-    guint done_n;            /* items finished, for the status line */
+    int level, enc;          /* K_COMPRESS: ArcLevel, ArcEnc */
+    char *password;          /* K_COMPRESS: NULL = none; extracting: the last answer. Wiped when done */
+    int fmode, dmode;        /* K_CHMOD: for files and folders inside dest, -1 = left as they are */
+    guint more_errors;       /* K_CHMOD: failures past the first 100, only counted */
+    guint done_n;           /* items finished, for the status line */
     GList *sources;          /* GFile* */
     GFile *dest;
     GCancellable *cancel;
@@ -31,6 +36,10 @@ struct Job {
     gboolean for_all;
     GFile *q_src, *q_dst;
     gboolean q_merge;
+    /* password question (extracting an encrypted zip), answered on the main thread too */
+    const char *q_archive;
+    gboolean q_again;
+    char *q_password;
     /* progress in bytes: counted first, then every file reports while it copies (not for a move
      * on the same disk, which is only a rename) */
     gboolean bytes;
@@ -80,6 +89,7 @@ static void job_free(Job *j)
     g_mutex_clear(&j->lock);
     g_cond_clear(&j->cond);
     g_free(j->label);
+    password_free(j->password);
     win_unref(j->win);
     g_free(j);
 }
@@ -95,14 +105,20 @@ static gboolean ui_done(gpointer data)
             gtk_widget_hide(w->cancel_btn);
         }
         if (j->errors->len) {
-            win_status(w, _("Done with %u error(s)"), j->errors->len);
+            guint nerr = j->errors->len + j->more_errors;
+            win_status(w, _("Done with %u error(s)"), nerr);
             GString *s = g_string_new(NULL);
             for (guint i = 0; i < j->errors->len && i < 20; i++)
                 g_string_append_printf(s, "%s%s", i ? "\n" : "", (char *) g_ptr_array_index(j->errors, i));
+            if (nerr > 20)
+                g_string_append(s, "\n…");
             win_error_root(w, _("Some items failed"), s->str, j->denied ? j->dest : NULL);
             g_string_free(s, TRUE);
         } else if (g_cancellable_is_cancelled(j->cancel)) {
             win_status(w, _("Cancelled"));
+        } else if (j->kind == K_CHMOD) {
+            win_status(w, ngettext("Changed the permissions of %u item", "Changed the permissions of %u items",
+                                   j->done_n), j->done_n);
         } else if (j->kind == K_COMPRESS) {
             char *to = g_file_get_basename(j->out);
             guint n = g_list_length(j->sources);
@@ -156,6 +172,18 @@ static Choice ask(Job *j, GFile *src, GFile *dst, gboolean merge)
     if (all && c != CH_CANCEL)
         j->all_choice = c;
     return c;
+}
+
+static gboolean ui_password(gpointer data)
+{
+    Job *j = data;
+    char *pw = j->win->dead ? NULL : dialog_password(j->win, j->q_archive, j->q_again);
+    g_mutex_lock(&j->lock);
+    j->q_password = pw;
+    j->answered = TRUE;
+    g_cond_signal(&j->cond);
+    g_mutex_unlock(&j->lock);
+    return G_SOURCE_REMOVE;
 }
 
 /* ---- the work (worker thread) ---------------------------------------------------------- */
@@ -432,6 +460,33 @@ static void arc_progress(gpointer data, const char *name, double frac)
     g_idle_add(ui_progress, pr);
 }
 
+/* libarchive needs a password (an encrypted zip): ask on the main thread and wait. The answer
+ * stays valid until the next question or the job's end (libarchive keeps its own copy). Cancel
+ * in the dialog stops the whole job. */
+static const char *arc_password(gpointer data, gboolean again)
+{
+    ArcCtx *x = data;
+    Job *j = x->j;
+    if (g_cancellable_is_cancelled(j->cancel))
+        return NULL;
+    g_mutex_lock(&j->lock);
+    j->answered = FALSE;
+    j->q_archive = x->what;
+    j->q_again = again;
+    j->q_password = NULL;
+    g_idle_add(ui_password, j);
+    while (!j->answered)
+        g_cond_wait(&j->cond, &j->lock);
+    char *pw = j->q_password;
+    j->q_password = NULL;
+    g_mutex_unlock(&j->lock);
+    password_free(j->password);
+    j->password = pw;
+    if (!pw)
+        g_cancellable_cancel(j->cancel);
+    return pw;
+}
+
 /* "name", or "name (2)", "name (3)", … whichever is free in folder */
 static GFile *free_child(GFile *folder, const char *name)
 {
@@ -470,7 +525,9 @@ static gboolean extract_one(Job *j, GFile *archive, double base, double span, GE
         goto out;
     }
     ArcCtx x = { j, "Extracting", base_name, base, span };
-    ok = arc_extract(path, tmpl, j->cancel, arc_progress, &x, err);
+    ok = arc_extract(path, tmpl, j->cancel, arc_progress, arc_password, &x, err);
+    password_free(j->password);          /* one archive's password is never tried on the next */
+    j->password = NULL;
     /* it worked, but some entries were left out (unsafe names): that note waits until the end, or
      * the move below would start with an error already set and do nothing (a merge stopped) */
     GError *left_out = NULL;
@@ -554,7 +611,10 @@ static gpointer compress_thread(gpointer data)
     }
     g_ptr_array_add(paths, NULL);
     char *outp = g_file_get_path(j->out);
-    char *dpath = g_file_get_path(j->dest);
+    /* names inside the archive are relative to the files' own folder, not to where it is saved */
+    GFile *from = g_file_get_parent(j->sources->data);
+    char *dpath = from ? g_file_get_path(from) : NULL;
+    g_clear_object(&from);
     char *name = g_file_get_basename(j->out);
     GError *err = NULL;
     if (!outp || !dpath || !all_local || paths->len < 2) {
@@ -569,8 +629,8 @@ static gpointer compress_thread(gpointer data)
         } else {
             close(fd);
             ArcCtx x = { j, "Packing", name, 0, 1 };
-            gboolean ok = arc_create(tmp, j->format, (char **) paths->pdata, dpath, j->cancel, arc_progress, &x,
-                                     &err);
+            gboolean ok = arc_create(tmp, j->format, j->level, j->password, j->enc, (char **) paths->pdata, dpath,
+                                     j->cancel, arc_progress, &x, &err);
             if (ok && !g_cancellable_is_cancelled(j->cancel) && g_rename(tmp, outp) != 0)
                 g_set_error(&err, G_IO_ERROR, g_io_error_from_errno(errno), "%s", g_strerror(errno));
             g_unlink(tmp);          /* gone after the rename anyway */
@@ -587,6 +647,48 @@ static gpointer compress_thread(gpointer data)
     g_free(dpath);
     g_free(outp);
     g_ptr_array_unref(paths);
+    g_idle_add(ui_done, j);
+    return NULL;
+}
+
+/* ---- permissions of everything inside a folder (worker thread) ---------------------------- */
+static void chmod_fail(const char *path, int err, gpointer data)
+{
+    Job *j = data;
+    if (j->errors->len < 100)
+        g_ptr_array_add(j->errors, g_strdup_printf("%s: %s", path, g_strerror(err)));
+    else
+        j->more_errors++;
+}
+
+static void chmod_one(int dfd, const char *name, const char *path, const struct stat *st, gpointer data)
+{
+    Job *j = data;
+    int want = S_ISDIR(st->st_mode) ? j->dmode : S_ISREG(st->st_mode) ? j->fmode : -1;   /* devices etc.: left */
+    /* NOFOLLOW: a file swapped for a link meanwhile is refused, never followed */
+    if (want >= 0 && (int) (st->st_mode & 07777) != want) {
+        if (fchmodat(dfd, name, (mode_t) want, AT_SYMLINK_NOFOLLOW) == 0)
+            j->done_n++;
+        else
+            chmod_fail(path, errno, j);
+    }
+    j->done++;
+    gint64 now = g_get_monotonic_time();
+    if (now - j->shown > 100000) {
+        j->shown = now;
+        post(j, g_strdup_printf("%s %s", _("Changing permissions:"), path), j->total ? (double) j->done / j->total : -1);
+    }
+}
+
+static gpointer chmod_thread(gpointer data)
+{
+    Job *j = data;
+    char *root = g_file_get_path(j->dest);
+    if (root)
+        tree_walk(root, chmod_one, chmod_fail, j, j->cancel);
+    else
+        g_ptr_array_add(j->errors, g_strdup(_("only local folders can be changed")));
+    g_free(root);
     g_idle_add(ui_done, j);
     return NULL;
 }
@@ -656,8 +758,8 @@ static gpointer job_thread(gpointer data)
     return NULL;
 }
 
-static Job *job_start(Win *w, Kind kind, gboolean move, GList *sources, GFile *dest, GFile *out, int format,
-                      GThreadFunc fn)
+/* job_prepare, then anything extra set on the job, then job_go: the thread sees it complete */
+static Job *job_prepare(Win *w, Kind kind, gboolean move, GList *sources, GFile *dest, GFile *out, int format)
 {
     Job *j = g_new0(Job, 1);
     j->kind = kind;
@@ -672,11 +774,24 @@ static Job *job_start(Win *w, Kind kind, gboolean move, GList *sources, GFile *d
     j->all_choice = -1;
     g_mutex_init(&j->lock);
     g_cond_init(&j->cond);
+    return j;
+}
+
+static void job_go(Job *j, GThreadFunc fn)
+{
+    Win *w = j->win;
     w->jobs = g_list_append(w->jobs, j);
     gtk_progress_bar_set_fraction(GTK_PROGRESS_BAR(w->progress), 0);
     gtk_widget_show(w->progress);
     gtk_widget_show(w->cancel_btn);
     g_thread_unref(g_thread_new("millerx-job", fn, j));
+}
+
+static Job *job_start(Win *w, Kind kind, gboolean move, GList *sources, GFile *dest, GFile *out, int format,
+                      GThreadFunc fn)
+{
+    Job *j = job_prepare(w, kind, move, sources, dest, out, format);
+    job_go(j, fn);
     return j;
 }
 
@@ -695,11 +810,26 @@ Job *job_extract(Win *w, GList *archives, GFile *to)
     return j;
 }
 
-/* sources all sit in one folder (a column's selection); out is the archive to create there */
-Job *job_compress(Win *w, GList *sources, GFile *out, int format)
+/* sources all sit in one folder (a column's selection); out is the archive to create, in that
+ * folder or another one ("Save in") */
+Job *job_compress(Win *w, GList *sources, GFile *out, int format, int level, const char *password, int enc)
 {
     GFile *dest = g_file_get_parent(out);
-    Job *j = job_start(w, K_COMPRESS, FALSE, sources, dest, out, format, compress_thread);
+    Job *j = job_prepare(w, K_COMPRESS, FALSE, sources, dest, out, format);
+    j->level = level;
+    j->enc = enc;
+    j->password = password && *password ? g_strdup(password) : NULL;
+    job_go(j, compress_thread);
     g_object_unref(dest);
+    return j;
+}
+
+Job *job_chmod(Win *w, GFile *folder, int file_mode, int dir_mode, guint64 count)
+{
+    Job *j = job_prepare(w, K_CHMOD, FALSE, NULL, folder, NULL, 0);
+    j->fmode = file_mode;
+    j->dmode = dir_mode;
+    j->total = count;
+    job_go(j, chmod_thread);
     return j;
 }
