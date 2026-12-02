@@ -1292,6 +1292,19 @@ static void on_thumb_activated(GtkFlowBox *box, GtkFlowBoxChild *child, Preview 
     g_object_unref(f);
 }
 
+/* double-click on the picture (or video frame, cover, PDF page): open the file with its default
+ * program, as a double-click on it in the column does (FTIO, LQ) */
+static gboolean on_image_button(GtkWidget *wd, GdkEventButton *ev, Preview *p)
+{
+    (void) wd;
+    if (ev->type != GDK_2BUTTON_PRESS || ev->button != 1 || !p->image_path)
+        return FALSE;
+    GFile *f = g_file_new_for_path(p->image_path);
+    win_open_default(p->win, f);
+    g_object_unref(f);
+    return TRUE;
+}
+
 /* Page 1 of a PDF, fitted into max_w x max_h; pdftoppm (poppler) gets timeout_ms, then is killed. */
 /* Runs argv (which writes png), waits up to timeout_ms (then kills it) and loads the result
  * fitted into max_w x max_h. */
@@ -1893,6 +1906,8 @@ Preview *preview_new(Win *w)
     gtk_widget_set_no_show_all(p->image_scroll, TRUE);
     gtk_widget_show(p->image);
     g_signal_connect(p->image_scroll, "size-allocate", G_CALLBACK(on_image_area), p);
+    gtk_widget_add_events(p->image_scroll, GDK_BUTTON_PRESS_MASK);
+    g_signal_connect(p->image_scroll, "button-press-event", G_CALLBACK(on_image_button), p);
     p->icon = gtk_image_new();
     gtk_image_set_pixel_size(GTK_IMAGE(p->icon), ICON_PX);
     gtk_widget_set_valign(p->icon, GTK_ALIGN_START);
