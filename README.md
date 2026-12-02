@@ -153,6 +153,19 @@ millerX carries his name.
 
 ![The Computer column: disks, USB sticks and network, each with its free space](docs/computer.png?v=094)
 
+![Compress…: save in any folder, with a compression level and a password for zip](docs/compress.png?v=094)
+
+![Properties: the permissions as boxes, or typed as a number](docs/permissions.png?v=094)
+
+![Sorting per folder, from the right-click menu](docs/sorting-menu.png?v=094)
+
+![Settings → Network: your connections, stored passwords and the servers from ~/.ssh/config](docs/network.png?v=094)
+
+<p>
+<img src="docs/connect.png?v=094" width="49%" alt="A new connection: sftp, smb or rsh">
+<img src="docs/everything-inside.png?v=094" width="49%" alt="Everything inside…: one permission for all files and folders in a folder">
+</p>
+
 The languages: Wizard (from extras), German and Greek.
 
 <p>
