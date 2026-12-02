@@ -1,3 +1,12 @@
+millerx (0.9.5) unstable; urgency=medium
+
+  * A Details view per folder: its files as a list with size, type, modified,
+    permissions and owner; a click on a header sorts the folder.
+  * The folder menu is now Show "…", with Sort by and View.
+  * A double-click on the preview opens the file with its default program.
+
+ -- overcatbe <1771834+overcatbe@users.noreply.github.com>  Wed, 02 Dec 2026 18:30:00 +0200
+
 millerx (0.9.4) unstable; urgency=medium
 
   * Zip with a password (AES-256 or ZipCrypto); Extract asks for it.

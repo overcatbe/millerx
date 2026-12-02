@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.9.5 (not released yet)
+## 0.9.5 (2026-12-02)
 
 Wishes from the LinuxQuestions thread (thanks, random_guy and FTIO).
 

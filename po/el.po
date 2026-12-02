@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: millerx\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 18:00+0200\n"
+"POT-Creation-Date: 2026-12-02 18:11+0200\n"
 "PO-Revision-Date: 2026-11-23 10:15+0200\n"
 "Last-Translator: rizitis <elahistos@yahoo.gr>\n"
 "Language-Team: Greek\n"
@@ -590,7 +590,8 @@ msgstr "εκκαθάριση…"
 
 #: src/dialogs.c:1510
 msgid "None. Right-click a folder → Show … to give it its own order or view."
-msgstr "Κανένας. Δεξί κλικ σε έναν φάκελο → Εμφάνιση … για δική του σειρά ή προβολή."
+msgstr ""
+"Κανένας. Δεξί κλικ σε έναν φάκελο → Εμφάνιση … για δική του σειρά ή προβολή."
 
 #: src/dialogs.c:1526 src/netset.c:231 src/preview.c:1472 src/window.c:2278
 msgid "Name"
@@ -932,7 +933,8 @@ msgstr ""
 #: src/dialogs.c:1899
 msgid ""
 "Folders with their own order or view (all others: by name, as a gallery)"
-msgstr "Φάκελοι με δική τους σειρά ή προβολή (όλοι οι άλλοι: κατά όνομα, ως συλλογή)"
+msgstr ""
+"Φάκελοι με δική τους σειρά ή προβολή (όλοι οι άλλοι: κατά όνομα, ως συλλογή)"
 
 #: src/dialogs.c:1909
 msgid "Recognise files"

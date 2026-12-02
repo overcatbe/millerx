@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: millerx\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 18:00+0200\n"
+"POT-Creation-Date: 2026-12-02 18:11+0200\n"
 "PO-Revision-Date: 2026-11-23 08:30+0200\n"
 "Last-Translator: overcatbe\n"
 "Language-Team: German\n"
@@ -587,7 +587,9 @@ msgstr "wird geleert …"
 
 #: src/dialogs.c:1510
 msgid "None. Right-click a folder → Show … to give it its own order or view."
-msgstr "Keine. Rechtsklick auf einen Ordner → Anzeigen … gibt ihm eine eigene Reihenfolge oder Ansicht."
+msgstr ""
+"Keine. Rechtsklick auf einen Ordner → Anzeigen … gibt ihm eine eigene "
+"Reihenfolge oder Ansicht."
 
 #: src/dialogs.c:1526 src/netset.c:231 src/preview.c:1472 src/window.c:2278
 msgid "Name"
@@ -925,7 +927,9 @@ msgstr ""
 #: src/dialogs.c:1899
 msgid ""
 "Folders with their own order or view (all others: by name, as a gallery)"
-msgstr "Ordner mit eigener Reihenfolge oder Ansicht (alle anderen: nach Namen, als Galerie)"
+msgstr ""
+"Ordner mit eigener Reihenfolge oder Ansicht (alle anderen: nach Namen, als "
+"Galerie)"
 
 #: src/dialogs.c:1909
 msgid "Recognise files"

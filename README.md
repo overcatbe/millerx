@@ -4,7 +4,12 @@ A small, native file browser with **Miller columns**: every folder from `/` down
 where you are sits in its own column, and the selected file is previewed on the right.
 Like a mind map of your disk. Written in C with GTK 3 and GIO.
 
-> **New in 0.9.4:** **zip with a password** (AES-256 or ZipCrypto) and Extract asks for it ·
+> **New in 0.9.5:** a **Details view** per folder: right-click a folder → **Show "…"** → View →
+> Details, and its files show as a list with size, type, modified, permissions and owner; a click
+> on a header sorts the folder · a **double-click on the preview** opens the file with its
+> default program (thanks, random_guy and FTIO).
+>
+> **0.9.4:** **zip with a password** (AES-256 or ZipCrypto) and Extract asks for it ·
 > Compress gets **Save in** and a **compression level** · Properties: **type the permission
 > number** (644, 755), also for several items, and **Everything inside…** a folder at once ·
 > the info panel shows the **owner** and the **number** next to rwx (thanks, brobr and SCerovec).
@@ -14,11 +19,6 @@ Like a mind map of your disk. Written in C with GTK 3 and GIO.
 >
 > **0.9.3:** **Settings → Show hidden files** switches the open windows at once, not only
 > how millerX starts (thanks, random_guy).
->
-> **0.9.2:** **the Trash without GVfs**: millerX reads the trash folders itself, so the
-> Trash window works on any desktop, also a bare IceWM (thanks, random_guy and kgha) · **Ctrl+B**
-> opens the bookmarks · **Show hidden files** (Ctrl+H) is in the ☰ menu too, and a hidden folder
-> you type or bookmark (~/.config) opens even with hidden files off.
 >
 > Older releases, and all the details: [CHANGELOG](CHANGELOG.md).
 
