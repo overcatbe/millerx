@@ -130,10 +130,12 @@ typedef enum { SORT_NAME, SORT_DATE, SORT_SIZE, SORT_TYPE } SortBy;
 typedef struct {
     SortBy by;
     gboolean reverse;       /* against the natural direction (date/size: newest/largest first) */
+    gboolean details;       /* the preview shows the folder as a list with details, not a gallery */
 } FolderSort;
 void sorting_load(void);
 gboolean sorting_get(const char *path, FolderSort *out);     /* TRUE: the folder has its own */
-void sorting_set(const char *path, SortBy by, gboolean reverse);
+void sorting_set(const char *path, SortBy by, gboolean reverse);   /* keeps the folder's view */
+void sorting_set_view(const char *path, gboolean details);         /* keeps the folder's order */
 void sorting_clear(const char *path);
 GList *sorting_paths(void);                                  /* new strings, sorted */
 
@@ -196,6 +198,8 @@ struct Preview {
     GtkWidget *outer;                /* scrolls the whole pane when the window is shorter than it */
     GtkWidget *box, *image, *icon, *text, *text_scroll, *title, *details;
     GtkWidget *grid_scroll, *grid;   /* a folder's contents as thumbnails, under its details */
+    GtkWidget *list_scroll, *list;   /* … or as a list with details (the folder's view: Details) */
+    GtkListStore *lstore;
     GtkWidget *header, *sep;         /* icon left + name and details right; a line under it */
     GtkWidget *image_scroll;         /* the picture's area: takes the room left, never grows the window */
     char *image_path;                /* picture or PDF shown now, NULL if none */

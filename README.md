@@ -51,9 +51,13 @@ millerX carries his name.
   small, medium, large. Blender files show the picture saved in them.
 - **Shared thumbnail cache** (`~/.cache/thumbnails`, like Thunar and the file dialogs),
   cleaned up automatically: files that are gone, unused for 180 days, above 1 GB.
-- **Sorting per folder**: everything is sorted by name, so your eye learns where things are.
-  A folder can have its own order (date, size, type, reversed), shown by a bar on top of
-  its column and a ⇅ next to its name.
+- **Sorting and view per folder**: everything is sorted by name, so your eye learns where things are.
+  A folder can have its own order (date, size, type, reversed) and its own view: the gallery,
+  or **Details**, one row per file with name, size, type, modified, permissions and owner (a click
+  on Name, Size, Type or Modified sorts the folder). Right-click a folder → Show …; a bar on top
+  of its column and a ⇅ next to its name show it, and ✕ takes it back to normal.
+- **Double-click the preview** (a picture, a video's frame, a cover, a PDF page) to open the file
+  with its default program.
 - **Archives**: right-click → Extract here (loose files get a folder of their own) / Extract
   to… (pick a folder), or Compress… to zip, tar.gz, tar.xz, tar.zst or 7z, saved where you
   like, with a compression level. Zip files can have a password (AES-256 or ZipCrypto, at least
@@ -415,9 +419,9 @@ Network connections are in `~/.config/millerx/servers` (no passwords in it; mode
 remembered passwords encrypted in `~/.config/millerx/servers.pw`; Settings → Network shows and
 changes both. Hidden servers of `~/.ssh/config` are listed there too (`[hidden]`).
 
-Folders with their own sorting are kept in `~/.config/millerx/sorting.conf`, one per line
-(`date`, `size`, `type` or `name`, a tab, `1` if reversed, a tab, the folder). The settings
-list them too, to change or remove. Trusted programs are in `~/.config/millerx/trusted` (size,
+Folders with their own order or view are kept in `~/.config/millerx/sorting.conf`, one per line
+(`date`, `size`, `type` or `name`, a tab, `1` if reversed, a tab, `gallery` or `details`, a tab,
+the folder). The settings list them too, to change or remove. Trusted programs are in `~/.config/millerx/trusted` (size,
 SHA-256 and path, one per line); Settings → Programs lists them.
 
 ![Settings](docs/settings.png?v=094)

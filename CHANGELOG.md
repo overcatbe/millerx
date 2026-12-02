@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.9.5 (not released yet)
+
+Wishes from the LinuxQuestions thread (thanks, random_guy and FTIO).
+
+- **Details view per folder**: right-click a folder → Show "…" → View → Details, and its files
+  show in the preview as a list instead of a gallery: name, size, type, modified, permissions and
+  owner. A click on Name, Size, Type or Modified sorts the folder itself, so the column and the
+  list always show the same order; the same header again turns it around. Picking, Ctrl/Shift,
+  double-click, right-click, the keys and dragging out work as in the gallery (random_guy).
+- The folder's menu is now **Show "…"**, with Sort by and View; **Back to normal** returns to by
+  name and gallery. The bar on top of the column says what's set ("sorted by size, largest first
+  · details"), and Settings → Folders lists each folder's order and view. `sorting.conf` got a
+  field for the view; older files read as they are.
+- **Double-click the preview** of a picture (also a video's frame, a cover, a PDF page) to open it
+  with its default program, as a double-click on the file does (FTIO).
+- "sorted by" on the bar above a column was English in every language.
+
 ## 0.9.4 (2026-12-01)
 
 Wishes from the LinuxQuestions thread (thanks, brobr and SCerovec).

@@ -1473,16 +1473,19 @@ static void cache_clear_clicked(GtkButton *b, Set *s)
     thumbcache_clear(cache_measured, g_object_ref(s->cache_size));
 }
 
-/* ---- folders sorted their own way: one row each, no table ------------------------------------ */
+/* ---- folders sorted or shown their own way: one row each, no table ------------------------------------ */
 static void sortrow_changed(GtkWidget *any, Set *s)
 {
     GtkWidget *row = g_object_get_data(G_OBJECT(any), "row");
     const char *path = g_object_get_data(G_OBJECT(row), "path");
     GtkWidget *combo = g_object_get_data(G_OBJECT(row), "combo"), *rev = g_object_get_data(G_OBJECT(row), "rev");
+    GtkWidget *view = g_object_get_data(G_OBJECT(row), "view");
     sorting_set(path, gtk_combo_box_get_active(GTK_COMBO_BOX(combo)),
                 gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(rev)));
+    if (sorting_get(path, NULL) || gtk_combo_box_get_active(GTK_COMBO_BOX(view)) == 1)
+        sorting_set_view(path, gtk_combo_box_get_active(GTK_COMBO_BOX(view)) == 1);
     app_sorting_changed(s->w->app, path);
-    if (!sorting_get(path, NULL))       /* set back to plain name order: the row goes */
+    if (!sorting_get(path, NULL))       /* set back to by name and gallery: the row goes */
         fill_sort_list(s);
 }
 
@@ -1504,7 +1507,7 @@ static void fill_sort_list(Set *s)
     g_list_free(kids);
     GList *paths = sorting_paths();
     if (!paths) {
-        GtkWidget *l = gtk_label_new(_("None. Right-click a folder → Sort … to give it its own order."));
+        GtkWidget *l = gtk_label_new(_("None. Right-click a folder → Show … to give it its own order or view."));
         gtk_label_set_xalign(GTK_LABEL(l), 0);
         gtk_widget_set_opacity(l, 0.7);
         gtk_box_pack_start(GTK_BOX(s->sort_list), l, FALSE, FALSE, 0);
@@ -1527,20 +1530,28 @@ static void fill_sort_list(Set *s)
         gtk_combo_box_set_active(GTK_COMBO_BOX(combo), fs.by);
         GtkWidget *rev = gtk_check_button_new_with_label(_("Reversed"));
         gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(rev), fs.reverse);
+        GtkWidget *view = gtk_combo_box_text_new();
+        gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(view), _("Gallery"));
+        gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(view), _("Details"));
+        gtk_combo_box_set_active(GTK_COMBO_BOX(view), fs.details ? 1 : 0);
         GtkWidget *x = gtk_button_new_from_icon_name("window-close-symbolic", GTK_ICON_SIZE_MENU);
         gtk_button_set_relief(GTK_BUTTON(x), GTK_RELIEF_NONE);
-        gtk_widget_set_tooltip_text(x, _("Sort by name again"));
+        gtk_widget_set_tooltip_text(x, _("Back to normal: by name, as a gallery"));
         g_object_set_data(G_OBJECT(row), "combo", combo);
         g_object_set_data(G_OBJECT(row), "rev", rev);
+        g_object_set_data(G_OBJECT(row), "view", view);
+        g_object_set_data(G_OBJECT(view), "row", row);
         g_object_set_data(G_OBJECT(combo), "row", row);
         g_object_set_data(G_OBJECT(rev), "row", row);
         g_object_set_data(G_OBJECT(x), "row", row);
         g_signal_connect(combo, "changed", G_CALLBACK(sortrow_changed), s);
         g_signal_connect(rev, "toggled", G_CALLBACK(sortrow_changed), s);
+        g_signal_connect(view, "changed", G_CALLBACK(sortrow_changed), s);
         g_signal_connect(x, "clicked", G_CALLBACK(sortrow_remove), s);
         gtk_box_pack_start(GTK_BOX(row), name, TRUE, TRUE, 0);
         gtk_box_pack_start(GTK_BOX(row), combo, FALSE, FALSE, 0);
         gtk_box_pack_start(GTK_BOX(row), rev, FALSE, FALSE, 0);
+        gtk_box_pack_start(GTK_BOX(row), view, FALSE, FALSE, 0);
         gtk_box_pack_start(GTK_BOX(row), x, FALSE, FALSE, 0);
         gtk_box_pack_start(GTK_BOX(s->sort_list), row, FALSE, FALSE, 0);
     }
@@ -1885,7 +1896,7 @@ void dialog_settings(Win *w)
     section(&grid, &r, _("Optional helpers (millerX works without them; untick to not use one)"));
     helper_rows(grid, &r, s, 0, HELPER_GIT);
     new_column(folders_tab);
-    section(&grid, &r, _("Folders sorted their own way (all others: by name)"));
+    section(&grid, &r, _("Folders with their own order or view (all others: by name, as a gallery)"));
     s->sort_list = gtk_box_new(GTK_ORIENTATION_VERTICAL, 4);
     GtkWidget *sl_scroll = gtk_scrolled_window_new(NULL, NULL);
     gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(sl_scroll), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);

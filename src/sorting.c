@@ -1,8 +1,12 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later
  * Copyright (C) 2026 overcatbe */
-/* Folders sorted their own way. Everything else is sorted by name: the eye learns where things are,
- * so other orders are the exception, per folder, and always shown as such.
- * Kept in ~/.config/millerx/sorting.conf, one line per folder: by <tab> reversed <tab> path */
+/* Folders sorted (and shown) their own way. Everything else is sorted by name: the eye learns where
+ * things are, so other orders are the exception, per folder, and always shown as such. The same
+ * goes for the view: a folder's files show as a gallery in the preview, or, for a folder that asks
+ * for it, as a list with details (random_guy, LQ).
+ * Kept in ~/.config/millerx/sorting.conf, one line per folder:
+ *   by <tab> reversed <tab> view <tab> path       (view: gallery | details)
+ * Files from before 0.9.5 have no view field (by <tab> reversed <tab> path): those read as gallery. */
 #include "millerx.h"
 #include <string.h>
 
@@ -30,16 +34,30 @@ void sorting_load(void)
         for (int i = 0; lines[i]; i++) {
             if (!*lines[i] || lines[i][0] == '#')
                 continue;
+            /* the path is the rest of the line (it may hold a tab itself): split off the fields
+             * before it, three of them, or two in an old file (its path starts right there) */
             char **f = g_strsplit(lines[i], "\t", 3);
+            const char *path = NULL;
+            gboolean details = FALSE;
+            char **g = NULL;
             if (f[0] && f[1] && f[2] && f[2][0] == '/') {
-                for (int b = 0; b < (int) G_N_ELEMENTS(BY_NAMES); b++)
-                    if (!strcmp(f[0], BY_NAMES[b])) {
-                        FolderSort *s = g_new0(FolderSort, 1);
-                        s->by = b;
-                        s->reverse = !strcmp(f[1], "1");
-                        g_hash_table_replace(SORTS, g_strdup(f[2]), s);
-                    }
+                path = f[2];
+            } else if (f[0] && f[1] && f[2]) {
+                g = g_strsplit(f[2], "\t", 2);
+                if (g[0] && g[1] && g[1][0] == '/') {
+                    details = !strcmp(g[0], "details");
+                    path = g[1];
+                }
             }
+            for (int b = 0; path && b < (int) G_N_ELEMENTS(BY_NAMES); b++)
+                if (!strcmp(f[0], BY_NAMES[b])) {
+                    FolderSort *s = g_new0(FolderSort, 1);
+                    s->by = b;
+                    s->reverse = !strcmp(f[1], "1");
+                    s->details = details;
+                    g_hash_table_replace(SORTS, g_strdup(path), s);
+                }
+            g_strfreev(g);
             g_strfreev(f);
         }
         g_strfreev(lines);
@@ -50,8 +68,8 @@ void sorting_load(void)
 
 static void save(void)
 {
-    GString *out = g_string_new("# millerX: folders sorted their own way (all others: by name)\n"
-                                "# by (name, date, size, type) <tab> reversed (0/1) <tab> folder\n");
+    GString *out = g_string_new("# millerX: folders sorted or shown their own way (all others: by name, gallery)\n"
+                                "# by (name, date, size, type) <tab> reversed (0/1) <tab> view (gallery, details) <tab> folder\n");
     GList *paths = sorting_paths();
     for (GList *l = paths; l; l = l->next) {
         FolderSort *s = g_hash_table_lookup(SORTS, l->data);
@@ -60,7 +78,8 @@ static void save(void)
          * millerX quits, not in the file. */
         if (strpbrk(l->data, "\n\r"))
             continue;
-        g_string_append_printf(out, "%s\t%d\t%s\n", BY_NAMES[s->by], s->reverse ? 1 : 0, (char *) l->data);
+        g_string_append_printf(out, "%s\t%d\t%s\t%s\n", BY_NAMES[s->by], s->reverse ? 1 : 0,
+                               s->details ? "details" : "gallery", (char *) l->data);
     }
     g_list_free_full(paths, g_free);
     char *file = sort_file(), *dir = g_path_get_dirname(file);
@@ -75,22 +94,38 @@ gboolean sorting_get(const char *path, FolderSort *out)
 {
     FolderSort *s = path && SORTS ? g_hash_table_lookup(SORTS, path) : NULL;
     if (out)
-        *out = s ? *s : (FolderSort) { SORT_NAME, FALSE };
+        *out = s ? *s : (FolderSort) { SORT_NAME, FALSE, FALSE };
     return s != NULL;
 }
 
-void sorting_set(const char *path, SortBy by, gboolean reverse)
+static void put(const char *path, FolderSort f)
 {
     ensure();
-    if (by == SORT_NAME && !reverse) {      /* that's the normal order: nothing to keep */
+    if (f.by == SORT_NAME && !f.reverse && !f.details) {   /* the normal way: nothing to keep */
         sorting_clear(path);
         return;
     }
     FolderSort *s = g_new0(FolderSort, 1);
-    s->by = by;
-    s->reverse = reverse;
+    *s = f;
     g_hash_table_replace(SORTS, g_strdup(path), s);
     save();
+}
+
+void sorting_set(const char *path, SortBy by, gboolean reverse)
+{
+    FolderSort f;
+    sorting_get(path, &f);
+    f.by = by;
+    f.reverse = reverse;
+    put(path, f);
+}
+
+void sorting_set_view(const char *path, gboolean details)
+{
+    FolderSort f;
+    sorting_get(path, &f);
+    f.details = details;
+    put(path, f);
 }
 
 void sorting_clear(const char *path)

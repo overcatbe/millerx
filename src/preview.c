@@ -11,6 +11,7 @@
 #endif
 #include <dirent.h>
 #include <fcntl.h>
+#include <pwd.h>
 #include <signal.h>
 #include <string.h>
 #include <sys/stat.h>
@@ -90,6 +91,8 @@ void preview_clear(Preview *p)
     gtk_widget_hide(p->text_scroll);
     grid_stop(p);
     gtk_widget_hide(p->grid_scroll);
+    gtk_widget_hide(p->list_scroll);
+    gtk_list_store_clear(p->lstore);
     GList *thumbs = gtk_container_get_children(GTK_CONTAINER(p->grid));
     for (GList *l = thumbs; l; l = l->next)
         gtk_widget_destroy(l->data);
@@ -284,10 +287,13 @@ typedef struct {
     gboolean dir, link;
     gint64 mtime;
     guint64 size;
+    guint mode;                 /* permissions; with owner only read for the Details view */
+    char *owner;
 } Entry;
 
 static void entry_free(Entry *e)
 {
+    g_free(e->owner);
     g_free(e->name);
     g_free(e->key);
     g_free(e->ct);
@@ -707,11 +713,15 @@ typedef struct {
     GPtrArray *entries;
 } ListJob;
 
+static void list_fill(Preview *p, GPtrArray *entries, const char *dir, FolderSort sort);
+
 static gboolean list_done(gpointer data)
 {
     ListJob *j = data;
     Preview *p = j->p;
-    if (!j->win->dead && p->grid_token == j->token) {
+    if (!j->win->dead && p->grid_token == j->token && j->sort.details) {
+        list_fill(p, j->entries, j->dir, j->sort);          /* the folder's view: Details */
+    } else if (!j->win->dead && p->grid_token == j->token) {
         if (p->add_idle)
             g_source_remove(p->add_idle);
         g_clear_pointer(&p->pending, g_ptr_array_unref);
@@ -730,12 +740,28 @@ static gboolean list_done(gpointer data)
     return G_SOURCE_REMOVE;
 }
 
+/* a user's name for the Details view (the number if there is none), looked up once per folder */
+static char *owner_name(GHashTable *cache, uid_t uid)
+{
+    const char *have = g_hash_table_lookup(cache, GUINT_TO_POINTER(uid));
+    if (!have) {
+        struct passwd pw, *res = NULL;
+        char buf[1024];
+        char *n = getpwuid_r(uid, &pw, buf, sizeof buf, &res) == 0 && res ? g_strdup(pw.pw_name)
+                                                                      : g_strdup_printf("%u", (unsigned) uid);
+        g_hash_table_insert(cache, GUINT_TO_POINTER(uid), n);
+        have = n;
+    }
+    return g_strdup(have);
+}
+
 /* reads and sorts the folder; names and types only (by name, no file is opened). Files only: a
  * folder is never an end point, and its tile (the same icon every time) only pushes the files
  * you're looking for further down; a folder of folders shows its details and no gallery */
 static gpointer list_thread(gpointer data)
 {
     ListJob *j = data;
+    GHashTable *owners = g_hash_table_new_full(g_direct_hash, g_direct_equal, NULL, g_free);
     GPtrArray *names = g_ptr_array_new_with_free_func((GDestroyNotify) entry_free);
     GDir *d = g_dir_open(j->dir, 0, NULL);
     if (d) {
@@ -752,6 +778,9 @@ static gpointer list_thread(gpointer data)
                     e->dir = S_ISDIR(st.st_mode);
                     e->mtime = st.st_mtime;
                     e->size = st.st_size;
+                    e->mode = st.st_mode;
+                    if (j->sort.details)
+                        e->owner = owner_name(owners, st.st_uid);
                     /* a FIFO named x.jpg (or a socket, a device) would hold a thumbnail worker
                      * forever on open(): never in the gallery (review for 0.9.0) */
                     special = !e->dir && !S_ISREG(st.st_mode);
@@ -771,6 +800,7 @@ static gpointer list_thread(gpointer data)
             }
         g_dir_close(d);
     }
+    g_hash_table_destroy(owners);
     g_ptr_array_sort_with_data(names, by_folder_sort, &j->sort);
     if (names->len > THUMB_MAX)
         g_ptr_array_set_size(names, THUMB_MAX);
@@ -940,6 +970,13 @@ static gboolean grid_reload(gpointer data)
 static void on_grid_changed(GFileMonitor *m, GFile *f, GFile *other, GFileMonitorEvent ev, Preview *p)
 {
     (void) m;
+    if (gtk_widget_get_visible(p->list_scroll) || !gtk_widget_get_visible(p->grid_scroll)) {
+        /* the Details list (or nothing shown yet): read again, a moment after the last change */
+        if (p->grid_refresh)
+            g_source_remove(p->grid_refresh);
+        p->grid_refresh = g_timeout_add(400, grid_reload, p);
+        return;
+    }
     char *path = g_file_get_path(f);
     GtkWidget *t = path ? thumb_for(p, path) : NULL;
     switch (ev) {
@@ -1025,20 +1062,26 @@ static GtkFlowBoxChild *thumb_by_path(Preview *p, const char *path)
 }
 
 /* what is picked in the gallery is highlighted in the folder's column too, so you see where it is */
-static void on_thumbs_picked(GtkFlowBox *fb, Preview *p)
+static void mark_in_column(Preview *p, GList *files)
 {
     if (!p->current)
         return;
     for (GList *l = p->win->columns; l; l = l->next) {
         Column *c = l->data;
         if (!c->closed && !c->computer && g_file_equal(c->gfile, p->current)) {
-            GList *sel = thumbs_selected(p), *files = thumbs_files(sel);
             column_mark_files(c, files);
-            g_list_free_full(files, g_object_unref);
-            g_list_free(sel);
             break;
         }
     }
+}
+
+static void on_thumbs_picked(GtkFlowBox *fb, Preview *p)
+{
+    (void) fb;
+    GList *sel = thumbs_selected(p), *files = thumbs_files(sel);
+    mark_in_column(p, files);
+    g_list_free_full(files, g_object_unref);
+    g_list_free(sel);
 }
 
 /* an event's position in the grid's own coordinates (events may come from a child's window) */
@@ -1175,20 +1218,16 @@ static gboolean on_grid_button(GtkWidget *grid, GdkEventButton *ev, Preview *p)
 }
 
 /* keys on the selected thumbnails: menu key, Ctrl+C/X, F2, Delete, Shift+Delete, Alt+Return */
-static gboolean on_grid_key(GtkWidget *grid, GdkEventKey *ev, Preview *p)
+/* the keys for what is picked in the gallery or the Details list (files: not empty); Escape is
+ * each one's own */
+static gboolean files_key(Preview *p, GList *files, GdkEventKey *ev, GtkWidget *attach)
 {
-    GList *sel = thumbs_selected(p);
-    if (!sel)
-        return FALSE;
     gboolean shift = ev->state & GDK_SHIFT_MASK, alt = ev->state & GDK_MOD1_MASK;
     gboolean ctrl = ev->state & GDK_CONTROL_MASK;
     guint k = ev->keyval;
-    GList *files = thumbs_files(sel);
     gboolean one = !files->next, done = TRUE;
-    if (k == GDK_KEY_Escape && !ctrl && !shift && !alt)
-        gtk_flow_box_unselect_all(GTK_FLOW_BOX(grid));    /* nothing picked any more, here and in the column */
-    else if (k == GDK_KEY_Menu || (shift && k == GDK_KEY_F10))
-        win_file_menu(p->win, files, NULL, GTK_WIDGET(sel->data));
+    if (k == GDK_KEY_Menu || (shift && k == GDK_KEY_F10))
+        win_file_menu(p->win, files, NULL, attach);
     else if (ctrl && !shift && (k == GDK_KEY_c || k == GDK_KEY_C || k == GDK_KEY_x || k == GDK_KEY_X))
         win_clip_set(p->win, g_list_copy_deep(files, obj_copy, NULL), k == GDK_KEY_x || k == GDK_KEY_X);
     else if (k == GDK_KEY_F2 && one)
@@ -1201,10 +1240,270 @@ static gboolean on_grid_key(GtkWidget *grid, GdkEventKey *ev, Preview *p)
         one ? dialog_properties(p->win, files->data) : dialog_properties_multi(p->win, files);
     else
         done = FALSE;
-    (void) grid;
-    g_list_free_full(files, g_object_unref);
+    return done;
+}
+
+static gboolean on_grid_key(GtkWidget *grid, GdkEventKey *ev, Preview *p)
+{
+    GList *sel = thumbs_selected(p);
+    if (!sel)
+        return FALSE;
+    gboolean done = TRUE;
+    if (ev->keyval == GDK_KEY_Escape && !(ev->state & (GDK_CONTROL_MASK | GDK_SHIFT_MASK | GDK_MOD1_MASK))) {
+        gtk_flow_box_unselect_all(GTK_FLOW_BOX(grid));    /* nothing picked any more, here and in the column */
+    } else {
+        GList *files = thumbs_files(sel);
+        done = files_key(p, files, ev, GTK_WIDGET(sel->data));
+        g_list_free_full(files, g_object_unref);
+    }
     g_list_free(sel);
     return done;
+}
+
+/* ---- the Details view: the folder's files as a list, one row each (random_guy, LQ) ------------
+ * Same files, same order and same hidden rule as the gallery (list_thread reads them for both).
+ * A click on Name, Size, Type or Modified sorts the folder itself (sorting.conf), so the column on
+ * the left and this list always show one order; Permissions and Owner only show. */
+enum { DL_ICON, DL_NAME, DL_PATH, DL_SIZE, DL_TYPE, DL_DATE, DL_PERM, DL_OWNER, DL_LINK, DL_N };
+
+static void perm_string(guint mode, gboolean link, char out[11])
+{
+    static const char rwx[] = "rwxrwxrwx";
+    out[0] = link ? 'l' : '-';
+    for (int i = 0; i < 9; i++)
+        out[i + 1] = mode & (1u << (8 - i)) ? rwx[i] : '-';
+    out[10] = '\0';
+}
+
+static void list_fill(Preview *p, GPtrArray *entries, const char *dir, FolderSort sort)
+{
+    gtk_list_store_clear(p->lstore);
+    GHashTable *descs = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, g_free);
+    for (guint i = 0; entries && i < entries->len; i++) {
+        Entry *e = g_ptr_array_index(entries, i);
+        const char *desc = g_hash_table_lookup(descs, e->ct);
+        if (!desc) {
+            char *d = g_content_type_get_description(e->ct);
+            g_hash_table_insert(descs, g_strdup(e->ct), d);
+            desc = d;
+        }
+        GIcon *ic = g_content_type_get_icon(e->ct);
+        char *disp = g_filename_display_name(e->name), *full = g_build_filename(dir, e->name, NULL);
+        char *size = g_format_size(e->size), *date = NULL, perm[11];
+        GDateTime *dt = g_date_time_new_from_unix_local(e->mtime);
+        date = dt ? g_date_time_format(dt, "%Y-%m-%d %H:%M") : g_strdup("");
+        if (dt)
+            g_date_time_unref(dt);
+        perm_string(e->mode, e->link, perm);
+        gtk_list_store_insert_with_values(p->lstore, NULL, -1, DL_ICON, ic, DL_NAME, disp, DL_PATH, full,
+                                          DL_SIZE, size, DL_TYPE, desc, DL_DATE, date, DL_PERM, perm,
+                                          DL_OWNER, e->owner ? e->owner : "", DL_LINK, e->link, -1);
+        g_object_unref(ic);
+        g_free(disp);
+        g_free(full);
+        g_free(size);
+        g_free(date);
+    }
+    g_hash_table_destroy(descs);
+    /* the header that sorts the folder now shows its arrow: up = A to Z, oldest, smallest first */
+    GList *cols = gtk_tree_view_get_columns(GTK_TREE_VIEW(p->list));
+    gboolean natural_down = sort.by == SORT_DATE || sort.by == SORT_SIZE;
+    for (GList *k = cols; k; k = k->next) {
+        int by = GPOINTER_TO_INT(g_object_get_data(G_OBJECT(k->data), "by")) - 1;
+        gtk_tree_view_column_set_sort_indicator(k->data, by == (int) sort.by);
+        gtk_tree_view_column_set_sort_order(k->data, natural_down != sort.reverse ? GTK_SORT_DESCENDING
+                                                                                  : GTK_SORT_ASCENDING);
+    }
+    g_list_free(cols);
+    if (entries && entries->len) {
+        gtk_widget_show(p->sep);
+        gtk_widget_show(p->list_scroll);
+    }
+}
+
+/* Name, Size, Type, Modified: that's the folder's order now; the same header again: the other way */
+static void on_list_header(GtkTreeViewColumn *col, Preview *p)
+{
+    char *path = p->current ? g_file_get_path(p->current) : NULL;
+    if (!path)
+        return;
+    SortBy by = GPOINTER_TO_INT(g_object_get_data(G_OBJECT(col), "by")) - 1;
+    FolderSort cur;
+    sorting_get(path, &cur);
+    sorting_set(path, by, cur.by == by ? !cur.reverse : FALSE);
+    app_sorting_changed(p->win->app, path);
+    g_free(path);
+}
+
+/* the picked rows' files (GFile*, owned by the caller), in the order shown */
+static GList *list_files(Preview *p)
+{
+    GtkTreeModel *m = NULL;
+    GList *rows = gtk_tree_selection_get_selected_rows(gtk_tree_view_get_selection(GTK_TREE_VIEW(p->list)), &m);
+    GList *files = NULL;
+    for (GList *r = rows; r; r = r->next) {
+        GtkTreeIter it;
+        char *path = NULL;
+        if (gtk_tree_model_get_iter(m, &it, r->data))
+            gtk_tree_model_get(m, &it, DL_PATH, &path, -1);
+        if (path)
+            files = g_list_prepend(files, g_file_new_for_path(path));
+        g_free(path);
+    }
+    g_list_free_full(rows, (GDestroyNotify) gtk_tree_path_free);
+    return g_list_reverse(files);
+}
+
+static void on_list_picked(GtkTreeSelection *sel, Preview *p)
+{
+    (void) sel;
+    GList *files = list_files(p);
+    mark_in_column(p, files);
+    g_list_free_full(files, g_object_unref);
+}
+
+/* double-click (or Enter): go to that file, as in the gallery */
+static void on_list_activated(GtkTreeView *tv, GtkTreePath *tp, GtkTreeViewColumn *col, Preview *p)
+{
+    (void) col;
+    GtkTreeIter it;
+    char *path = NULL;
+    if (gtk_tree_model_get_iter(gtk_tree_view_get_model(tv), &it, tp))
+        gtk_tree_model_get(gtk_tree_view_get_model(tv), &it, DL_PATH, &path, -1);
+    if (path) {
+        GFile *f = g_file_new_for_path(path);
+        win_open_path(p->win, f);
+        g_object_unref(f);
+    }
+    g_free(path);
+}
+
+/* right-click on a row: the menu for the picked ones (a row outside them becomes the pick first) */
+static gboolean on_list_button(GtkWidget *wd, GdkEventButton *ev, Preview *p)
+{
+    if (ev->type != GDK_BUTTON_PRESS || ev->button != GDK_BUTTON_SECONDARY)
+        return FALSE;
+    GtkTreeView *tv = GTK_TREE_VIEW(wd);
+    GtkTreePath *tp = NULL;
+    if (!gtk_tree_view_get_path_at_pos(tv, (int) ev->x, (int) ev->y, &tp, NULL, NULL, NULL))
+        return FALSE;
+    GtkTreeSelection *sel = gtk_tree_view_get_selection(tv);
+    if (!gtk_tree_selection_path_is_selected(sel, tp)) {
+        gtk_tree_selection_unselect_all(sel);
+        gtk_tree_selection_select_path(sel, tp);
+    }
+    gtk_tree_path_free(tp);
+    gtk_widget_grab_focus(wd);
+    GList *files = list_files(p);
+    if (files)
+        win_file_menu(p->win, files, ev, wd);
+    g_list_free_full(files, g_object_unref);
+    return TRUE;
+}
+
+static gboolean on_list_key(GtkWidget *wd, GdkEventKey *ev, Preview *p)
+{
+    GtkTreeSelection *sel = gtk_tree_view_get_selection(GTK_TREE_VIEW(wd));
+    if (!gtk_tree_selection_count_selected_rows(sel))
+        return FALSE;
+    if (ev->keyval == GDK_KEY_Escape && !(ev->state & (GDK_CONTROL_MASK | GDK_SHIFT_MASK | GDK_MOD1_MASK))) {
+        gtk_tree_selection_unselect_all(sel);
+        return TRUE;
+    }
+    GList *files = list_files(p);
+    gboolean done = files && files_key(p, files, ev, wd);
+    g_list_free_full(files, g_object_unref);
+    return done;
+}
+
+/* dragging rows out: the picked files, as a file list (text/uri-list), like from a column */
+static void on_list_drag_get(GtkWidget *wd, GdkDragContext *ctx, GtkSelectionData *data, guint info,
+                             guint t, Preview *p)
+{
+    (void) wd; (void) ctx; (void) info; (void) t;
+    GList *files = list_files(p);
+    guint n = g_list_length(files), i = 0;
+    if (n) {
+        char **uris = g_new0(char *, n + 1);
+        for (GList *l = files; l; l = l->next)
+            uris[i++] = g_file_get_uri(l->data);
+        gtk_selection_data_set_uris(data, uris);
+        g_strfreev(uris);
+    }
+    g_list_free_full(files, g_object_unref);
+}
+
+static void name_cell(GtkTreeViewColumn *col, GtkCellRenderer *cell, GtkTreeModel *m, GtkTreeIter *it, gpointer d)
+{
+    (void) col; (void) d;
+    char *name = NULL;
+    gboolean link = FALSE;
+    gtk_tree_model_get(m, it, DL_NAME, &name, DL_LINK, &link, -1);
+    g_object_set(cell, "text", name, "style", link ? PANGO_STYLE_ITALIC : PANGO_STYLE_NORMAL, NULL);
+    g_free(name);
+}
+
+static GtkTreeViewColumn *list_column(Preview *p, const char *title, int field, SortBy by, gboolean sorts)
+{
+    GtkCellRenderer *r = gtk_cell_renderer_text_new();
+    GtkTreeViewColumn *col = gtk_tree_view_column_new_with_attributes(title, r, "text", field, NULL);
+    gtk_tree_view_column_set_resizable(col, TRUE);
+    if (field == DL_SIZE)
+        g_object_set(r, "xalign", 1.0, NULL);
+    if (sorts) {
+        g_object_set_data(G_OBJECT(col), "by", GINT_TO_POINTER(by + 1));
+        gtk_tree_view_column_set_clickable(col, TRUE);
+        g_signal_connect(col, "clicked", G_CALLBACK(on_list_header), p);
+    }
+    gtk_tree_view_append_column(GTK_TREE_VIEW(p->list), col);
+    return col;
+}
+
+static void list_make(Preview *p)
+{
+    p->lstore = gtk_list_store_new(DL_N, G_TYPE_ICON, G_TYPE_STRING, G_TYPE_STRING, G_TYPE_STRING,
+                                   G_TYPE_STRING, G_TYPE_STRING, G_TYPE_STRING, G_TYPE_STRING, G_TYPE_BOOLEAN);
+    p->list = gtk_tree_view_new_with_model(GTK_TREE_MODEL(p->lstore));
+    g_object_unref(p->lstore);          /* the view keeps it */
+    GtkTreeView *tv = GTK_TREE_VIEW(p->list);
+    gtk_tree_view_set_enable_search(tv, FALSE);
+    /* Name: icon and name, takes the room left, long names cut in the middle (the extension stays) */
+    GtkTreeViewColumn *name = gtk_tree_view_column_new();
+    gtk_tree_view_column_set_title(name, _("Name"));
+    GtkCellRenderer *ir = gtk_cell_renderer_pixbuf_new();
+    gtk_tree_view_column_pack_start(name, ir, FALSE);
+    gtk_tree_view_column_add_attribute(name, ir, "gicon", DL_ICON);
+    GtkCellRenderer *nr = gtk_cell_renderer_text_new();
+    g_object_set(nr, "ellipsize", PANGO_ELLIPSIZE_MIDDLE, NULL);
+    gtk_tree_view_column_pack_start(name, nr, TRUE);
+    gtk_tree_view_column_set_cell_data_func(name, nr, name_cell, NULL, NULL);
+    gtk_tree_view_column_set_expand(name, TRUE);
+    gtk_tree_view_column_set_resizable(name, TRUE);
+    gtk_tree_view_column_set_min_width(name, 120);
+    g_object_set_data(G_OBJECT(name), "by", GINT_TO_POINTER(SORT_NAME + 1));
+    gtk_tree_view_column_set_clickable(name, TRUE);
+    g_signal_connect(name, "clicked", G_CALLBACK(on_list_header), p);
+    gtk_tree_view_append_column(tv, name);
+    list_column(p, _("Size"), DL_SIZE, SORT_SIZE, TRUE);
+    list_column(p, _("Type"), DL_TYPE, SORT_TYPE, TRUE);
+    list_column(p, _("Modified"), DL_DATE, SORT_DATE, TRUE);
+    list_column(p, _("Permissions"), DL_PERM, 0, FALSE);
+    list_column(p, _("Owner"), DL_OWNER, 0, FALSE);
+    GtkTreeSelection *sel = gtk_tree_view_get_selection(tv);
+    gtk_tree_selection_set_mode(sel, GTK_SELECTION_MULTIPLE);          /* Ctrl/Shift+click */
+    g_signal_connect(sel, "changed", G_CALLBACK(on_list_picked), p);
+    g_signal_connect(p->list, "row-activated", G_CALLBACK(on_list_activated), p);
+    g_signal_connect(p->list, "button-press-event", G_CALLBACK(on_list_button), p);
+    g_signal_connect(p->list, "key-press-event", G_CALLBACK(on_list_key), p);
+    static const GtkTargetEntry uris[] = { { (char *) "text/uri-list", 0, 0 } };
+    gtk_tree_view_enable_model_drag_source(tv, GDK_BUTTON1_MASK, uris, 1, GDK_ACTION_COPY | GDK_ACTION_MOVE);
+    g_signal_connect(p->list, "drag-data-get", G_CALLBACK(on_list_drag_get), p);
+    p->list_scroll = gtk_scrolled_window_new(NULL, NULL);
+    gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(p->list_scroll), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+    gtk_widget_set_vexpand(p->list_scroll, TRUE);
+    gtk_container_add(GTK_CONTAINER(p->list_scroll), p->list);
+    gtk_widget_set_no_show_all(p->list_scroll, TRUE);
+    gtk_widget_show(p->list);
 }
 
 /* ---- the picture area follows the pane's size ----------------------------------------- */
@@ -1957,6 +2256,7 @@ Preview *preview_new(Win *w)
     p->pool = g_thread_pool_new(thumb_work, NULL, THUMB_WORKERS, FALSE, NULL);
     gtk_widget_set_no_show_all(p->grid_scroll, TRUE);
     gtk_widget_show(p->grid);
+    list_make(p);
     p->title = wrap_label("");
     p->details = gtk_grid_new();
     gtk_grid_set_column_spacing(GTK_GRID(p->details), 10);
@@ -1978,6 +2278,7 @@ Preview *preview_new(Win *w)
     gtk_box_pack_start(GTK_BOX(p->box), p->image_scroll, TRUE, TRUE, 0);
     gtk_box_pack_start(GTK_BOX(p->box), p->text_scroll, TRUE, TRUE, 0);
     gtk_box_pack_start(GTK_BOX(p->box), p->grid_scroll, TRUE, TRUE, 0);
+    gtk_box_pack_start(GTK_BOX(p->box), p->list_scroll, TRUE, TRUE, 0);
     /* GTK asks the window for the height of everything at its narrowest width, where the
      * details wrap line by line: without this the window couldn't be made lower than that,
      * however wide it is. Normally it is never scrolled: the picture and gallery areas inside

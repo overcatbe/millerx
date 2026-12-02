@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: millerx\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 07:15+0200\n"
+"POT-Creation-Date: 2026-12-02 18:00+0200\n"
 "PO-Revision-Date: 2026-11-23 08:30+0200\n"
 "Last-Translator: overcatbe\n"
 "Language-Team: Pirate (salty)\n"
@@ -108,11 +108,11 @@ msgstr "Lash a line here"
 #: src/netset.c:215 src/netset.c:651 src/netstore.c:222 src/udisks.c:561
 #: src/window.c:306 src/window.c:317 src/window.c:960 src/window.c:1003
 #: src/window.c:1052 src/window.c:1140 src/window.c:1816 src/window.c:1922
-#: src/window.c:2908
+#: src/window.c:2941
 msgid "Cancel"
 msgstr "Belay that!"
 
-#: src/column.c:1348 src/sorting.c:119
+#: src/column.c:1348 src/sorting.c:154
 msgid "name"
 msgstr "name"
 
@@ -134,9 +134,18 @@ msgstr "oldest"
 msgid "Sort:"
 msgstr "Order by:"
 
-#: src/column.c:1523 src/dialogs.c:1532
-msgid "Sort by name again"
-msgstr "Names, once more"
+#: src/column.c:1412
+#, c-format
+msgid "sorted by %s"
+msgstr "stowed by %s"
+
+#: src/column.c:1416
+msgid "details"
+msgstr "the whole damn log"
+
+#: src/column.c:1531 src/dialogs.c:1539
+msgid "Back to normal: by name, as a gallery"
+msgstr "Back to bloody port: by name, as a gallery"
 
 #: src/dialogs.c:20
 #, c-format
@@ -242,11 +251,11 @@ msgstr "Change it, damn it"
 
 #. folders as the folder is; files the same without x (a folder needs x to be entered, a file
 #. * usually shouldn't have it) and without setuid, setgid, sticky
-#: src/dialogs.c:478 src/preview.c:1630
+#: src/dialogs.c:478 src/preview.c:1942
 msgid "Files"
 msgstr "Charts"
 
-#: src/dialogs.c:479 src/dialogs.c:1710
+#: src/dialogs.c:479 src/dialogs.c:1721
 msgid "Folders"
 msgstr "Holds"
 
@@ -256,13 +265,16 @@ msgstr "Counting the bloody loot…"
 
 #: src/dialogs.c:485
 msgid "You are root: files of other users and of the system change too."
-msgstr "Ye be root, ye mad dog: other sailors' charts and the ship's own change too."
+msgstr ""
+"Ye be root, ye mad dog: other sailors' charts and the ship's own change too."
 
 #: src/dialogs.c:491
 msgid ""
 "Links are not followed, and other disks mounted inside are left alone. What "
 "isn't yours is listed at the end."
-msgstr "Links be not followed, and other ships moored inside be left alone. What ain't yours gets listed at the end, ye thief."
+msgstr ""
+"Links be not followed, and other ships moored inside be left alone. What "
+"ain't yours gets listed at the end, ye thief."
 
 #: src/dialogs.c:522
 msgid "The millerX window is closed."
@@ -277,12 +289,13 @@ msgstr "Nothing to inspect"
 msgid "Properties: %s"
 msgstr "Inspecting %s"
 
-#: src/dialogs.c:577 src/dialogs.c:822 src/dialogs.c:1067 src/dialogs.c:1689
+#: src/dialogs.c:577 src/dialogs.c:822 src/dialogs.c:1067 src/dialogs.c:1700
 #: src/window.c:292
 msgid "Close"
 msgstr "Shut it"
 
-#: src/dialogs.c:606 src/dialogs.c:1526 src/preview.c:1763 src/window.c:2260
+#: src/dialogs.c:606 src/dialogs.c:1529 src/preview.c:1488 src/preview.c:2075
+#: src/window.c:2279
 msgid "Type"
 msgstr "Kind"
 
@@ -296,7 +309,7 @@ msgstr "Passage to"
 
 #. the folders' contents counted in the background, the files' added
 #: src/dialogs.c:621 src/dialogs.c:646 src/dialogs.c:1103 src/dialogs.c:1115
-#: src/dialogs.c:1866 src/preview.c:1629 src/preview.c:1766
+#: src/dialogs.c:1877 src/preview.c:1487 src/preview.c:1941 src/preview.c:2078
 msgid "Size"
 msgstr "Bulk"
 
@@ -308,7 +321,7 @@ msgstr "counting the haul …"
 msgid "Free space"
 msgstr "Room left in the hold"
 
-#: src/dialogs.c:649 src/preview.c:1773
+#: src/dialogs.c:649 src/preview.c:1489 src/preview.c:2085
 msgid "Modified"
 msgstr "Last meddled with"
 
@@ -321,7 +334,7 @@ msgid "Created"
 msgstr "Made"
 
 #: src/dialogs.c:665 src/dialogs.c:682 src/dialogs.c:1119 src/dialogs.c:1127
-#: src/preview.c:1802
+#: src/preview.c:1491 src/preview.c:2114
 msgid "Owner"
 msgstr "Owner"
 
@@ -353,7 +366,9 @@ msgstr "Every other scallywag"
 msgid ""
 "Type the number as for chmod (644, 755, 4755) and press Enter. The boxes "
 "follow, and so does the number when you click a box."
-msgstr "Write the number as for chmod (644, 755, 4755) and hit Enter. The boxes follow, and the number follows when ye click a box."
+msgstr ""
+"Write the number as for chmod (644, 755, 4755) and hit Enter. The boxes "
+"follow, and the number follows when ye click a box."
 
 #: src/dialogs.c:720
 msgid "Everything inside…"
@@ -363,7 +378,7 @@ msgstr "Everything inside…"
 msgid "Set the permissions of all files and folders in this folder"
 msgstr "Set who's allowed on all charts and holds in this hold"
 
-#: src/dialogs.c:726 src/dialogs.c:1171 src/preview.c:1793
+#: src/dialogs.c:726 src/dialogs.c:1171 src/preview.c:1490 src/preview.c:2105
 msgid "Permissions"
 msgstr "Who's allowed"
 
@@ -433,7 +448,9 @@ msgstr "Fire / Board"
 msgid ""
 "Type the number as for chmod (644, 755, 4755) and press Enter: all of them "
 "get it."
-msgstr "Write the number as for chmod (644, 755, 4755) and hit Enter: the whole lot gets it."
+msgstr ""
+"Write the number as for chmod (644, 755, 4755) and hit Enter: the whole lot "
+"gets it."
 
 #: src/dialogs.c:1165
 msgid "A dash: some have it, some don't. A click sets it for all of them."
@@ -571,37 +588,45 @@ msgstr "Scrap them"
 msgid "clearing…"
 msgstr "scrapping…"
 
-#: src/dialogs.c:1507
-msgid "None. Right-click a folder → Sort … to give it its own order."
-msgstr "None yet. Right-click a hold → Order … to give it orders of its own."
+#: src/dialogs.c:1510
+msgid "None. Right-click a folder → Show … to give it its own order or view."
+msgstr "None, ye lubber. Right-click a folder → Gawk at … to give it its own order or view."
 
-#: src/dialogs.c:1523 src/netset.c:231 src/window.c:2259
+#: src/dialogs.c:1526 src/netset.c:231 src/preview.c:1472 src/window.c:2278
 msgid "Name"
 msgstr "Name"
 
-#: src/dialogs.c:1524
+#: src/dialogs.c:1527
 msgid "Date (newest first)"
 msgstr "Date (freshest first)"
 
-#: src/dialogs.c:1525 src/window.c:2259
+#: src/dialogs.c:1528 src/window.c:2278
 msgid "Size (largest first)"
 msgstr "Bulk (biggest first)"
 
-#: src/dialogs.c:1528 src/window.c:2272
+#: src/dialogs.c:1531 src/window.c:2291
 msgid "Reversed"
 msgstr "Arse about face"
 
-#: src/dialogs.c:1582
+#: src/dialogs.c:1534 src/dialogs.c:1854 src/window.c:2298
+msgid "Gallery"
+msgstr "Gallery"
+
+#: src/dialogs.c:1535 src/window.c:2298
+msgid "Details"
+msgstr "Whole damn log"
+
+#: src/dialogs.c:1593
 msgid ""
 "None. When millerX asks before running something, “Trusted” adds it here."
 msgstr ""
 "None. When millerX asks before executin' somethin', “Trusted” puts it here."
 
-#: src/dialogs.c:1596
+#: src/dialogs.c:1607
 msgid "Not trusted any more: it asks again"
 msgstr "Not trusted no more: it asks again, blast it"
 
-#: src/dialogs.c:1658
+#: src/dialogs.c:1669
 #, c-format
 msgid ""
 "%s goes into ~/.config/gtk-3.0/gtk.css, in a block marked as millerX's; the "
@@ -612,7 +637,7 @@ msgstr ""
 "o' that file stays put. GTK 3 programs take the colour when next they "
 "launch. Ye can strip our block out again here."
 
-#: src/dialogs.c:1662
+#: src/dialogs.c:1673
 msgid ""
 "millerX's block is taken out of ~/.config/gtk-3.0/gtk.css; the rest of that "
 "file stays. GTK 3 programs use the theme's colour again the next time they "
@@ -622,117 +647,117 @@ msgstr ""
 "that file stays put. GTK 3 programs return to the theme's colour when next "
 "they launch."
 
-#: src/dialogs.c:1665
+#: src/dialogs.c:1676
 msgid "Use this highlight in all GTK programs?"
 msgstr "Fly this highlight across all GTK programs?"
 
-#: src/dialogs.c:1665
+#: src/dialogs.c:1676
 msgid "Remove it from all GTK programs?"
 msgstr "Strike it from all GTK programs?"
 
-#: src/dialogs.c:1666
+#: src/dialogs.c:1677
 msgid "Use it"
 msgstr "Fly it"
 
-#: src/dialogs.c:1666
+#: src/dialogs.c:1677
 msgid "Remove"
 msgstr "Strike it"
 
-#: src/dialogs.c:1669
+#: src/dialogs.c:1680
 msgid "Couldn't write ~/.config/gtk-3.0/gtk.css"
 msgstr "Can't write ~/.config/gtk-3.0/gtk.css. Bloody uncooperative parchment."
 
-#: src/dialogs.c:1689
+#: src/dialogs.c:1700
 msgid "millerX settings"
 msgstr "millerX: Captain's orders"
 
-#: src/dialogs.c:1700
+#: src/dialogs.c:1711
 msgid "Look"
 msgstr "Livery"
 
 #. TRANSLATORS: a tab of the settings: how millerX behaves (clicks and drags, updates)
-#: src/dialogs.c:1708
+#: src/dialogs.c:1719
 msgid "Unleash"
 msgstr "Unleash"
 
-#: src/dialogs.c:1709 src/dialogs.c:1845
+#: src/dialogs.c:1720 src/dialogs.c:1856
 msgid "Thumbnails"
 msgstr "Little pictures"
 
-#: src/dialogs.c:1711
+#: src/dialogs.c:1722
 msgid "Programs"
 msgstr "Programs"
 
-#: src/dialogs.c:1712
+#: src/dialogs.c:1723
 msgid "Tools"
 msgstr "Tools"
 
 #. TRANSLATORS: a tab of the settings: servers (sftp, smb, rsh) and their passwords
-#: src/dialogs.c:1714
+#: src/dialogs.c:1725
 msgid "Network"
 msgstr "Open waters"
 
-#: src/dialogs.c:1728
+#: src/dialogs.c:1739
 msgid "Column dividers"
 msgstr "Column bulkheads"
 
-#: src/dialogs.c:1729
+#: src/dialogs.c:1740
 msgid "Follow the theme (20 % lighter / darker)"
 msgstr "Follow the theme (20 % lighter / darker)"
 
-#: src/dialogs.c:1730 src/dialogs.c:1758
+#: src/dialogs.c:1741 src/dialogs.c:1769
 msgid "Own colour"
 msgstr "Me own colour"
 
-#: src/dialogs.c:1747
+#: src/dialogs.c:1758
 msgid "Colour"
 msgstr "Colour"
 
-#: src/dialogs.c:1750
+#: src/dialogs.c:1761
 msgid "Width (px)"
 msgstr "Thickness (px)"
 
-#: src/dialogs.c:1752
+#: src/dialogs.c:1763
 msgid "Solid"
 msgstr "Solid as the hull"
 
-#: src/dialogs.c:1753
+#: src/dialogs.c:1764
 msgid "Fading at the ends"
 msgstr "Fading into the fog"
 
-#: src/dialogs.c:1755
+#: src/dialogs.c:1766
 msgid "Style"
 msgstr "Style"
 
-#: src/dialogs.c:1756
+#: src/dialogs.c:1767
 msgid "Highlight colour"
 msgstr "Highlight colour"
 
-#: src/dialogs.c:1757
+#: src/dialogs.c:1768
 msgid "Follow the theme"
 msgstr "Follow the theme"
 
-#: src/dialogs.c:1774 src/window.c:2824
+#: src/dialogs.c:1785 src/window.c:2857
 msgid "millerX"
 msgstr "millerX"
 
-#: src/dialogs.c:1775
+#: src/dialogs.c:1786
 msgid "Use for all GTK programs…"
 msgstr "Fly across all GTK programs…"
 
-#: src/dialogs.c:1776
+#: src/dialogs.c:1787
 msgid "Remove from all"
 msgstr "Strike from all"
 
-#: src/dialogs.c:1782 src/dialogs.c:1797
+#: src/dialogs.c:1793 src/dialogs.c:1808
 msgid "System"
 msgstr "Shipwide"
 
-#: src/dialogs.c:1784
+#: src/dialogs.c:1795
 msgid "Browsing"
 msgstr "Navigation"
 
-#: src/dialogs.c:1787
+#: src/dialogs.c:1798
 msgid ""
 "Where new columns start. A column you drag keeps its own width; double-click "
 "its divider to bring it back to this one."
@@ -740,32 +765,32 @@ msgstr ""
 "Starting width for new columns. A column ye drag keeps its own width. Double-"
 "click its bulkhead to reset it to this one."
 
-#: src/dialogs.c:1789
+#: src/dialogs.c:1800
 msgid "Column width (px)"
 msgstr "Column width (px)"
 
-#: src/dialogs.c:1790
+#: src/dialogs.c:1801
 msgid "Folders first"
 msgstr "Holds first"
 
-#: src/dialogs.c:1792
+#: src/dialogs.c:1803
 msgid "Sort by name"
 msgstr "Order by name"
 
-#: src/dialogs.c:1793
+#: src/dialogs.c:1804
 msgid "Show hidden files when millerX starts"
 msgstr "Reveal stashed charts when millerX sets sail"
 
-#: src/dialogs.c:1795
+#: src/dialogs.c:1806
 msgid "Hidden files"
 msgstr "Stashed charts"
 
-#: src/dialogs.c:1798
+#: src/dialogs.c:1809
 msgid "English"
 msgstr "English, the boring bastard's tongue"
 
 #. its file is gone
-#: src/dialogs.c:1810
+#: src/dialogs.c:1821
 msgid ""
 "System: the language your computer is set to (English where there is no "
 "translation). Takes effect the next time millerX starts."
@@ -773,11 +798,11 @@ msgstr ""
 "System: whatever tongue yer machine speaks (English where there's no "
 "translation). Takes hold next time millerX sets sail."
 
-#: src/dialogs.c:1815
+#: src/dialogs.c:1826
 msgid "Your own…"
 msgstr "Yer own…"
 
-#: src/dialogs.c:1816
+#: src/dialogs.c:1827
 #, c-format
 msgid ""
 "Add a language file (.po or .mo), for example one from millerX's extras on "
@@ -788,48 +813,44 @@ msgstr ""
 "To write yer own, copy %s and fill in the msgstr lines; whatever ye leave "
 "empty stays plain bloody English."
 
-#: src/dialogs.c:1824 src/dialogs.c:1826
+#: src/dialogs.c:1835 src/dialogs.c:1837
 msgid "Language"
 msgstr "Tongue"
 
-#: src/dialogs.c:1830
+#: src/dialogs.c:1841
 msgid "Takes effect after a restart."
 msgstr "Takes hold after ye set sail again."
 
-#: src/dialogs.c:1832 src/window.c:123
+#: src/dialogs.c:1843 src/window.c:123
 msgid "Restart now"
 msgstr "Set sail again, now"
 
-#: src/dialogs.c:1837
+#: src/dialogs.c:1848
 msgid "Preview"
 msgstr "The spyglass"
 
-#: src/dialogs.c:1840
+#: src/dialogs.c:1851
 msgid "Minimum width (px)"
 msgstr "Narrowest allowed (px)"
 
 #. it takes the rest of the window
-#: src/dialogs.c:1841
+#: src/dialogs.c:1852
 msgid "Show names under thumbnails"
 msgstr "Put names beneath the little pictures"
 
-#: src/dialogs.c:1843
-msgid "Gallery"
-msgstr "Gallery"
-
-#: src/dialogs.c:1847
+#: src/dialogs.c:1858
 msgid "Always"
 msgstr "Always, damn it"
 
-#: src/dialogs.c:1848
+#: src/dialogs.c:1859
 msgid "Not in network folders"
 msgstr "Not in distant network holds"
 
-#: src/dialogs.c:1849
+#: src/dialogs.c:1860
 msgid "Never (plain icons)"
 msgstr "Never (badges only)"
 
-#: src/dialogs.c:1852
+#: src/dialogs.c:1863
 msgid ""
 "Pictures in the gallery under a folder. A file you click is always shown "
 "big. Network folders (NFS, Samba, sshfs) can be slow with them."
@@ -838,27 +859,27 @@ msgstr ""
 "big view. Network holds (NFS, Samba, sshfs) can be slow with these. Bloody "
 "long supply lines."
 
-#: src/dialogs.c:1854 src/places.c:995
+#: src/dialogs.c:1865 src/places.c:995
 msgid "Show"
 msgstr "Show"
 
-#: src/dialogs.c:1856
+#: src/dialogs.c:1867
 msgid "Tiny (about 64 px)"
 msgstr "Tiny (about 64 px)"
 
-#: src/dialogs.c:1857
+#: src/dialogs.c:1868
 msgid "Small (about 100 px)"
 msgstr "Small (about 100 px)"
 
-#: src/dialogs.c:1858
+#: src/dialogs.c:1869
 msgid "Medium (about 200 px)"
 msgstr "Medium (about 200 px)"
 
-#: src/dialogs.c:1859
+#: src/dialogs.c:1870
 msgid "Large (about 400 px)"
 msgstr "Large (about 400 px)"
 
-#: src/dialogs.c:1863
+#: src/dialogs.c:1874
 msgid ""
 "How big the gallery's pictures are. Large ones are made again the first time "
 "(bigger thumbnails, a bigger cache); a wide pane gets more of them per row, "
@@ -868,59 +889,60 @@ msgstr ""
 "with larger thumbnails and a larger stash. A wider pane fits more per row. "
 "It won't make the pictures bigger, ye greedy sod."
 
-#: src/dialogs.c:1867
+#: src/dialogs.c:1878
 msgid "Cache (shared with Thunar)"
 msgstr "Picture stash (shared with Thunar)"
 
-#: src/dialogs.c:1868
+#: src/dialogs.c:1879
 msgid "measuring…"
 msgstr "weighing the haul…"
 
-#: src/dialogs.c:1870
+#: src/dialogs.c:1881
 msgid "Clear…"
 msgstr "Scrap…"
 
-#: src/dialogs.c:1874
+#: src/dialogs.c:1885
 msgid "Now"
 msgstr "Now"
 
-#: src/dialogs.c:1877
+#: src/dialogs.c:1888
 msgid "Keep at most (MB)"
 msgstr "Stow no more than (MB)"
 
-#: src/dialogs.c:1880
+#: src/dialogs.c:1891
 msgid "Forget unused after (days)"
 msgstr "Scrap unused after (days)"
 
-#: src/dialogs.c:1881
+#: src/dialogs.c:1892
 msgid "Once a day when millerX starts"
 msgstr "Once a day when millerX sets sail"
 
-#: src/dialogs.c:1883
+#: src/dialogs.c:1894
 msgid "Clean up"
 msgstr "Swab the deck"
 
-#: src/dialogs.c:1885
+#: src/dialogs.c:1896
 msgid "Optional helpers (millerX works without them; untick to not use one)"
 msgstr "Optional crew (millerX sails without 'em, untick to sack one)"
 
-#: src/dialogs.c:1888
-msgid "Folders sorted their own way (all others: by name)"
-msgstr "Holds with their own orders (all others: by name)"
+#: src/dialogs.c:1899
+msgid ""
+"Folders with their own order or view (all others: by name, as a gallery)"
+msgstr "Folders stowed their own bloody way (all others: by name, as a gallery)"
 
-#: src/dialogs.c:1898
+#: src/dialogs.c:1909
 msgid "Recognise files"
 msgstr "Sniffin' out the bloody cargo"
 
-#: src/dialogs.c:1900
+#: src/dialogs.c:1911
 msgid "By name, like other file managers"
 msgstr "By the label, like every other lazy ship"
 
-#: src/dialogs.c:1901
+#: src/dialogs.c:1912
 msgid "By content, when you open a file"
 msgstr "By what's inside, when ye crack open a crate"
 
-#: src/dialogs.c:1904
+#: src/dialogs.c:1915
 msgid ""
 "Other file managers go by the name: a “holiday.jpg” that is really a program "
 "shows as a picture and opens in the picture viewer. By content, millerX also "
@@ -938,20 +960,20 @@ msgstr ""
 "opens it. The flags in the lists stay by label. It ain't no bloody plague "
 "doctor: it catches cargo in disguise, not every dirty trick."
 
-#: src/dialogs.c:1909
+#: src/dialogs.c:1920
 msgid "Recognise"
 msgstr "Sniff"
 
-#: src/dialogs.c:1910 src/dialogs.c:1917 src/window.c:964 src/window.c:1005
+#: src/dialogs.c:1921 src/dialogs.c:1928 src/window.c:964 src/window.c:1005
 #: src/window.c:1056
 msgid "Run"
 msgstr "Execute"
 
-#: src/dialogs.c:1911
+#: src/dialogs.c:1922
 msgid "Ask before running programs, scripts and launchers"
 msgstr "Ask before executin' programs, scripts an' launchers"
 
-#: src/dialogs.c:1914
+#: src/dialogs.c:1925
 msgid ""
 "On: a double-click on a program, a script or a launcher (.desktop) says what "
 "it is and asks first; what you trusted runs at once. Off: everything runs at "
@@ -962,11 +984,11 @@ msgstr ""
 "thing runs at once, no questions, even a “holiday.jpg” that's a program in "
 "disguise."
 
-#: src/dialogs.c:1918
+#: src/dialogs.c:1929
 msgid "Trust system programs (owned by root)"
 msgstr "Trust the ship's programs (owned by root)"
 
-#: src/dialogs.c:1921
+#: src/dialogs.c:1932
 msgid ""
 "On: what your distribution installed runs without asking, also after "
 "updates: a program, script or launcher that belongs to root, in folders that "
@@ -983,15 +1005,15 @@ msgstr ""
 "there. Yer own files (home, downloads, USB sticks) still ask. Off: those ask "
 "too, an' “Trusted” remembers 'em while they stay the same file."
 
-#: src/dialogs.c:1929
+#: src/dialogs.c:1940
 msgid "Trusted (they run without asking while they stay the same file):"
 msgstr "Trusted (they run without askin' while they stay the same file):"
 
-#: src/dialogs.c:1935 src/dialogs.c:2239 src/window.c:2420 src/window.c:2483
+#: src/dialogs.c:1946 src/dialogs.c:2250 src/window.c:2453 src/window.c:2516
 msgid "Compare"
 msgstr "Compare"
 
-#: src/dialogs.c:1938
+#: src/dialogs.c:1949
 msgid ""
 "Two files selected → Compare. \"auto\": meld, kdiff3, kompare or diffuse, "
 "whichever is there; none: the differences as text. Or your own command (the "
@@ -1001,11 +1023,11 @@ msgstr ""
 "whichever be aboard; none: the differences as plain text. Or yer own command "
 "(the two files go at its end)."
 
-#: src/dialogs.c:1941
+#: src/dialogs.c:1952
 msgid "Compare with"
 msgstr "Compare with"
 
-#: src/dialogs.c:1943
+#: src/dialogs.c:1954
 msgid ""
 "Tools are part of millerX, not something added from outside. Each is off "
 "until you switch it on."
@@ -1013,15 +1035,15 @@ msgstr ""
 "Tools are part of millerX, not some flotsam from outside. Each one's off "
 "till ye switch it on."
 
-#: src/dialogs.c:1949 src/git.c:479
+#: src/dialogs.c:1960 src/git.c:479
 msgid "Git"
 msgstr "Git"
 
-#: src/dialogs.c:1952
+#: src/dialogs.c:1963
 msgid "Colour file names by their Git state"
 msgstr "Colour file names by their Git state"
 
-#: src/dialogs.c:1956
+#: src/dialogs.c:1967
 msgid ""
 "Inside a repository: green for new files, red for changed ones; a folder "
 "shows what's in it. millerX asks git about the folder you look at, and again "
@@ -1035,15 +1057,15 @@ msgstr ""
 "ones. A repository whose own settings could make git run programs (filters, "
 "includes) stays uncoloured."
 
-#: src/dialogs.c:1963
+#: src/dialogs.c:1974
 msgid "Devices"
 msgstr "Devices"
 
-#: src/dialogs.c:1964
+#: src/dialogs.c:1975
 msgid "Automount: a stick plugged in mounts itself and opens a window"
 msgstr "Automount: a stick plugged in mounts itself an' opens a window"
 
-#: src/dialogs.c:1967
+#: src/dialogs.c:1978
 msgid ""
 "Off: millerX only tells you what was plugged in (its name, device, file "
 "system and size), with a button to mount it; you see where it was mounted, "
@@ -1057,19 +1079,19 @@ msgstr ""
 "switches it off. On: sticks, cards an' discs mount themselves an' open in a "
 "new window. Encrypted ones always wait for ye."
 
-#: src/dialogs.c:1977
+#: src/dialogs.c:1988
 msgid "Clicks and drags"
 msgstr "Clicks an' drags"
 
-#: src/dialogs.c:1979
+#: src/dialogs.c:1990
 msgid "Classic: right-click selects"
 msgstr "Classic: right-click selects"
 
-#: src/dialogs.c:1980
+#: src/dialogs.c:1991
 msgid "Unleashed: right-click and drag only hold"
 msgstr "Unleashed: right-click an' drag only hold"
 
-#: src/dialogs.c:1983
+#: src/dialogs.c:1994
 msgid ""
 "Classic: a right-click selects what it is on (and opens a folder); a drag "
 "carries the selection. Also the way for touch screens. Unleashed: a right-"
@@ -1085,15 +1107,15 @@ msgstr ""
 "an' a hold kept still under a drag opens, so ye can go below an' drop it "
 "inside."
 
-#: src/dialogs.c:1989
+#: src/dialogs.c:2000
 msgid "Updates"
 msgstr "Updates"
 
-#: src/dialogs.c:1990
+#: src/dialogs.c:2001
 msgid "Offer a restart when millerX was updated"
 msgstr "Offer a restart when millerX was updated"
 
-#: src/dialogs.c:1993
+#: src/dialogs.c:2004
 msgid ""
 "After a package upgrade the running millerX is still the old one. On: a bar "
 "says so, with “Restart now”, and your windows come back where they were. "
@@ -1103,46 +1125,46 @@ msgstr ""
 "says so, with “Restart now”, an' yer windows come back where they were. Off: "
 "no bar; the new version sails next time ye start millerX."
 
-#: src/dialogs.c:2049
+#: src/dialogs.c:2060
 msgid "Files in Miller columns, from / to where you are."
 msgstr "Charts in Miller columns, from / to yer current berth."
 
-#: src/dialogs.c:2136
+#: src/dialogs.c:2147
 msgid "✗ matches none of them"
 msgstr "✗ not a match among the lot. Bloody suspicious."
 
-#: src/dialogs.c:2139
+#: src/dialogs.c:2150
 #, c-format
 msgid "✓ matches %s"
 msgstr "✓ matches %s. Cargo checks out."
 
-#: src/dialogs.c:2143
+#: src/dialogs.c:2154
 msgid "…when the file is read"
 msgstr "…once the chart's been read"
 
-#: src/dialogs.c:2166
+#: src/dialogs.c:2177
 #, c-format
 msgid "✗ couldn't read the file: %s"
 msgstr "✗ can't read the chart: %s"
 
-#: src/dialogs.c:2209
+#: src/dialogs.c:2220
 #, c-format
 msgid "Checksums: %s"
 msgstr "Cargo seals: %s"
 
-#: src/dialogs.c:2212
+#: src/dialogs.c:2223
 msgid "_Close"
 msgstr "_Shut it"
 
-#: src/dialogs.c:2224
+#: src/dialogs.c:2235
 msgid "reading…"
 msgstr "inspecting the seals…"
 
-#: src/dialogs.c:2232 src/window.c:2391 src/window.c:2473 src/window.c:2520
+#: src/dialogs.c:2243 src/window.c:2424 src/window.c:2506 src/window.c:2553
 msgid "Copy"
 msgstr "Copy"
 
-#: src/dialogs.c:2242
+#: src/dialogs.c:2253
 msgid "paste the checksum you were given"
 msgstr "paste the cargo seal ye were given"
 
@@ -2401,9 +2423,9 @@ msgstr "Switchin' %s off …"
 msgid "%s (%s) is mounted at %s"
 msgstr "%s (%s) is mounted at %s"
 
-#: src/places.c:987 src/window.c:961 src/window.c:1142 src/window.c:2374
-#: src/window.c:2377 src/window.c:2456 src/window.c:2458 src/window.c:2506
-#: src/window.c:2509
+#: src/places.c:987 src/window.c:961 src/window.c:1142 src/window.c:2407
+#: src/window.c:2410 src/window.c:2489 src/window.c:2491 src/window.c:2539
+#: src/window.c:2542
 msgid "Open"
 msgstr "Open"
 
@@ -2429,7 +2451,7 @@ msgstr "Mount"
 msgid "Hidden. Settings → Network shows it again."
 msgstr "Hidden. Captain's orders → Open waters shows it again."
 
-#: src/places.c:1117 src/window.c:2375 src/window.c:2507
+#: src/places.c:1117 src/window.c:2408 src/window.c:2540
 msgid "Open in new window"
 msgstr "Open in a fresh window"
 
@@ -2458,7 +2480,7 @@ msgstr "Look again (F5)"
 msgid "Drive connected: %s (drive button to open)"
 msgstr "Drive aboard: %s (use the drive button to open)"
 
-#: src/preview.c:1482
+#: src/preview.c:1794
 #, c-format
 msgid ""
 "%llu entry:\n"
@@ -2473,7 +2495,7 @@ msgstr[1] ""
 "%llu prizes aboard:\n"
 "%s… and %llu more"
 
-#: src/preview.c:1486
+#: src/preview.c:1798
 #, c-format
 msgid ""
 "%llu entry:\n"
@@ -2488,21 +2510,21 @@ msgstr[1] ""
 "%llu prizes aboard:\n"
 "%s"
 
-#: src/preview.c:1508
+#: src/preview.c:1820
 #, c-format
 msgid "%llu here, %llu file in total%s"
 msgid_plural "%llu here, %llu files in total%s"
 msgstr[0] "%llu here, %llu chart in all%s"
 msgstr[1] "%llu here, %llu charts in all%s"
 
-#: src/preview.c:1511
+#: src/preview.c:1823
 #, c-format
 msgid "%llu file in total%s"
 msgid_plural "%llu files in total%s"
 msgstr[0] "%llu chart in all%s"
 msgstr[1] "%llu charts in all%s"
 
-#: src/preview.c:1625
+#: src/preview.c:1937
 #, c-format
 msgid "<b>%u item selected</b>"
 msgid_plural "<b>%u items selected</b>"
@@ -2510,40 +2532,40 @@ msgstr[0] "<b>%u prize picked</b>"
 msgstr[1] "<b>%u prizes picked</b>"
 
 #. on a server: its address
-#: src/preview.c:1681 src/preview.c:1827
+#: src/preview.c:1993 src/preview.c:2139
 msgid "Where"
 msgstr "Berth"
 
-#: src/preview.c:1683
+#: src/preview.c:1995
 msgid "Device"
 msgstr "Vessel"
 
-#: src/preview.c:1685
+#: src/preview.c:1997
 msgid "File system"
 msgstr "Hull type"
 
-#: src/preview.c:1694
+#: src/preview.c:2006
 #, c-format
 msgid "%s free of %s"
 msgstr "%s free of %s"
 
-#: src/preview.c:1695
+#: src/preview.c:2007
 msgid "Space"
 msgstr "Room"
 
-#: src/preview.c:1698
+#: src/preview.c:2010
 msgid "Used"
 msgstr "Stowed"
 
-#: src/preview.c:1768
+#: src/preview.c:2080
 msgid "Items"
 msgstr "Prizes"
 
-#: src/preview.c:1812
+#: src/preview.c:2124
 msgid "Deleted from"
 msgstr "Dragged from"
 
-#: src/preview.c:1820
+#: src/preview.c:2132
 msgid "Deleted"
 msgstr "Clapped in irons"
 
@@ -2614,31 +2636,31 @@ msgstr "Couldn't find a bloody scrap o' paper."
 msgid "Drag to resize, double-click for the default width"
 msgstr "Drag to resize. Double-click for the usual width."
 
-#: src/sorting.c:116
+#: src/sorting.c:151
 msgid "date, oldest first"
 msgstr "date, oldest first"
 
-#: src/sorting.c:116
+#: src/sorting.c:151
 msgid "date, newest first"
 msgstr "date, freshest first"
 
-#: src/sorting.c:117
+#: src/sorting.c:152
 msgid "size, smallest first"
 msgstr "bulk, smallest first"
 
-#: src/sorting.c:117
+#: src/sorting.c:152
 msgid "size, largest first"
 msgstr "bulk, biggest first"
 
-#: src/sorting.c:118
+#: src/sorting.c:153
 msgid "type, Z to A"
 msgstr "kind, Z to A"
 
-#: src/sorting.c:118
+#: src/sorting.c:153
 msgid "type"
 msgstr "kind"
 
-#: src/sorting.c:119
+#: src/sorting.c:154
 msgid "name, Z to A"
 msgstr "name, Z to A"
 
@@ -2726,7 +2748,7 @@ msgstr "Emptying the brig…"
 msgid "Put back"
 msgstr "Haul back"
 
-#: src/trash.c:693 src/window.c:2404 src/window.c:2477 src/window.c:2531
+#: src/trash.c:693 src/window.c:2437 src/window.c:2510 src/window.c:2564
 msgid "Delete permanently…"
 msgstr "Sink for good…"
 
@@ -2873,7 +2895,7 @@ msgstr ""
 "This needs the Captain's authority. Keep yer grubby hands where I can see "
 "'em."
 
-#: src/window.c:293 src/window.c:2423 src/window.c:2537
+#: src/window.c:293 src/window.c:2456 src/window.c:2570
 msgid "Open as root…"
 msgstr "Open as Captain…"
 
@@ -3288,171 +3310,186 @@ msgstr "Can't set the default program. Mutinous bastard."
 msgid "%s opens with %s now"
 msgstr "%s now answers to %s"
 
-#: src/window.c:2259
+#: src/window.c:2277
+msgid "Sort by"
+msgstr "Stow the lot by"
+
+#: src/window.c:2278
 msgid "Date modified (newest first)"
 msgstr "Last meddled with (freshest first)"
 
-#: src/window.c:2278
-msgid "Back to name"
-msgstr "Back to names"
+#: src/window.c:2297
+msgid "View"
+msgstr "Squint at it as"
 
-#: src/window.c:2284
+#: src/window.c:2310
+msgid "Back to normal"
+msgstr "Back to bloody port"
+
+#: src/window.c:2311
+msgid "By name, as a gallery"
+msgstr "By name, as a gallery"
+
+#: src/window.c:2317
 #, c-format
-msgid "Sort “%s”"
-msgstr "Order “%s”"
+msgid "Show “%s”"
+msgstr "Gawk at “%s”"
 
-#: src/window.c:2329
+#: src/window.c:2362
 msgid "Set default"
 msgstr "Make default"
 
-#: src/window.c:2339
+#: src/window.c:2372
 msgid "Other application…"
 msgstr "Some other swab…"
 
-#: src/window.c:2342
+#: src/window.c:2375
 msgid "Check file type"
 msgstr "Sniff the barrel"
 
-#: src/window.c:2345
+#: src/window.c:2378
 msgid "Open with"
 msgstr "Open with"
 
-#: src/window.c:2385 src/window.c:2467 src/window.c:2514
+#: src/window.c:2418 src/window.c:2500 src/window.c:2547
 msgid "Extract here"
 msgstr "Unpack here"
 
-#: src/window.c:2386 src/window.c:2468 src/window.c:2515
+#: src/window.c:2419 src/window.c:2501 src/window.c:2548
 msgid "Extract to…"
 msgstr "Unpack into…"
 
-#: src/window.c:2388 src/window.c:2470 src/window.c:2517
+#: src/window.c:2421 src/window.c:2503 src/window.c:2550
 msgid "Compress…"
 msgstr "Pack into a chest…"
 
-#: src/window.c:2390 src/window.c:2472 src/window.c:2519
+#: src/window.c:2423 src/window.c:2505 src/window.c:2552
 msgid "Cut"
 msgstr "Cut"
 
-#: src/window.c:2394 src/window.c:2523
+#: src/window.c:2427 src/window.c:2556
 #, c-format
 msgid "Paste into “%s”"
 msgstr "Unload into “%s”"
 
-#: src/window.c:2399 src/window.c:2407
+#: src/window.c:2432 src/window.c:2440
 msgid "Paste"
 msgstr "Unload here"
 
-#: src/window.c:2402 src/window.c:2475 src/window.c:2529
+#: src/window.c:2435 src/window.c:2508 src/window.c:2562
 msgid "Rename…"
 msgstr "Rechristen…"
 
-#: src/window.c:2403 src/window.c:2476 src/window.c:2530
+#: src/window.c:2436 src/window.c:2509 src/window.c:2563
 msgid "Move to trash"
 msgstr "Clap in the brig"
 
-#: src/window.c:2410
+#: src/window.c:2443
 msgid "New folder…"
 msgstr "New hold…"
 
-#: src/window.c:2411
+#: src/window.c:2444
 msgid "New file…"
 msgstr "New chart…"
 
 #. the highlighted folder, else this column's own
-#: src/window.c:2413 src/window.c:2534
+#: src/window.c:2446 src/window.c:2567
 msgid "Open terminal here"
 msgstr "Open the quarterdeck here"
 
 #. the held item, in its column's repository
-#: src/window.c:2416 src/window.c:2479 src/window.c:2542
+#: src/window.c:2449 src/window.c:2512 src/window.c:2575
 msgid "Copy path"
 msgstr "Copy path"
 
-#: src/window.c:2418 src/window.c:2481 src/window.c:2539
+#: src/window.c:2451 src/window.c:2514 src/window.c:2572
 msgid "Checksums…"
 msgstr "Inspect cargo seals…"
 
-#: src/window.c:2421 src/window.c:2535
+#: src/window.c:2454 src/window.c:2568
 msgid "Add to bookmarks"
 msgstr "Mark this port"
 
-#: src/window.c:2425 src/window.c:2484 src/window.c:2544
+#: src/window.c:2458 src/window.c:2517 src/window.c:2577
 msgid "Properties…"
 msgstr "Inspect…"
 
-#: src/window.c:2427 src/window.c:2862
+#: src/window.c:2460 src/window.c:2895
 msgid "Show hidden files"
 msgstr "Reveal stashed charts"
 
-#: src/window.c:2462
+#: src/window.c:2495
 msgid "Show in column"
 msgstr "Show in column"
 
-#: src/window.c:2479
+#: src/window.c:2512
 msgid "Copy paths"
 msgstr "Copy paths"
 
-#: src/window.c:2833
+#: src/window.c:2866
 msgid "Parent folder (Backspace, Alt+Up)"
 msgstr "Up to the parent hold (Backspace, Alt+Up)"
 
-#: src/window.c:2835
+#: src/window.c:2868
 msgid "Home (Alt+Home)"
 msgstr "Home port (Alt+Home)"
 
-#: src/window.c:2837
+#: src/window.c:2870
 msgid "Computer: disks, USB sticks, network (Alt+/)"
 msgstr "The fleet: disks, USB sticks, network (Alt+/)"
 
-#: src/window.c:2841
+#: src/window.c:2874
 msgid "Bookmarks (Ctrl+B; Ctrl+D adds this folder)"
 msgstr "Marked ports (Ctrl+B; Ctrl+D marks this hold)"
 
-#: src/window.c:2846
+#: src/window.c:2879
 msgid "New window"
 msgstr "Fresh window"
 
-#: src/window.c:2852
+#: src/window.c:2885
 msgid "Open this folder as root…"
 msgstr "Open this hold as Captain…"
 
-#: src/window.c:2858
+#: src/window.c:2891
 msgid "Search here…"
 msgstr "Ransack here…"
 
-#: src/window.c:2868
+#: src/window.c:2901
 msgid "Settings…"
 msgstr "Captain's orders…"
 
-#: src/window.c:2871
+#: src/window.c:2904
 msgid "About millerX"
 msgstr "The tale o' millerX"
 
-#: src/window.c:2921
+#: src/window.c:2954
 msgid ""
 "<b>You are root:</b> every change here is made as administrator. Be careful."
 msgstr ""
 "<b>Ye be the Captain:</b> every change here uses administrator powers. Mind "
 "what ye're doing, ye reckless bastard."
 
-#: src/window.c:3011 src/window.c:3019
+#: src/window.c:3044 src/window.c:3052
 msgid "Not now"
 msgstr "Not now, ye impatient sod"
 
-#: src/window.c:3011
+#: src/window.c:3044
 msgid ""
 "Files are still being copied, moved or packed. Restart when that is done."
 msgstr ""
 "Cargo's still bein' copied, hauled or packed. Set sail again when the lazy "
 "bastards are done."
 
-#: src/window.c:3019
+#: src/window.c:3052
 msgid "Files are still being deleted. Restart when that is done."
 msgstr "Files are still bein' sunk. Restart when that's done."
 
-#: src/window.c:3059
+#: src/window.c:3092
 msgid "Couldn't restart millerX"
 msgstr "millerX won't set sail again. Bloody mutiny."
+
+#~ msgid "Sort by name again"
+#~ msgstr "Names, once more"
 
 #, c-format
 #~ msgid "Pack “%s” into an archive in the same folder:"
