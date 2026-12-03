@@ -1412,8 +1412,9 @@ void column_apply_sort(Column *c)
             g_string_append_printf(t, _("sorted by %s"), d);
             g_free(d);
         }
-        if (c->sort.details)
-            g_string_append_printf(t, "%s%s", t->len ? " · " : "", _("details"));
+        if (c->sort.view != VIEW_DEFAULT)      /* its own view, not the one all folders have */
+            g_string_append_printf(t, "%s%s", t->len ? " · " : "",
+                                   c->sort.view == VIEW_DETAILS ? _("details") : _("gallery"));
         char *m = g_markup_printf_escaped("<small>%s</small>", t->str);
         gtk_label_set_markup(GTK_LABEL(c->sortlabel), m);
         g_free(m);
@@ -1528,7 +1529,7 @@ Column *column_new(Win *w, GFile *gfile, GPtrArray *chain)
     gtk_widget_set_opacity(c->sortlabel, 0.7);
     GtkWidget *x = gtk_button_new_from_icon_name("window-close-symbolic", GTK_ICON_SIZE_MENU);
     gtk_button_set_relief(GTK_BUTTON(x), GTK_RELIEF_NONE);
-    gtk_widget_set_tooltip_text(x, _("Back to normal: by name, as a gallery"));
+    gtk_widget_set_tooltip_text(x, _("Back to normal: by name, in the view all folders have"));
     g_signal_connect(x, "clicked", G_CALLBACK(sortbar_reset), c);
     c->sortbar = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 4);
     g_object_set(c->sortbar, "margin-start", 6, NULL);

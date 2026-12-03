@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: millerx\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 18:11+0200\n"
+"POT-Creation-Date: 2026-12-03 09:25+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -106,11 +106,11 @@ msgstr ""
 #: src/netset.c:215 src/netset.c:651 src/netstore.c:222 src/udisks.c:561
 #: src/window.c:306 src/window.c:317 src/window.c:960 src/window.c:1003
 #: src/window.c:1052 src/window.c:1140 src/window.c:1816 src/window.c:1922
-#: src/window.c:2941
+#: src/window.c:2954
 msgid "Cancel"
 msgstr ""
 
-#: src/column.c:1348 src/sorting.c:154
+#: src/column.c:1348 src/sorting.c:165
 msgid "name"
 msgstr ""
 
@@ -137,12 +137,16 @@ msgstr ""
 msgid "sorted by %s"
 msgstr ""
 
-#: src/column.c:1416
+#: src/column.c:1417
 msgid "details"
 msgstr ""
 
-#: src/column.c:1531 src/dialogs.c:1539
-msgid "Back to normal: by name, as a gallery"
+#: src/column.c:1417
+msgid "gallery"
+msgstr ""
+
+#: src/column.c:1532 src/dialogs.c:1539
+msgid "Back to normal: by name, in the view all folders have"
 msgstr ""
 
 #: src/dialogs.c:20
@@ -245,7 +249,7 @@ msgstr ""
 
 #. folders as the folder is; files the same without x (a folder needs x to be entered, a file
 #. * usually shouldn't have it) and without setuid, setgid, sticky
-#: src/dialogs.c:478 src/preview.c:1942
+#: src/dialogs.c:478 src/preview.c:2007
 msgid "Files"
 msgstr ""
 
@@ -285,8 +289,8 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: src/dialogs.c:606 src/dialogs.c:1529 src/preview.c:1488 src/preview.c:2075
-#: src/window.c:2279
+#: src/dialogs.c:606 src/dialogs.c:1529 src/preview.c:1553 src/preview.c:2140
+#: src/window.c:2292
 msgid "Type"
 msgstr ""
 
@@ -300,7 +304,7 @@ msgstr ""
 
 #. the folders' contents counted in the background, the files' added
 #: src/dialogs.c:621 src/dialogs.c:646 src/dialogs.c:1103 src/dialogs.c:1115
-#: src/dialogs.c:1877 src/preview.c:1487 src/preview.c:1941 src/preview.c:2078
+#: src/dialogs.c:1877 src/preview.c:1552 src/preview.c:2006 src/preview.c:2143
 msgid "Size"
 msgstr ""
 
@@ -312,7 +316,7 @@ msgstr ""
 msgid "Free space"
 msgstr ""
 
-#: src/dialogs.c:649 src/preview.c:1489 src/preview.c:2085
+#: src/dialogs.c:649 src/preview.c:1554 src/preview.c:2150
 msgid "Modified"
 msgstr ""
 
@@ -325,7 +329,7 @@ msgid "Created"
 msgstr ""
 
 #: src/dialogs.c:665 src/dialogs.c:682 src/dialogs.c:1119 src/dialogs.c:1127
-#: src/preview.c:1491 src/preview.c:2114
+#: src/preview.c:1556 src/preview.c:2179
 msgid "Owner"
 msgstr ""
 
@@ -367,7 +371,7 @@ msgstr ""
 msgid "Set the permissions of all files and folders in this folder"
 msgstr ""
 
-#: src/dialogs.c:726 src/dialogs.c:1171 src/preview.c:1490 src/preview.c:2105
+#: src/dialogs.c:726 src/dialogs.c:1171 src/preview.c:1555 src/preview.c:2170
 msgid "Permissions"
 msgstr ""
 
@@ -572,7 +576,7 @@ msgstr ""
 msgid "None. Right-click a folder → Show … to give it its own order or view."
 msgstr ""
 
-#: src/dialogs.c:1526 src/netset.c:231 src/preview.c:1472 src/window.c:2278
+#: src/dialogs.c:1526 src/netset.c:231 src/preview.c:1537 src/window.c:2291
 msgid "Name"
 msgstr ""
 
@@ -580,19 +584,21 @@ msgstr ""
 msgid "Date (newest first)"
 msgstr ""
 
-#: src/dialogs.c:1528 src/window.c:2278
+#: src/dialogs.c:1528 src/window.c:2291
 msgid "Size (largest first)"
 msgstr ""
 
-#: src/dialogs.c:1531 src/window.c:2291
+#: src/dialogs.c:1531 src/window.c:2304
 msgid "Reversed"
 msgstr ""
 
-#: src/dialogs.c:1534 src/dialogs.c:1854 src/window.c:2298
+#. TRANSLATORS: the toggle under a folder's details: its files as thumbnails …
+#: src/dialogs.c:1534 src/dialogs.c:1854 src/preview.c:880 src/window.c:2311
 msgid "Gallery"
 msgstr ""
 
-#: src/dialogs.c:1535 src/window.c:2298
+#. TRANSLATORS: … or as a list with size, date and the rest
+#: src/dialogs.c:1535 src/preview.c:882 src/window.c:2311
 msgid "Details"
 msgstr ""
 
@@ -710,7 +716,7 @@ msgstr ""
 msgid "Follow the theme"
 msgstr ""
 
-#: src/dialogs.c:1785 src/window.c:2857
+#: src/dialogs.c:1785 src/window.c:2870
 msgid "millerX"
 msgstr ""
 
@@ -887,7 +893,8 @@ msgstr ""
 
 #: src/dialogs.c:1899
 msgid ""
-"Folders with their own order or view (all others: by name, as a gallery)"
+"Folders with their own order or view (all others: by name, in the view all "
+"folders have)"
 msgstr ""
 
 #: src/dialogs.c:1909
@@ -952,7 +959,7 @@ msgstr ""
 msgid "Trusted (they run without asking while they stay the same file):"
 msgstr ""
 
-#: src/dialogs.c:1946 src/dialogs.c:2250 src/window.c:2453 src/window.c:2516
+#: src/dialogs.c:1946 src/dialogs.c:2250 src/window.c:2466 src/window.c:2529
 msgid "Compare"
 msgstr ""
 
@@ -1079,7 +1086,7 @@ msgstr ""
 msgid "reading…"
 msgstr ""
 
-#: src/dialogs.c:2243 src/window.c:2424 src/window.c:2506 src/window.c:2553
+#: src/dialogs.c:2243 src/window.c:2437 src/window.c:2519 src/window.c:2566
 msgid "Copy"
 msgstr ""
 
@@ -2257,9 +2264,9 @@ msgstr ""
 msgid "%s (%s) is mounted at %s"
 msgstr ""
 
-#: src/places.c:987 src/window.c:961 src/window.c:1142 src/window.c:2407
-#: src/window.c:2410 src/window.c:2489 src/window.c:2491 src/window.c:2539
-#: src/window.c:2542
+#: src/places.c:987 src/window.c:961 src/window.c:1142 src/window.c:2420
+#: src/window.c:2423 src/window.c:2502 src/window.c:2504 src/window.c:2552
+#: src/window.c:2555
 msgid "Open"
 msgstr ""
 
@@ -2285,7 +2292,7 @@ msgstr ""
 msgid "Hidden. Settings → Network shows it again."
 msgstr ""
 
-#: src/places.c:1117 src/window.c:2408 src/window.c:2540
+#: src/places.c:1117 src/window.c:2421 src/window.c:2553
 msgid "Open in new window"
 msgstr ""
 
@@ -2314,7 +2321,24 @@ msgstr ""
 msgid "Drive connected: %s (drive button to open)"
 msgstr ""
 
-#: src/preview.c:1794
+#. a button, not a round dot
+#: src/preview.c:886
+msgid ""
+"How every folder shows its files here (a folder can have its own: Show ▸)"
+msgstr ""
+
+#. TRANSLATORS: beside the Gallery | Details toggle: %s is the folder, which has a view of its own
+#: src/preview.c:912
+#, c-format
+msgid "“%s” has its own: details"
+msgstr ""
+
+#: src/preview.c:913
+#, c-format
+msgid "“%s” has its own: gallery"
+msgstr ""
+
+#: src/preview.c:1859
 #, c-format
 msgid ""
 "%llu entry:\n"
@@ -2325,7 +2349,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/preview.c:1798
+#: src/preview.c:1863
 #, c-format
 msgid ""
 "%llu entry:\n"
@@ -2336,21 +2360,21 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/preview.c:1820
+#: src/preview.c:1885
 #, c-format
 msgid "%llu here, %llu file in total%s"
 msgid_plural "%llu here, %llu files in total%s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/preview.c:1823
+#: src/preview.c:1888
 #, c-format
 msgid "%llu file in total%s"
 msgid_plural "%llu files in total%s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/preview.c:1937
+#: src/preview.c:2002
 #, c-format
 msgid "<b>%u item selected</b>"
 msgid_plural "<b>%u items selected</b>"
@@ -2358,40 +2382,40 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. on a server: its address
-#: src/preview.c:1993 src/preview.c:2139
+#: src/preview.c:2058 src/preview.c:2204
 msgid "Where"
 msgstr ""
 
-#: src/preview.c:1995
+#: src/preview.c:2060
 msgid "Device"
 msgstr ""
 
-#: src/preview.c:1997
+#: src/preview.c:2062
 msgid "File system"
 msgstr ""
 
-#: src/preview.c:2006
+#: src/preview.c:2071
 #, c-format
 msgid "%s free of %s"
 msgstr ""
 
-#: src/preview.c:2007
+#: src/preview.c:2072
 msgid "Space"
 msgstr ""
 
-#: src/preview.c:2010
+#: src/preview.c:2075
 msgid "Used"
 msgstr ""
 
-#: src/preview.c:2080
+#: src/preview.c:2145
 msgid "Items"
 msgstr ""
 
-#: src/preview.c:2124
+#: src/preview.c:2189
 msgid "Deleted from"
 msgstr ""
 
-#: src/preview.c:2132
+#: src/preview.c:2197
 msgid "Deleted"
 msgstr ""
 
@@ -2443,48 +2467,48 @@ msgstr ""
 msgid "Search in “%s” and the folders in it"
 msgstr ""
 
-#: src/settings.c:349
+#: src/settings.c:351
 msgid "Pick a language file: a .po or .mo file."
 msgstr ""
 
-#: src/settings.c:356
+#: src/settings.c:358
 msgid ""
 "A .po file needs msgfmt (gettext) to be checked, and it isn't installed."
 msgstr ""
 
-#: src/settings.c:365
+#: src/settings.c:367
 msgid "Couldn't make a temporary file."
 msgstr ""
 
-#: src/settings.c:652
+#: src/settings.c:654
 msgid "Drag to resize, double-click for the default width"
 msgstr ""
 
-#: src/sorting.c:151
+#: src/sorting.c:162
 msgid "date, oldest first"
 msgstr ""
 
-#: src/sorting.c:151
+#: src/sorting.c:162
 msgid "date, newest first"
 msgstr ""
 
-#: src/sorting.c:152
+#: src/sorting.c:163
 msgid "size, smallest first"
 msgstr ""
 
-#: src/sorting.c:152
+#: src/sorting.c:163
 msgid "size, largest first"
 msgstr ""
 
-#: src/sorting.c:153
+#: src/sorting.c:164
 msgid "type, Z to A"
 msgstr ""
 
-#: src/sorting.c:153
+#: src/sorting.c:164
 msgid "type"
 msgstr ""
 
-#: src/sorting.c:154
+#: src/sorting.c:165
 msgid "name, Z to A"
 msgstr ""
 
@@ -2568,7 +2592,7 @@ msgstr ""
 msgid "Put back"
 msgstr ""
 
-#: src/trash.c:693 src/window.c:2437 src/window.c:2510 src/window.c:2564
+#: src/trash.c:693 src/window.c:2450 src/window.c:2523 src/window.c:2577
 msgid "Delete permanently…"
 msgstr ""
 
@@ -2697,7 +2721,7 @@ msgid ""
 "This needs root rights."
 msgstr ""
 
-#: src/window.c:293 src/window.c:2456 src/window.c:2570
+#: src/window.c:293 src/window.c:2469 src/window.c:2583
 msgid "Open as root…"
 msgstr ""
 
@@ -3073,176 +3097,176 @@ msgstr ""
 msgid "%s opens with %s now"
 msgstr ""
 
-#: src/window.c:2277
+#: src/window.c:2290
 msgid "Sort by"
 msgstr ""
 
-#: src/window.c:2278
+#: src/window.c:2291
 msgid "Date modified (newest first)"
 msgstr ""
 
-#: src/window.c:2297
+#: src/window.c:2310
 msgid "View"
 msgstr ""
 
-#: src/window.c:2310
+#: src/window.c:2323
 msgid "Back to normal"
 msgstr ""
 
-#: src/window.c:2311
-msgid "By name, as a gallery"
+#: src/window.c:2324
+msgid "By name, in the view all folders have"
 msgstr ""
 
-#: src/window.c:2317
+#: src/window.c:2330
 #, c-format
 msgid "Show “%s”"
 msgstr ""
 
-#: src/window.c:2362
+#: src/window.c:2375
 msgid "Set default"
 msgstr ""
 
-#: src/window.c:2372
+#: src/window.c:2385
 msgid "Other application…"
 msgstr ""
 
-#: src/window.c:2375
+#: src/window.c:2388
 msgid "Check file type"
 msgstr ""
 
-#: src/window.c:2378
+#: src/window.c:2391
 msgid "Open with"
 msgstr ""
 
-#: src/window.c:2418 src/window.c:2500 src/window.c:2547
+#: src/window.c:2431 src/window.c:2513 src/window.c:2560
 msgid "Extract here"
 msgstr ""
 
-#: src/window.c:2419 src/window.c:2501 src/window.c:2548
+#: src/window.c:2432 src/window.c:2514 src/window.c:2561
 msgid "Extract to…"
 msgstr ""
 
-#: src/window.c:2421 src/window.c:2503 src/window.c:2550
+#: src/window.c:2434 src/window.c:2516 src/window.c:2563
 msgid "Compress…"
 msgstr ""
 
-#: src/window.c:2423 src/window.c:2505 src/window.c:2552
+#: src/window.c:2436 src/window.c:2518 src/window.c:2565
 msgid "Cut"
 msgstr ""
 
-#: src/window.c:2427 src/window.c:2556
+#: src/window.c:2440 src/window.c:2569
 #, c-format
 msgid "Paste into “%s”"
 msgstr ""
 
-#: src/window.c:2432 src/window.c:2440
+#: src/window.c:2445 src/window.c:2453
 msgid "Paste"
 msgstr ""
 
-#: src/window.c:2435 src/window.c:2508 src/window.c:2562
+#: src/window.c:2448 src/window.c:2521 src/window.c:2575
 msgid "Rename…"
 msgstr ""
 
-#: src/window.c:2436 src/window.c:2509 src/window.c:2563
+#: src/window.c:2449 src/window.c:2522 src/window.c:2576
 msgid "Move to trash"
 msgstr ""
 
-#: src/window.c:2443
+#: src/window.c:2456
 msgid "New folder…"
 msgstr ""
 
-#: src/window.c:2444
+#: src/window.c:2457
 msgid "New file…"
 msgstr ""
 
 #. the highlighted folder, else this column's own
-#: src/window.c:2446 src/window.c:2567
+#: src/window.c:2459 src/window.c:2580
 msgid "Open terminal here"
 msgstr ""
 
 #. the held item, in its column's repository
-#: src/window.c:2449 src/window.c:2512 src/window.c:2575
+#: src/window.c:2462 src/window.c:2525 src/window.c:2588
 msgid "Copy path"
 msgstr ""
 
-#: src/window.c:2451 src/window.c:2514 src/window.c:2572
+#: src/window.c:2464 src/window.c:2527 src/window.c:2585
 msgid "Checksums…"
 msgstr ""
 
-#: src/window.c:2454 src/window.c:2568
+#: src/window.c:2467 src/window.c:2581
 msgid "Add to bookmarks"
 msgstr ""
 
-#: src/window.c:2458 src/window.c:2517 src/window.c:2577
+#: src/window.c:2471 src/window.c:2530 src/window.c:2590
 msgid "Properties…"
 msgstr ""
 
-#: src/window.c:2460 src/window.c:2895
+#: src/window.c:2473 src/window.c:2908
 msgid "Show hidden files"
 msgstr ""
 
-#: src/window.c:2495
+#: src/window.c:2508
 msgid "Show in column"
 msgstr ""
 
-#: src/window.c:2512
+#: src/window.c:2525
 msgid "Copy paths"
 msgstr ""
 
-#: src/window.c:2866
+#: src/window.c:2879
 msgid "Parent folder (Backspace, Alt+Up)"
 msgstr ""
 
-#: src/window.c:2868
+#: src/window.c:2881
 msgid "Home (Alt+Home)"
 msgstr ""
 
-#: src/window.c:2870
+#: src/window.c:2883
 msgid "Computer: disks, USB sticks, network (Alt+/)"
 msgstr ""
 
-#: src/window.c:2874
+#: src/window.c:2887
 msgid "Bookmarks (Ctrl+B; Ctrl+D adds this folder)"
 msgstr ""
 
-#: src/window.c:2879
+#: src/window.c:2892
 msgid "New window"
 msgstr ""
 
-#: src/window.c:2885
+#: src/window.c:2898
 msgid "Open this folder as root…"
 msgstr ""
 
-#: src/window.c:2891
+#: src/window.c:2904
 msgid "Search here…"
 msgstr ""
 
-#: src/window.c:2901
+#: src/window.c:2914
 msgid "Settings…"
 msgstr ""
 
-#: src/window.c:2904
+#: src/window.c:2917
 msgid "About millerX"
 msgstr ""
 
-#: src/window.c:2954
+#: src/window.c:2967
 msgid ""
 "<b>You are root:</b> every change here is made as administrator. Be careful."
 msgstr ""
 
-#: src/window.c:3044 src/window.c:3052
+#: src/window.c:3057 src/window.c:3065
 msgid "Not now"
 msgstr ""
 
-#: src/window.c:3044
+#: src/window.c:3057
 msgid ""
 "Files are still being copied, moved or packed. Restart when that is done."
 msgstr ""
 
-#: src/window.c:3052
+#: src/window.c:3065
 msgid "Files are still being deleted. Restart when that is done."
 msgstr ""
 
-#: src/window.c:3092
+#: src/window.c:3105
 msgid "Couldn't restart millerX"
 msgstr ""

@@ -191,6 +191,7 @@ void look_load(void)
                     : !g_strcmp0(ts, "large") ? TSIZE_LARGE : TSIZE_MEDIUM;
     g_free(ts);
     LOOK.gallery_names = get_bool(kf, "look", "gallery_names", TRUE);
+    LOOK.folder_details = get_bool(kf, "look", "folder_details", FALSE);
     g_free(LOOK.language);
     LOOK.language = get_str(kf, "look", "language");
     g_free(LOOK.compare);
@@ -237,6 +238,7 @@ gboolean look_save(GError **err)
     g_key_file_set_integer(kf, "look", "preview_width", LOOK.preview_width);
     g_key_file_set_integer(kf, "look", "column_width", LOOK.column_width);
     g_key_file_set_boolean(kf, "look", "gallery_names", LOOK.gallery_names);
+    g_key_file_set_boolean(kf, "look", "folder_details", LOOK.folder_details);
     set_free(kf, "look", "language", LOOK.language ? LOOK.language : "system");
     g_key_file_set_string(kf, "look", "highlight_color", LOOK.highlight);
     g_key_file_set_boolean(kf, "browse", "folders_first", LOOK.folders_first);

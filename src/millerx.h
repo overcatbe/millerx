@@ -57,6 +57,8 @@ typedef struct {
     gboolean folders_first;
     gboolean show_hidden;   /* at start */
     gboolean gallery_names; /* a line with the name under each thumbnail */
+    gboolean folder_details; /* folders without a view of their own: a list with details, not a gallery
+                              * (the toggle in a folder's preview: random_guy, LQ) */
     char *highlight;        /* selection colour: "auto" (the theme's) or #rrggbb */
     int cache_max_mb;       /* thumbnail cache: shrink to this, least used first */
     int cache_days;         /* forget thumbnails unused this long */
@@ -127,15 +129,18 @@ gpointer obj_copy(gconstpointer src, gpointer data);   /* GCopyFunc for g_list_c
 /* ---- window (window.c) --------------------------------------------------- */
 /* ---- per-folder sorting (sorting.c) ------------------------------------------------ */
 typedef enum { SORT_NAME, SORT_DATE, SORT_SIZE, SORT_TYPE } SortBy;
+/* a folder's view: as all folders (the toggle in a folder's preview), or a gallery or details of its own */
+typedef enum { VIEW_DEFAULT, VIEW_GALLERY, VIEW_DETAILS } FolderView;
 typedef struct {
     SortBy by;
     gboolean reverse;       /* against the natural direction (date/size: newest/largest first) */
-    gboolean details;       /* the preview shows the folder as a list with details, not a gallery */
+    FolderView view;        /* its own view, or VIEW_DEFAULT */
+    gboolean details;       /* what the preview shows: a list with details (its own view, else the default) */
 } FolderSort;
 void sorting_load(void);
 gboolean sorting_get(const char *path, FolderSort *out);     /* TRUE: the folder has its own */
 void sorting_set(const char *path, SortBy by, gboolean reverse);   /* keeps the folder's view */
-void sorting_set_view(const char *path, gboolean details);         /* keeps the folder's order */
+void sorting_set_view(const char *path, gboolean details);         /* its own view; keeps its order */
 void sorting_clear(const char *path);
 GList *sorting_paths(void);                                  /* new strings, sorted */
 
@@ -199,6 +204,9 @@ struct Preview {
     GtkWidget *box, *image, *icon, *text, *text_scroll, *title, *details;
     GtkWidget *grid_scroll, *grid;   /* a folder's contents as thumbnails, under its details */
     GtkWidget *list_scroll, *list;   /* … or as a list with details (the folder's view: Details) */
+    GtkWidget *viewsw, *view_gal, *view_det, *view_note;   /* Gallery | Details for all folders, under
+                                                            * the details; a note when this one has its own */
+    gboolean view_quiet;             /* the toggle set from here: not a click */
     GtkListStore *lstore;
     GtkWidget *header, *sep;         /* icon left + name and details right; a line under it */
     GtkWidget *image_scroll;         /* the picture's area: takes the room left, never grows the window */
@@ -295,6 +303,7 @@ GFile *win_current_folder(Win *w);
 GdkModifierType win_pointer_mask(Win *w);
 void win_look_changed(Win *w, gboolean resort);
 void app_sorting_changed(GtkApplication *app, const char *path);
+void app_view_changed(GtkApplication *app);  /* the view all folders have: every preview of a folder again */
 void win_context_menu(Win *w, Column *c, GdkEventButton *ev);
 void win_file_menu(Win *w, GList *files, GdkEventButton *ev, GtkWidget *attach);
 GtkWidget *win_held_menu(Win *w, Column *c, GFile *f, GdkEventButton *ev);

@@ -2221,6 +2221,19 @@ void app_sorting_changed(GtkApplication *app, const char *path)
     }
 }
 
+void app_view_changed(GtkApplication *app)
+{
+    for (GList *l = gtk_application_get_windows(app); l; l = l->next) {
+        Win *w = g_object_get_data(G_OBJECT(l->data), "millerx-win");
+        if (!w || w->dead || !w->preview->current)
+            continue;
+        GFile *f = g_object_ref(w->preview->current);
+        if (g_file_query_file_type(f, G_FILE_QUERY_INFO_NONE, NULL) == G_FILE_TYPE_DIRECTORY)
+            preview_show_file(w->preview, f);
+        g_object_unref(f);
+    }
+}
+
 static void sort_pick(GtkCheckMenuItem *mi, Win *w)
 {
     if (!gtk_check_menu_item_get_active(mi))
@@ -2308,7 +2321,7 @@ static void sort_menu(GtkWidget *menu, Win *w, GFile *folder)
     }
     sep(sub);
     GtkWidget *back = gtk_menu_item_new_with_label(_("Back to normal"));
-    gtk_widget_set_tooltip_text(back, _("By name, as a gallery"));
+    gtk_widget_set_tooltip_text(back, _("By name, in the view all folders have"));
     gtk_widget_set_sensitive(back, custom);
     g_object_set_data_full(G_OBJECT(back), "path", g_strdup(path), g_free);
     g_signal_connect(back, "activate", G_CALLBACK(sort_reset), w);

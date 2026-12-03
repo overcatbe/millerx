@@ -1536,7 +1536,7 @@ static void fill_sort_list(Set *s)
         gtk_combo_box_set_active(GTK_COMBO_BOX(view), fs.details ? 1 : 0);
         GtkWidget *x = gtk_button_new_from_icon_name("window-close-symbolic", GTK_ICON_SIZE_MENU);
         gtk_button_set_relief(GTK_BUTTON(x), GTK_RELIEF_NONE);
-        gtk_widget_set_tooltip_text(x, _("Back to normal: by name, as a gallery"));
+        gtk_widget_set_tooltip_text(x, _("Back to normal: by name, in the view all folders have"));
         g_object_set_data(G_OBJECT(row), "combo", combo);
         g_object_set_data(G_OBJECT(row), "rev", rev);
         g_object_set_data(G_OBJECT(row), "view", view);
@@ -1896,7 +1896,7 @@ void dialog_settings(Win *w)
     section(&grid, &r, _("Optional helpers (millerX works without them; untick to not use one)"));
     helper_rows(grid, &r, s, 0, HELPER_GIT);
     new_column(folders_tab);
-    section(&grid, &r, _("Folders with their own order or view (all others: by name, as a gallery)"));
+    section(&grid, &r, _("Folders with their own order or view (all others: by name, in the view all folders have)"));
     s->sort_list = gtk_box_new(GTK_ORIENTATION_VERTICAL, 4);
     GtkWidget *sl_scroll = gtk_scrolled_window_new(NULL, NULL);
     gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(sl_scroll), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);

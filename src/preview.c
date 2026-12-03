@@ -92,6 +92,7 @@ void preview_clear(Preview *p)
     grid_stop(p);
     gtk_widget_hide(p->grid_scroll);
     gtk_widget_hide(p->list_scroll);
+    gtk_widget_hide(p->viewsw);
     gtk_list_store_clear(p->lstore);
     GList *thumbs = gtk_container_get_children(GTK_CONTAINER(p->grid));
     for (GList *l = thumbs; l; l = l->next)
@@ -857,6 +858,69 @@ static gboolean folder_ready(gpointer data)
     return G_SOURCE_REMOVE;
 }
 
+/* ---- Gallery | Details: the view of every folder without one of its own (random_guy, LQ) ---- */
+static void on_view_toggled(GtkToggleButton *b, Preview *p)
+{
+    if (p->view_quiet || !gtk_toggle_button_get_active(b))
+        return;                     /* set from here, or the one that went off */
+    gboolean details = GTK_WIDGET(b) == p->view_det;
+    if (details == LOOK.folder_details)
+        return;
+    LOOK.folder_details = details;
+    look_save(NULL);
+    app_view_changed(p->win->app);
+}
+
+static void view_toggle_make(Preview *p, GtkWidget *box)
+{
+    p->viewsw = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
+    GtkWidget *pair = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
+    gtk_style_context_add_class(gtk_widget_get_style_context(pair), "linked");
+    /* TRANSLATORS: the toggle under a folder's details: its files as thumbnails … */
+    p->view_gal = gtk_radio_button_new_with_label(NULL, _("Gallery"));
+    /* TRANSLATORS: … or as a list with size, date and the rest */
+    p->view_det = gtk_radio_button_new_with_label_from_widget(GTK_RADIO_BUTTON(p->view_gal), _("Details"));
+    GtkWidget *b[2] = { p->view_gal, p->view_det };
+    for (int i = 0; i < 2; i++) {
+        gtk_toggle_button_set_mode(GTK_TOGGLE_BUTTON(b[i]), FALSE);     /* a button, not a round dot */
+        gtk_widget_set_tooltip_text(b[i], _("How every folder shows its files here (a folder can have its own: Show ▸)"));
+        g_signal_connect(b[i], "toggled", G_CALLBACK(on_view_toggled), p);
+        gtk_box_pack_start(GTK_BOX(pair), b[i], FALSE, FALSE, 0);
+    }
+    p->view_note = gtk_label_new("");
+    gtk_style_context_add_class(gtk_widget_get_style_context(p->view_note), "dim-label");
+    gtk_label_set_xalign(GTK_LABEL(p->view_note), 0);
+    gtk_label_set_line_wrap(GTK_LABEL(p->view_note), TRUE);
+    gtk_box_pack_start(GTK_BOX(p->viewsw), pair, FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(p->viewsw), p->view_note, TRUE, TRUE, 0);
+    gtk_widget_show_all(p->viewsw);
+    gtk_widget_set_no_show_all(p->viewsw, TRUE);
+    gtk_widget_hide(p->viewsw);
+    gtk_box_pack_start(GTK_BOX(box), p->viewsw, FALSE, FALSE, 0);
+}
+
+static void view_toggle_show(Preview *p, const char *dir)
+{
+    p->view_quiet = TRUE;
+    gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(LOOK.folder_details ? p->view_det : p->view_gal), TRUE);
+    p->view_quiet = FALSE;
+    FolderSort fs;
+    sorting_get(dir, &fs);
+    if (fs.view != VIEW_DEFAULT) {  /* this one shows its own way, whatever the toggle says */
+        char *base = g_path_get_basename(dir);
+        /* TRANSLATORS: beside the Gallery | Details toggle: %s is the folder, which has a view of its own */
+        char *t = g_strdup_printf(fs.view == VIEW_DETAILS ? _("“%s” has its own: details")
+                                                          : _("“%s” has its own: gallery"), base);
+        gtk_label_set_text(GTK_LABEL(p->view_note), t);
+        gtk_widget_show(p->view_note);
+        g_free(t);
+        g_free(base);
+    } else {
+        gtk_widget_hide(p->view_note);
+    }
+    gtk_widget_show(p->viewsw);
+}
+
 static gboolean start_grid(gpointer data)
 {
     Preview *p = data;
@@ -866,6 +930,7 @@ static gboolean start_grid(gpointer data)
     char *dir = p->current ? g_file_get_path(p->current) : NULL;
     if (!dir)
         return G_SOURCE_REMOVE;
+    view_toggle_show(p, dir);
     /* the pane is often wider than preview_width (the window gives it the rest): use what it has */
     int avail = gtk_widget_get_allocated_width(p->box);
     if (avail < 100)
@@ -2267,6 +2332,7 @@ Preview *preview_new(Win *w)
     gtk_widget_set_hexpand(info, TRUE);
     gtk_widget_set_valign(info, GTK_ALIGN_CENTER);
     gtk_box_pack_start(GTK_BOX(info), p->details, FALSE, FALSE, 0);
+    view_toggle_make(p, info);
     p->header = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 12);
     gtk_box_pack_start(GTK_BOX(p->header), p->icon, FALSE, FALSE, 0);
     gtk_box_pack_start(GTK_BOX(p->header), info, TRUE, TRUE, 0);
