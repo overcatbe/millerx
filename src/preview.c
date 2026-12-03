@@ -135,6 +135,7 @@ static GtkWidget *row(Preview *p, int n, const char *key, const char *value)
 }
 
 #define ICON_PX 96             /* the type/folder icon left in the header */
+#define PANE_MARGIN 12         /* the preview's inner margin (the Details list has none) */
 
 static void show_icon(Preview *p, GIcon *gicon)
 {
@@ -947,10 +948,11 @@ static gboolean start_grid(gpointer data)
         return G_SOURCE_REMOVE;
     view_toggle_show(p, dir);
     /* the pane is often wider than preview_width (the window gives it the rest): use what it has */
-    int avail = gtk_widget_get_allocated_width(p->box);
-    if (avail < 100)
-        avail = p->width - 24;
-    p->grid_w = avail;
+    int raw = gtk_widget_get_allocated_width(p->box);
+    if (raw < 100)
+        raw = p->width;
+    int avail = raw - 2 * PANE_MARGIN;  /* the gallery keeps its margins at the sides */
+    p->grid_w = raw;
     p->grid_icons = LOOK.thumbs == THUMBS_NEVER || (LOOK.thumbs == THUMBS_LOCAL && path_on_network(dir));
     p->cols = MAX(thumb_min_cols(), (avail + THUMB_GAP) / (thumb_target() + THUMB_GAP + 2 * THUMB_PAD));
     gtk_flow_box_set_min_children_per_line(GTK_FLOW_BOX(p->grid), p->cols);
@@ -1649,7 +1651,8 @@ static gboolean header_apply(gpointer data)
 static void on_pane_size(GtkWidget *wid, GdkRectangle *a, Preview *p)
 {
     (void) wid;
-    gboolean narrow = p->header_narrow ? a->width < HEADER_WIDE : a->width < HEADER_NARROW;
+    int inner = a->width - 2 * PANE_MARGIN;     /* the header has its margins at the sides */
+    gboolean narrow = p->header_narrow ? inner < HEADER_WIDE : inner < HEADER_NARROW;
     if (narrow != p->header_narrow) {
         p->header_narrow = narrow;          /* changed after this layout pass, not inside it */
         if (!p->header_idle)
@@ -2269,7 +2272,9 @@ Preview *preview_new(Win *w)
     p->win = w;
     p->width = LOOK.preview_width;
     p->box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 8);
-    g_object_set(p->box, "margin", 12, NULL);
+    /* a margin on top only: each part has its own at the sides (PANE_MARGIN), so the Details list can
+     * reach the pane's edges, without a dark frame around its own background */
+    g_object_set(p->box, "margin-top", PANE_MARGIN, NULL);
     gtk_widget_set_size_request(p->box, p->width, -1);   /* the least it gets; it takes the rest */
     gtk_widget_set_hexpand(p->box, TRUE);
     g_signal_connect(p->box, "size-allocate", G_CALLBACK(on_pane_size), p);
@@ -2360,6 +2365,12 @@ Preview *preview_new(Win *w)
     gtk_box_pack_start(GTK_BOX(p->box), p->text_scroll, TRUE, TRUE, 0);
     gtk_box_pack_start(GTK_BOX(p->box), p->grid_scroll, TRUE, TRUE, 0);
     gtk_box_pack_start(GTK_BOX(p->box), p->list_scroll, TRUE, TRUE, 0);
+    GtkWidget *sides[] = { p->viewsw, p->title, p->header, p->sep, p->image_scroll, p->text_scroll, p->grid_scroll };
+    for (size_t i = 0; i < G_N_ELEMENTS(sides); i++)
+        g_object_set(sides[i], "margin-start", PANE_MARGIN, "margin-end", PANE_MARGIN, NULL);
+    GtkWidget *bottoms[] = { p->image_scroll, p->text_scroll, p->grid_scroll };
+    for (size_t i = 0; i < G_N_ELEMENTS(bottoms); i++)
+        g_object_set(bottoms[i], "margin-bottom", PANE_MARGIN, NULL);
     /* GTK asks the window for the height of everything at its narrowest width, where the
      * details wrap line by line: without this the window couldn't be made lower than that,
      * however wide it is. Normally it is never scrolled: the picture and gallery areas inside
