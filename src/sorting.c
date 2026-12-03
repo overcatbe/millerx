@@ -1,14 +1,12 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later
  * Copyright (C) 2026 overcatbe */
-/* Folders sorted (and shown) their own way. Everything else is sorted by name: the eye learns where
- * things are, so other orders are the exception, per folder, and always shown as such. The same
- * goes for the view: a folder's files show in the preview the way the toggle there says for all
- * folders (gallery or details, LOOK.folder_details), or, for a folder that asks for it, its own way
- * (random_guy, LQ).
+/* Folders sorted their own way. Everything else is sorted by name: the eye learns where things are,
+ * so other orders are the exception, per folder, and always shown as such. (How folders show their
+ * files, gallery or details, is one setting for all of them: LOOK.folder_details.)
  * Kept in ~/.config/millerx/sorting.conf, one line per folder:
- *   by <tab> reversed <tab> view <tab> path       (view: default | gallery | details)
- * Files from before 0.9.5 have no view field (by <tab> reversed <tab> path): those read as default;
- * in files from 0.9.5, "gallery" meant the usual view, so it reads as default too. */
+ *   by <tab> reversed <tab> path
+ * Files from 0.9.5 and 0.9.5.1 have a view field before the path (by <tab> reversed <tab> view
+ * <tab> path): it's passed over, the order stays. */
 #include "millerx.h"
 #include <string.h>
 
@@ -32,9 +30,6 @@ void sorting_load(void)
     g_hash_table_remove_all(SORTS);
     char *file = sort_file(), *text = NULL;
     if (g_file_get_contents(file, &text, NULL, NULL)) {
-        /* before 0.9.5.1 there was no default view: "gallery" was simply the usual one, so in such a
-         * file it means "as all folders"; from 0.9.5.1 on the file says "default" for that */
-        gboolean own_gallery = strstr(text, "view (default,") != NULL;
         char **lines = g_strsplit(text, "\n", -1);
         for (int i = 0; lines[i]; i++) {
             if (!*lines[i] || lines[i][0] == '#')
@@ -43,15 +38,12 @@ void sorting_load(void)
              * before it, three of them, or two in an old file (its path starts right there) */
             char **f = g_strsplit(lines[i], "\t", 3);
             const char *path = NULL;
-            FolderView view = VIEW_DEFAULT;
             char **g = NULL;
             if (f[0] && f[1] && f[2] && f[2][0] == '/') {
                 path = f[2];
             } else if (f[0] && f[1] && f[2]) {
                 g = g_strsplit(f[2], "\t", 2);
                 if (g[0] && g[1] && g[1][0] == '/') {
-                    view = !strcmp(g[0], "details") ? VIEW_DETAILS
-                         : !strcmp(g[0], "gallery") && own_gallery ? VIEW_GALLERY : VIEW_DEFAULT;
                     path = g[1];
                 }
             }
@@ -60,7 +52,6 @@ void sorting_load(void)
                     FolderSort *s = g_new0(FolderSort, 1);
                     s->by = b;
                     s->reverse = !strcmp(f[1], "1");
-                    s->view = view;
                     g_hash_table_replace(SORTS, g_strdup(path), s);
                 }
             g_strfreev(g);
@@ -74,10 +65,8 @@ void sorting_load(void)
 
 static void save(void)
 {
-    GString *out = g_string_new("# millerX: folders sorted or shown their own way (all others: by name, and the view "
-                                "the toggle in a folder's preview says)\n"
-                                "# by (name, date, size, type) <tab> reversed (0/1) <tab> view (default, gallery, details) "
-                                "<tab> folder\n");
+    GString *out = g_string_new("# millerX: folders sorted their own way (all others: by name)\n"
+                                "# by (name, date, size, type) <tab> reversed (0/1) <tab> folder\n");
     GList *paths = sorting_paths();
     for (GList *l = paths; l; l = l->next) {
         FolderSort *s = g_hash_table_lookup(SORTS, l->data);
@@ -86,9 +75,7 @@ static void save(void)
          * millerX quits, not in the file. */
         if (strpbrk(l->data, "\n\r"))
             continue;
-        static const char *const VIEWS[] = { "default", "gallery", "details" };
-        g_string_append_printf(out, "%s\t%d\t%s\t%s\n", BY_NAMES[s->by], s->reverse ? 1 : 0, VIEWS[s->view],
-                               (char *) l->data);
+        g_string_append_printf(out, "%s\t%d\t%s\n", BY_NAMES[s->by], s->reverse ? 1 : 0, (char *) l->data);
     }
     g_list_free_full(paths, g_free);
     char *file = sort_file(), *dir = g_path_get_dirname(file);
@@ -103,8 +90,8 @@ gboolean sorting_get(const char *path, FolderSort *out)
 {
     FolderSort *s = path && SORTS ? g_hash_table_lookup(SORTS, path) : NULL;
     if (out) {
-        *out = s ? *s : (FolderSort) { SORT_NAME, FALSE, VIEW_DEFAULT, FALSE };
-        out->details = out->view == VIEW_DETAILS || (out->view == VIEW_DEFAULT && LOOK.folder_details);
+        *out = s ? *s : (FolderSort) { SORT_NAME, FALSE, FALSE };
+        out->details = LOOK.folder_details;
     }
     return s != NULL;
 }
@@ -112,7 +99,7 @@ gboolean sorting_get(const char *path, FolderSort *out)
 static void put(const char *path, FolderSort f)
 {
     ensure();
-    if (f.by == SORT_NAME && !f.reverse && f.view == VIEW_DEFAULT) {   /* the normal way: nothing to keep */
+    if (f.by == SORT_NAME && !f.reverse) {     /* the normal way: nothing to keep */
         sorting_clear(path);
         return;
     }
@@ -131,13 +118,6 @@ void sorting_set(const char *path, SortBy by, gboolean reverse)
     put(path, f);
 }
 
-void sorting_set_view(const char *path, gboolean details)
-{
-    FolderSort f;
-    sorting_get(path, &f);
-    f.view = details ? VIEW_DETAILS : VIEW_GALLERY;
-    put(path, f);
-}
 
 void sorting_clear(const char *path)
 {
@@ -192,8 +172,8 @@ int sorting_compare(FolderSort s, gboolean da, gboolean db, const char *ka, cons
     return r ? r : g_strcmp0(ka, kb);
 }
 
-/* what a folder has of its own, in a few words: the order, the view, or both ("sorted by size,
- * largest first · details"); "" when nothing. The column's bar and the preview's say it alike. */
+/* a folder's own order in a few words ("sorted by size, largest first"); "" when by name. The
+ * column's bar and the preview's say it alike. */
 char *sorting_own_text(FolderSort s)
 {
     GString *t = g_string_new(NULL);
@@ -202,7 +182,5 @@ char *sorting_own_text(FolderSort s)
         g_string_append_printf(t, _("sorted by %s"), d);
         g_free(d);
     }
-    if (s.view != VIEW_DEFAULT)         /* its own view, not the one all folders have */
-        g_string_append_printf(t, "%s%s", t->len ? " · " : "", s.view == VIEW_DETAILS ? _("details") : _("gallery"));
     return g_string_free(t, FALSE);
 }

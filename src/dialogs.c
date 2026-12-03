@@ -1180,7 +1180,7 @@ typedef struct {
     Win *w;
     GtkWidget *auto_rb, *own_rb, *colour, *width, *style, *pw, *cw, *ff, *sh;
     GtkWidget *cache_size, *cache_clear, *cache_mb, *cache_days, *cache_auto;
-    GtkWidget *sort_list, *names, *thumbs, *tsize, *lang, *lang_note, *detect, *clicks, *upd;
+    GtkWidget *sort_list, *names, *fview, *thumbs, *tsize, *lang, *lang_note, *detect, *clicks, *upd;
     GtkWidget *ask, *trust_sys, *trust_list;    /* Ask before running programs, root's own, the trusted ones */
     GtkWidget *use[5];         /* the optional helpers, when installed; NULL when not */
     GtkWidget *compare;        /* what compares two files */
@@ -1228,6 +1228,7 @@ static void settings_changed(GtkWidget *any, Set *s)
     nl.language = (char *) gtk_combo_box_get_active_id(GTK_COMBO_BOX(s->lang));   /* copied by app_apply_look */
     gtk_widget_set_visible(s->lang_note, g_strcmp0(nl.language, LANGUAGE_AT_START ? LANGUAGE_AT_START : "system"));
     nl.gallery_names = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(s->names));
+    nl.folder_details = gtk_combo_box_get_active(GTK_COMBO_BOX(s->fview)) == 1;
     nl.compare = (char *) gtk_entry_get_text(GTK_ENTRY(s->compare));   /* copied by app_apply_look */
     gboolean *uses[] = { &nl.use_ffmpeg, &nl.use_pdftoppm, &nl.use_pkexec, &nl.use_blender, &nl.use_git };
     for (int i = 0; i < 5; i++)
@@ -1260,7 +1261,7 @@ static void settings_changed(GtkWidget *any, Set *s)
 #define TAKE_S(f) do { if (!g_strcmp0(nl.f, s->shown.f)) nl.f = LOOK.f; \
                        else { g_free(s->shown.f); s->shown.f = g_strdup(nl.f); } } while (0)
     TAKE_S(divider_color); TAKE(divider_width); TAKE(fade); TAKE(preview_width); TAKE(folders_first);
-    TAKE(show_hidden); TAKE(gallery_names); TAKE_S(highlight); TAKE(cache_max_mb); TAKE(cache_days);
+    TAKE(show_hidden); TAKE(gallery_names); TAKE(folder_details); TAKE_S(highlight); TAKE(cache_max_mb); TAKE(cache_days);
     TAKE(cache_auto); TAKE(column_width); TAKE(thumbs); TAKE(detect); TAKE(trust_system); TAKE(ask_programs);
     TAKE(use_ffmpeg); TAKE(use_pdftoppm); TAKE(use_pkexec); TAKE(use_blender); TAKE(git_colours); TAKE(use_git);
     TAKE(automount); TAKE(clicks); TAKE(update_notice); TAKE(thumb_size); TAKE_S(language); TAKE_S(compare);
@@ -1473,19 +1474,16 @@ static void cache_clear_clicked(GtkButton *b, Set *s)
     thumbcache_clear(cache_measured, g_object_ref(s->cache_size));
 }
 
-/* ---- folders sorted or shown their own way: one row each, no table ------------------------------------ */
+/* ---- folders sorted their own way: one row each, no table ------------------------------------ */
 static void sortrow_changed(GtkWidget *any, Set *s)
 {
     GtkWidget *row = g_object_get_data(G_OBJECT(any), "row");
     const char *path = g_object_get_data(G_OBJECT(row), "path");
     GtkWidget *combo = g_object_get_data(G_OBJECT(row), "combo"), *rev = g_object_get_data(G_OBJECT(row), "rev");
-    GtkWidget *view = g_object_get_data(G_OBJECT(row), "view");
     sorting_set(path, gtk_combo_box_get_active(GTK_COMBO_BOX(combo)),
                 gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(rev)));
-    if (sorting_get(path, NULL) || gtk_combo_box_get_active(GTK_COMBO_BOX(view)) == 1)
-        sorting_set_view(path, gtk_combo_box_get_active(GTK_COMBO_BOX(view)) == 1);
     app_sorting_changed(s->w->app, path);
-    if (!sorting_get(path, NULL))       /* set back to by name and gallery: the row goes */
+    if (!sorting_get(path, NULL))       /* set back to by name: the row goes */
         fill_sort_list(s);
 }
 
@@ -1507,7 +1505,7 @@ static void fill_sort_list(Set *s)
     g_list_free(kids);
     GList *paths = sorting_paths();
     if (!paths) {
-        GtkWidget *l = gtk_label_new(_("None. Right-click a folder → Show … to give it its own order or view."));
+        GtkWidget *l = gtk_label_new(_("None. Right-click a folder → Sort … to give it its own order."));
         gtk_label_set_xalign(GTK_LABEL(l), 0);
         gtk_widget_set_opacity(l, 0.7);
         gtk_box_pack_start(GTK_BOX(s->sort_list), l, FALSE, FALSE, 0);
@@ -1530,28 +1528,20 @@ static void fill_sort_list(Set *s)
         gtk_combo_box_set_active(GTK_COMBO_BOX(combo), fs.by);
         GtkWidget *rev = gtk_check_button_new_with_label(_("Reversed"));
         gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(rev), fs.reverse);
-        GtkWidget *view = gtk_combo_box_text_new();
-        gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(view), _("Gallery"));
-        gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(view), _("Details"));
-        gtk_combo_box_set_active(GTK_COMBO_BOX(view), fs.details ? 1 : 0);
         GtkWidget *x = gtk_button_new_from_icon_name("window-close-symbolic", GTK_ICON_SIZE_MENU);
         gtk_button_set_relief(GTK_BUTTON(x), GTK_RELIEF_NONE);
-        gtk_widget_set_tooltip_text(x, _("Back to normal: by name, in the view all folders have"));
+        gtk_widget_set_tooltip_text(x, _("Sort by name again"));
         g_object_set_data(G_OBJECT(row), "combo", combo);
         g_object_set_data(G_OBJECT(row), "rev", rev);
-        g_object_set_data(G_OBJECT(row), "view", view);
-        g_object_set_data(G_OBJECT(view), "row", row);
         g_object_set_data(G_OBJECT(combo), "row", row);
         g_object_set_data(G_OBJECT(rev), "row", row);
         g_object_set_data(G_OBJECT(x), "row", row);
         g_signal_connect(combo, "changed", G_CALLBACK(sortrow_changed), s);
         g_signal_connect(rev, "toggled", G_CALLBACK(sortrow_changed), s);
-        g_signal_connect(view, "changed", G_CALLBACK(sortrow_changed), s);
         g_signal_connect(x, "clicked", G_CALLBACK(sortrow_remove), s);
         gtk_box_pack_start(GTK_BOX(row), name, TRUE, TRUE, 0);
         gtk_box_pack_start(GTK_BOX(row), combo, FALSE, FALSE, 0);
         gtk_box_pack_start(GTK_BOX(row), rev, FALSE, FALSE, 0);
-        gtk_box_pack_start(GTK_BOX(row), view, FALSE, FALSE, 0);
         gtk_box_pack_start(GTK_BOX(row), x, FALSE, FALSE, 0);
         gtk_box_pack_start(GTK_BOX(s->sort_list), row, FALSE, FALSE, 0);
     }
@@ -1567,6 +1557,19 @@ void settings_trust_changed(void)
 {
     for (GList *l = OPEN_SETS; l; l = l->next)
         fill_trust_list(l->data);
+}
+
+/* Gallery | Details changed on a folder's bar: an open Settings window shows it too (and keeps it:
+ * what it shows is what it was told) */
+void settings_view_changed(void)
+{
+    for (GList *l = OPEN_SETS; l; l = l->next) {
+        Set *s = l->data;
+        s->shown.folder_details = LOOK.folder_details;
+        g_signal_handlers_block_by_func(s->fview, settings_changed, s);
+        gtk_combo_box_set_active(GTK_COMBO_BOX(s->fview), LOOK.folder_details ? 1 : 0);
+        g_signal_handlers_unblock_by_func(s->fview, settings_changed, s);
+    }
 }
 
 static void set_gone(GtkWidget *d, Set *s)
@@ -1852,6 +1855,14 @@ void dialog_settings(Win *w)
     s->names = gtk_check_button_new_with_label(_("Show names under thumbnails"));
     gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(s->names), LOOK.gallery_names);
     srow(grid, &r, _("Gallery"), s->names);
+    /* the same as Gallery | Details on top of a folder's preview (random_guy wanted it here too) */
+    s->fview = gtk_combo_box_text_new();
+    gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(s->fview), _("Gallery"));
+    gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(s->fview), _("Details"));
+    gtk_combo_box_set_active(GTK_COMBO_BOX(s->fview), LOOK.folder_details ? 1 : 0);
+    gtk_widget_set_tooltip_text(s->fview, _("How every folder shows its files in the preview. The bar on top of a "
+                                            "folder's preview sets the same."));
+    srow(grid, &r, _("Folders show"), s->fview);
     new_column(thumbs_tab);
     section(&grid, &r, _("Thumbnails"));
     s->thumbs = gtk_combo_box_text_new();
@@ -1896,7 +1907,7 @@ void dialog_settings(Win *w)
     section(&grid, &r, _("Optional helpers (millerX works without them; untick to not use one)"));
     helper_rows(grid, &r, s, 0, HELPER_GIT);
     new_column(folders_tab);
-    section(&grid, &r, _("Folders with their own order or view (all others: by name, in the view all folders have)"));
+    section(&grid, &r, _("Folders sorted their own way (all others: by name)"));
     s->sort_list = gtk_box_new(GTK_ORIENTATION_VERTICAL, 4);
     GtkWidget *sl_scroll = gtk_scrolled_window_new(NULL, NULL);
     gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(sl_scroll), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
@@ -2016,6 +2027,7 @@ void dialog_settings(Win *w)
     g_signal_connect(s->ff, "toggled", G_CALLBACK(settings_changed), s);
     g_signal_connect(s->sh, "toggled", G_CALLBACK(settings_changed), s);
     g_signal_connect(s->names, "toggled", G_CALLBACK(settings_changed), s);
+    g_signal_connect(s->fview, "changed", G_CALLBACK(settings_changed), s);
     g_signal_connect(s->compare, "changed", G_CALLBACK(settings_changed), s);
     g_signal_connect(s->thumbs, "changed", G_CALLBACK(settings_changed), s);
     g_signal_connect(s->detect, "changed", G_CALLBACK(settings_changed), s);

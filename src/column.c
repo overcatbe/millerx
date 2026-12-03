@@ -1520,7 +1520,7 @@ Column *column_new(Win *w, GFile *gfile, GPtrArray *chain)
     gtk_widget_set_opacity(c->sortlabel, 0.7);
     GtkWidget *x = gtk_button_new_from_icon_name("window-close-symbolic", GTK_ICON_SIZE_MENU);
     gtk_button_set_relief(GTK_BUTTON(x), GTK_RELIEF_NONE);
-    gtk_widget_set_tooltip_text(x, _("Back to normal: by name, in the view all folders have"));
+    gtk_widget_set_tooltip_text(x, _("Sort by name again"));
     g_signal_connect(x, "clicked", G_CALLBACK(sortbar_reset), c);
     c->sortbar = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 4);
     g_object_set(c->sortbar, "margin-start", 6, NULL);

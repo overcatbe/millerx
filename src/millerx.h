@@ -57,8 +57,8 @@ typedef struct {
     gboolean folders_first;
     gboolean show_hidden;   /* at start */
     gboolean gallery_names; /* a line with the name under each thumbnail */
-    gboolean folder_details; /* folders without a view of their own: a list with details, not a gallery
-                              * (the toggle in a folder's preview: random_guy, LQ) */
+    gboolean folder_details; /* folders show their files as a list with details, not a gallery (the bar on
+                              * top of a folder's preview, Settings → Look: random_guy, LQ) */
     char *highlight;        /* selection colour: "auto" (the theme's) or #rrggbb */
     int cache_max_mb;       /* thumbnail cache: shrink to this, least used first */
     int cache_days;         /* forget thumbnails unused this long */
@@ -129,21 +129,17 @@ gpointer obj_copy(gconstpointer src, gpointer data);   /* GCopyFunc for g_list_c
 /* ---- window (window.c) --------------------------------------------------- */
 /* ---- per-folder sorting (sorting.c) ------------------------------------------------ */
 typedef enum { SORT_NAME, SORT_DATE, SORT_SIZE, SORT_TYPE } SortBy;
-/* a folder's view: as all folders (the toggle in a folder's preview), or a gallery or details of its own */
-typedef enum { VIEW_DEFAULT, VIEW_GALLERY, VIEW_DETAILS } FolderView;
 typedef struct {
     SortBy by;
     gboolean reverse;       /* against the natural direction (date/size: newest/largest first) */
-    FolderView view;        /* its own view, or VIEW_DEFAULT */
-    gboolean details;       /* what the preview shows: a list with details (its own view, else the default) */
+    gboolean details;       /* the preview shows folders as a list with details (all of them: LOOK.folder_details) */
 } FolderSort;
 void sorting_load(void);
 gboolean sorting_get(const char *path, FolderSort *out);     /* TRUE: the folder has its own */
-void sorting_set(const char *path, SortBy by, gboolean reverse);   /* keeps the folder's view */
-void sorting_set_view(const char *path, gboolean details);         /* its own view; keeps its order */
+void sorting_set(const char *path, SortBy by, gboolean reverse);
 void sorting_clear(const char *path);
 GList *sorting_paths(void);                                  /* new strings, sorted */
-char *sorting_own_text(FolderSort s);   /* "sorted by size … · details", "" when nothing of its own */
+char *sorting_own_text(FolderSort s);   /* "sorted by size, largest first", "" when by name */
 
 /* trust.c: programs you trusted run without the question while they are the same file */
 enum { TRUST_NO, TRUST_YES, TRUST_CHANGED };
@@ -153,6 +149,7 @@ void trust_remove(const char *path);
 GList *trust_paths(void);                   /* new strings, sorted */
 gboolean trust_is_system(const char *path);  /* root's: owned by root, only root can change it or its folders */
 void settings_trust_changed(void);          /* an open Settings window shows the new Trusted list */
+void settings_view_changed(void);           /* … and Gallery | Details, set on a folder's bar */
 char *sorting_describe(FolderSort s);
 char *sorting_ext(const char *name);
 int sorting_compare(FolderSort s, gboolean da, gboolean db, const char *ka, const char *kb,

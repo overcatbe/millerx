@@ -2254,14 +2254,6 @@ static void sort_reverse(GtkCheckMenuItem *mi, Win *w)
     app_sorting_changed(w->app, path);
 }
 
-static void view_pick(GtkCheckMenuItem *mi, Win *w)
-{
-    if (!gtk_check_menu_item_get_active(mi))
-        return;
-    const char *path = g_object_get_data(G_OBJECT(mi), "path");
-    sorting_set_view(path, GPOINTER_TO_INT(g_object_get_data(G_OBJECT(mi), "details")));
-    app_sorting_changed(w->app, path);
-}
 
 static void sort_reset(GtkMenuItem *mi, Win *w)
 {
@@ -2270,15 +2262,8 @@ static void sort_reset(GtkMenuItem *mi, Win *w)
     app_sorting_changed(w->app, path);
 }
 
-/* a section's title inside a menu: greyed, not an item to pick */
-static void menu_heading(GtkWidget *menu, const char *text)
-{
-    GtkWidget *mi = gtk_menu_item_new_with_label(text);
-    gtk_widget_set_sensitive(mi, FALSE);
-    gtk_menu_shell_append(GTK_MENU_SHELL(menu), mi);
-}
 
-/* "Show “folder” ▸": the folder's own order and its view in the preview (gallery or details) */
+/* "Sort “folder” ▸": the folder's own order */
 static void sort_menu(GtkWidget *menu, Win *w, GFile *folder)
 {
     char *path = folder ? g_file_get_path(folder) : NULL;
@@ -2287,7 +2272,6 @@ static void sort_menu(GtkWidget *menu, Win *w, GFile *folder)
     FolderSort cur;
     gboolean custom = sorting_get(path, &cur);
     GtkWidget *sub = gtk_menu_new();
-    menu_heading(sub, _("Sort by"));
     static const char *labels[] = { N_("Name"), N_("Date modified (newest first)"), N_("Size (largest first)"),
                                     N_("Type") };
     GSList *group = NULL;
@@ -2307,27 +2291,14 @@ static void sort_menu(GtkWidget *menu, Win *w, GFile *folder)
     g_signal_connect(rev, "toggled", G_CALLBACK(sort_reverse), w);
     gtk_menu_shell_append(GTK_MENU_SHELL(sub), rev);
     sep(sub);
-    menu_heading(sub, _("View"));
-    static const char *views[] = { N_("Gallery"), N_("Details") };
-    GSList *vgroup = NULL;
-    for (int v = 0; v < 2; v++) {
-        GtkWidget *mi = gtk_radio_menu_item_new_with_label(vgroup, _(views[v]));
-        vgroup = gtk_radio_menu_item_get_group(GTK_RADIO_MENU_ITEM(mi));
-        gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(mi), cur.details == v);
-        g_object_set_data_full(G_OBJECT(mi), "path", g_strdup(path), g_free);
-        g_object_set_data(G_OBJECT(mi), "details", GINT_TO_POINTER(v));
-        g_signal_connect(mi, "toggled", G_CALLBACK(view_pick), w);
-        gtk_menu_shell_append(GTK_MENU_SHELL(sub), mi);
-    }
-    sep(sub);
     GtkWidget *back = gtk_menu_item_new_with_label(_("Back to normal"));
-    gtk_widget_set_tooltip_text(back, _("By name, in the view all folders have"));
+    gtk_widget_set_tooltip_text(back, _("Sort by name again"));
     gtk_widget_set_sensitive(back, custom);
     g_object_set_data_full(G_OBJECT(back), "path", g_strdup(path), g_free);
     g_signal_connect(back, "activate", G_CALLBACK(sort_reset), w);
     gtk_menu_shell_append(GTK_MENU_SHELL(sub), back);
     char *base = g_file_get_basename(folder);
-    char *l = g_strdup_printf(_("Show “%s”"), base);
+    char *l = g_strdup_printf(_("Sort “%s”"), base);
     GtkWidget *top = gtk_menu_item_new_with_label(l);
     gtk_menu_item_set_submenu(GTK_MENU_ITEM(top), sub);
     gtk_menu_shell_append(GTK_MENU_SHELL(menu), top);
@@ -2995,6 +2966,7 @@ Win *win_new(GtkApplication *app, GFile *start)
 void app_apply_look(GtkApplication *app, const Look *nl)
 {
     gboolean resort = nl->folders_first != LOOK.folders_first;
+    gboolean view = nl->folder_details != LOOK.folder_details;  /* Gallery | Details for all folders */
     gboolean names = nl->detect != LOOK.detect || nl->gallery_names != LOOK.gallery_names || nl->thumbs != LOOK.thumbs ||
                      nl->use_ffmpeg != LOOK.use_ffmpeg || nl->use_pdftoppm != LOOK.use_pdftoppm ||
                      nl->use_blender != LOOK.use_blender || nl->thumb_size != LOOK.thumb_size;
@@ -3044,6 +3016,8 @@ void app_apply_look(GtkApplication *app, const Look *nl)
             }
         }
     }
+    if (view)
+        app_view_changed(app);          /* every folder's preview, and its bar's toggle, anew */
 }
 
 /* Settings → Language → Restart now: the same windows, at the same folders, in a new millerX that

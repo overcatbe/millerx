@@ -859,9 +859,9 @@ static gboolean folder_ready(gpointer data)
 }
 
 /* ---- the bar on top of a folder's preview (random_guy, LQ), like the bars on the columns:
- *   Gallery | Details   the view of every folder without one of its own, one click, remembered
- *   then, when the folder has something of its own, what (its order, its view), as its column says
- *   ✕                   that folder back to normal ---- */
+ *   Gallery | Details   how every folder shows its files, one click, remembered (Settings → Look too)
+ *   then, when the folder is sorted its own way, how, as its column says
+ *   ✕                   that folder by name again ---- */
 static void on_view_toggled(GtkToggleButton *b, Preview *p)
 {
     if (p->view_quiet || !gtk_toggle_button_get_active(b))
@@ -871,6 +871,7 @@ static void on_view_toggled(GtkToggleButton *b, Preview *p)
         return;
     LOOK.folder_details = details;
     look_save(NULL);
+    settings_view_changed();
     app_view_changed(p->win->app);
 }
 
@@ -897,7 +898,7 @@ static void view_toggle_make(Preview *p, GtkWidget *box)
     GtkWidget *b[2] = { p->view_gal, p->view_det };
     for (int i = 0; i < 2; i++) {
         gtk_toggle_button_set_mode(GTK_TOGGLE_BUTTON(b[i]), FALSE);     /* a button, not a round dot */
-        gtk_widget_set_tooltip_text(b[i], _("How every folder shows its files here (a folder can have its own: Show ▸)"));
+        gtk_widget_set_tooltip_text(b[i], _("How every folder shows its files here"));
         g_signal_connect(b[i], "toggled", G_CALLBACK(on_view_toggled), p);
         gtk_box_pack_start(GTK_BOX(pair), b[i], FALSE, FALSE, 0);
     }
@@ -907,7 +908,7 @@ static void view_toggle_make(Preview *p, GtkWidget *box)
     gtk_widget_set_opacity(p->view_note, 0.7);
     p->view_x = gtk_button_new_from_icon_name("window-close-symbolic", GTK_ICON_SIZE_MENU);
     gtk_button_set_relief(GTK_BUTTON(p->view_x), GTK_RELIEF_NONE);
-    gtk_widget_set_tooltip_text(p->view_x, _("Back to normal: by name, in the view all folders have"));
+    gtk_widget_set_tooltip_text(p->view_x, _("Sort by name again"));
     g_signal_connect(p->view_x, "clicked", G_CALLBACK(on_view_reset), p);
     gtk_box_pack_start(GTK_BOX(p->viewsw), pair, FALSE, FALSE, 0);
     gtk_box_pack_start(GTK_BOX(p->viewsw), p->view_note, TRUE, TRUE, 0);
