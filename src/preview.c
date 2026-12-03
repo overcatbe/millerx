@@ -943,12 +943,22 @@ static gboolean start_grid(gpointer data)
 {
     Preview *p = data;
     p->grid_timer = 0;
-    if (is_root())                  /* no gallery as root: no thumbnails made by root (rizitis, #5) */
-        return G_SOURCE_REMOVE;
     char *dir = p->current ? g_file_get_path(p->current) : NULL;
     if (!dir)
         return G_SOURCE_REMOVE;
     view_toggle_show(p, dir);
+    /* no gallery as root: no thumbnails made by root (rizitis, #5). Details needs none (names,
+     * sizes, dates, icons by type), so that works as root too (random_guy, LQ) */
+    if (is_root() && !LOOK.folder_details) {
+        char *m = g_markup_printf_escaped("<small>%s</small>",
+                                          _("No gallery as root (no thumbnails made by root): Details shows the files."));
+        gtk_label_set_markup(GTK_LABEL(p->view_note), m);
+        gtk_widget_set_tooltip_text(p->view_note, NULL);
+        gtk_widget_hide(p->view_x);
+        g_free(m);
+        g_free(dir);
+        return G_SOURCE_REMOVE;
+    }
     /* the pane is often wider than preview_width (the window gives it the rest): use what it has */
     int raw = gtk_widget_get_allocated_width(p->box);
     if (raw < 100)

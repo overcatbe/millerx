@@ -1,3 +1,9 @@
+millerx (0.9.5.4) unstable; urgency=medium
+
+  * Details works in a root window too (the gallery stays off as root).
+
+ -- overcatbe <1771834+overcatbe@users.noreply.github.com>  Thu, 03 Dec 2026 12:30:00 +0200
+
 millerx (0.9.5.3) unstable; urgency=medium
 
   * The Details list reaches the preview's edges, without a dark frame

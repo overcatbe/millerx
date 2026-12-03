@@ -66,6 +66,11 @@
   </keywords>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.9.5.4" date="2026-12-03">
+      <description>
+        <p>Details works in a root window too.</p>
+      </description>
+    </release>
     <release version="0.9.5.3" date="2026-12-03">
       <description>
         <p>The Details list reaches the preview's edges, without a dark frame around it.</p>
