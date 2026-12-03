@@ -340,6 +340,7 @@ void preview_free(Preview *p);
 void preview_stop(Preview *p);              /* the window closed: no more timers or watching */
 void preview_clear(Preview *p);
 void preview_show_file(Preview *p, GFile *f);
+gboolean preview_resort(Preview *p);     /* only the folder's gallery or list again (its order changed) */
 void preview_show_many(Preview *p, GList *files);
 GtkWidget *disk_bar(double used);
 char *blender_thumbnailer(void);   /* PATH, /opt/blender, newest /opt/blender-*; NULL if none */

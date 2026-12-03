@@ -4,6 +4,8 @@
 
 - **Details in a root window**: the list works as root too, with its bar on top. The gallery stays
   off as root (no thumbnails made by root), and the bar says so (thanks, random_guy).
+- **Sorting no longer reloads the preview**: a click on a column header, or Sort "…", sorts only
+  the gallery or list again; the folder's details and its size stay as they are.
 
 ## 0.9.5.3 (2026-12-03)
 

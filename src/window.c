@@ -2224,9 +2224,11 @@ void app_sorting_changed(GtkApplication *app, const char *path)
         }
         char *pp = w->preview->current ? g_file_get_path(w->preview->current) : NULL;
         if (!g_strcmp0(pp, path)) {
-            GFile *f = g_object_ref(w->preview->current);
-            preview_show_file(w->preview, f);
-            g_object_unref(f);
+            if (!preview_resort(w->preview)) {      /* only the files again, the pane stays */
+                GFile *f = g_object_ref(w->preview->current);
+                preview_show_file(w->preview, f);
+                g_object_unref(f);
+            }
         }
         g_free(pp);
     }

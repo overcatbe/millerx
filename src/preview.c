@@ -1057,6 +1057,20 @@ static gboolean grid_reload(gpointer data)
     return G_SOURCE_REMOVE;
 }
 
+/* the folder shown got another order: only its gallery or list again; the title, the details and
+ * the size count stay as they are (a header click or Sort no longer reloads the whole pane) */
+gboolean preview_resort(Preview *p)
+{
+    if (!gtk_widget_get_visible(p->grid_scroll) && !gtk_widget_get_visible(p->list_scroll))
+        return FALSE;               /* nothing of the folder's shown yet: the caller shows it all */
+    if (p->grid_refresh) {
+        g_source_remove(p->grid_refresh);
+        p->grid_refresh = 0;
+    }
+    grid_reload(p);
+    return TRUE;
+}
+
 /* Gone or renamed thumbnails are changed in place, so the grid doesn't jump back to the top.
  * The folder's size and items are not counted again: a busy folder (slackpkg, a download, a
  * build) would recount its whole tree over and over. They are counted when the folder is

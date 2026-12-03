@@ -68,7 +68,7 @@
   <releases>
     <release version="0.9.5.4" date="2026-12-03">
       <description>
-        <p>Details works in a root window too.</p>
+        <p>Details works in a root window too. Sorting no longer reloads the whole preview, only its files.</p>
       </description>
     </release>
     <release version="0.9.5.3" date="2026-12-03">
