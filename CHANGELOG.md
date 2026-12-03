@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.9.5.4 (2026-12-03)
+## 0.9.6 (2026-12-03)
 
 - **Details in a root window**: the list works as root too, with its bar on top. The gallery stays
   off as root (no thumbnails made by root), and the bar says so (thanks, random_guy).

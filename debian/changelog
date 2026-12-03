@@ -1,4 +1,4 @@
-millerx (0.9.5.4) unstable; urgency=medium
+millerx (0.9.6) unstable; urgency=medium
 
   * Details works in a root window too (the gallery stays off as root).
   * Sorting no longer reloads the whole preview, only its files.
