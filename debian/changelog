@@ -1,4 +1,4 @@
-millerx (0.9.6) unstable; urgency=medium
+millerx (0.9.5.1) unstable; urgency=medium
 
   * Gallery or Details for all folders: a bar on top of a folder's
     preview; one click, remembered. A folder with its own view keeps it.

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.9.6 (2026-12-03)
+## 0.9.5.1 (2026-12-03)
 
 A wish from the LinuxQuestions thread (thanks, random_guy).
 

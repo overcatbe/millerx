@@ -4,7 +4,7 @@ A small, native file browser with **Miller columns**: every folder from `/` down
 where you are sits in its own column, and the selected file is previewed on the right.
 Like a mind map of your disk. Written in C with GTK 3 and GIO.
 
-> **New in 0.9.6:** **Gallery or Details for all folders**: a bar on top of a folder's preview,
+> **New in 0.9.5.1:** **Gallery or Details for all folders**: a bar on top of a folder's preview,
 > one click and it's remembered; a folder with its own view keeps it (thanks,
 > random_guy).
 >

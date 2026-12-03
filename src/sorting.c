@@ -32,8 +32,8 @@ void sorting_load(void)
     g_hash_table_remove_all(SORTS);
     char *file = sort_file(), *text = NULL;
     if (g_file_get_contents(file, &text, NULL, NULL)) {
-        /* before 0.9.6 there was no default view: "gallery" was simply the usual one, so in such a
-         * file it means "as all folders"; from 0.9.6 on the file says "default" for that */
+        /* before 0.9.5.1 there was no default view: "gallery" was simply the usual one, so in such a
+         * file it means "as all folders"; from 0.9.5.1 on the file says "default" for that */
         gboolean own_gallery = strstr(text, "view (default,") != NULL;
         char **lines = g_strsplit(text, "\n", -1);
         for (int i = 0; lines[i]; i++) {
