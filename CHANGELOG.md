@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.6 (2026-12-03)
+
+A wish from the LinuxQuestions thread (thanks, random_guy).
+
+- **Gallery or Details for all folders**: a toggle **Gallery | Details** under a folder's details
+  in the preview. One click and every folder shows its files that way, remembered for the next
+  start (`folder_details` in `settings.conf`). A folder with a view of its own (Show "…" → View)
+  keeps it, and a note beside the toggle says so ("“Pictures” has its own: gallery").
+- **Back to normal** now means by name, in the view all folders have. The bar on top of a column
+  says "details" or "gallery" only for a folder with its own view.
+- `sorting.conf` tells "the view all folders have" (`default`) from a view of its own; lines from
+  0.9.5 read as before.
+
 ## 0.9.5 (2026-12-02)
 
 Wishes from the LinuxQuestions thread (thanks, random_guy and FTIO).

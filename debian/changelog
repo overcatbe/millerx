@@ -1,3 +1,10 @@
+millerx (0.9.6) unstable; urgency=medium
+
+  * Gallery or Details for all folders: a toggle under a folder's details in
+    the preview; one click, remembered. A folder with its own view keeps it.
+
+ -- overcatbe <1771834+overcatbe@users.noreply.github.com>  Thu, 03 Dec 2026 10:00:00 +0200
+
 millerx (0.9.5) unstable; urgency=medium
 
   * A Details view per folder: its files as a list with size, type, modified,

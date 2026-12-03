@@ -66,6 +66,11 @@
   </keywords>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.9.6" date="2026-12-03">
+      <description>
+        <p>Gallery or Details for all folders: a toggle under a folder's details in the preview, one click and it's remembered. A folder with a view of its own keeps it.</p>
+      </description>
+    </release>
     <release version="0.9.5" date="2026-12-02">
       <description>
         <p>A Details view per folder: its files as a list with size, type, modified, permissions and owner, sorted by a click on a header. A double-click on the preview opens the file.</p>
