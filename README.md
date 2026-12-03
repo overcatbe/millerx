@@ -4,22 +4,18 @@ A small, native file browser with **Miller columns**: every folder from `/` down
 where you are sits in its own column, and the selected file is previewed on the right.
 Like a mind map of your disk. Written in C with GTK 3 and GIO.
 
-> **New in 0.9.5.1:** **Gallery or Details for all folders**: a bar on top of a folder's preview,
-> one click and it's remembered; a folder with its own view keeps it (thanks,
+> **New in 0.9.5.2:** **Gallery or Details for all folders**: a bar on top of a folder's preview,
+> one click and it's remembered, and the same in **Settings → Look → Folders show** (thanks,
 > random_guy).
 >
-> **0.9.5:** a **Details view** per folder: right-click a folder → **Show "…"** → View →
-> Details, and its files show as a list with size, type, modified, permissions and owner; a click
-> on a header sorts the folder · a **double-click on the preview** opens the file with its
+> **0.9.5:** a **Details view**: a folder's files as a list with size, type, modified,
+> permissions and owner; a click on a header sorts the folder · a **double-click on the preview** opens the file with its
 > default program (thanks, random_guy and FTIO).
 >
 > **0.9.4:** **zip with a password** (AES-256 or ZipCrypto) and Extract asks for it ·
 > Compress gets **Save in** and a **compression level** · Properties: **type the permission
 > number** (644, 755), also for several items, and **Everything inside…** a folder at once ·
 > the info panel shows the **owner** and the **number** next to rwx (thanks, brobr and SCerovec).
->
-> **0.9.3.1:** in the **gallery**, **Esc** clears the picked files and the **status line**
-> counts them, as in the columns (thanks, random_guy).
 >
 > Older releases, and all the details: [CHANGELOG](CHANGELOG.md).
 
@@ -52,12 +48,13 @@ millerX carries his name.
   small, medium, large. Blender files show the picture saved in them.
 - **Shared thumbnail cache** (`~/.cache/thumbnails`, like Thunar and the file dialogs),
   cleaned up automatically: files that are gone, unused for 180 days, above 1 GB.
-- **Sorting and view per folder**: everything is sorted by name, so your eye learns where things are.
-  Folders show their files as a **gallery** or as **Details**, one row per file with name, size,
-  type, modified, permissions and owner (a click on Name, Size, Type or Modified sorts the folder):
-  the bar on top of a folder's preview sets it for all of them, with one click. A folder can have
-  its own order (date, size, type, reversed) and its own view: right-click it → Show …; a bar on
-  top of its column and a ⇅ next to its name show it, and ✕ takes it back to normal.
+- **Gallery or Details**: folders show their files in the preview as a **gallery** or as
+  **Details**, one row per file with name, size, type, modified, permissions and owner (a click on
+  Name, Size, Type or Modified sorts the folder). The bar on top of a folder's preview switches all
+  folders with one click; Settings → Look → Folders show is the same.
+- **Sorting per folder**: everything is sorted by name, so your eye learns where things are. A
+  folder can have its own order (date, size, type, reversed): right-click it → Sort …; a bar on
+  top of its column and a ⇅ next to its name show it, and ✕ sorts it by name again.
 - **Double-click the preview** (a picture, a video's frame, a cover, a PDF page) to open the file
   with its default program.
 - **Archives**: right-click → Extract here (loose files get a folder of their own) / Extract
@@ -422,8 +419,7 @@ remembered passwords encrypted in `~/.config/millerx/servers.pw`; Settings → N
 changes both. Hidden servers of `~/.ssh/config` are listed there too (`[hidden]`).
 
 Folders with their own order or view are kept in `~/.config/millerx/sorting.conf`, one per line
-(`date`, `size`, `type` or `name`, a tab, `1` if reversed, a tab, `default`, `gallery` or `details`,
-a tab, the folder; `default` is the view the toggle sets for all folders). The settings list them too, to change or remove. Trusted programs are in `~/.config/millerx/trusted` (size,
+(`date`, `size`, `type` or `name`, a tab, `1` if reversed, a tab, the folder). The settings list them too, to change or remove. Trusted programs are in `~/.config/millerx/trusted` (size,
 SHA-256 and path, one per line); Settings → Programs lists them.
 
 ![Settings](docs/settings.png?v=094)

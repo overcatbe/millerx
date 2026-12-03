@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.5.2 (2026-12-03)
+
+- **Settings → Look → Preview → Folders show: Gallery or Details**, the same setting as the bar on
+  top of a folder's preview: change one and the other follows, also while Settings is open
+  (random_guy wanted it there too).
+- **Simpler**: the view is one setting for all folders now, no more per folder. The right-click
+  menu is **Sort "…"** again (order only), and the bar on top of a folder's preview says its own
+  order, if it has one, with ✕ to sort it by name again. Settings → Folders lists the orders.
+  `sorting.conf` lines with a view from 0.9.5 and 0.9.5.1 keep their order; the view is passed over.
+
 ## 0.9.5.1 (2026-12-03)
 
 A wish from the LinuxQuestions thread (thanks, random_guy).
