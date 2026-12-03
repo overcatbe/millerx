@@ -874,6 +874,7 @@ static void on_view_toggled(GtkToggleButton *b, Preview *p)
 static void view_toggle_make(Preview *p, GtkWidget *box)
 {
     p->viewsw = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
+    gtk_widget_set_halign(p->viewsw, GTK_ALIGN_FILL);
     GtkWidget *pair = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
     gtk_style_context_add_class(gtk_widget_get_style_context(pair), "linked");
     /* TRANSLATORS: the toggle under a folder's details: its files as thumbnails … */
@@ -2332,7 +2333,6 @@ Preview *preview_new(Win *w)
     gtk_widget_set_hexpand(info, TRUE);
     gtk_widget_set_valign(info, GTK_ALIGN_CENTER);
     gtk_box_pack_start(GTK_BOX(info), p->details, FALSE, FALSE, 0);
-    view_toggle_make(p, info);
     p->header = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 12);
     gtk_box_pack_start(GTK_BOX(p->header), p->icon, FALSE, FALSE, 0);
     gtk_box_pack_start(GTK_BOX(p->header), info, TRUE, TRUE, 0);
@@ -2340,6 +2340,7 @@ Preview *preview_new(Win *w)
     gtk_widget_set_no_show_all(p->sep, TRUE);
     gtk_box_pack_start(GTK_BOX(p->box), p->title, FALSE, FALSE, 0);
     gtk_box_pack_start(GTK_BOX(p->box), p->header, FALSE, FALSE, 0);
+    view_toggle_make(p, p->box);        /* Gallery | Details: on the left, like the title, over the files */
     gtk_box_pack_start(GTK_BOX(p->box), p->sep, FALSE, FALSE, 0);
     gtk_box_pack_start(GTK_BOX(p->box), p->image_scroll, TRUE, TRUE, 0);
     gtk_box_pack_start(GTK_BOX(p->box), p->text_scroll, TRUE, TRUE, 0);
