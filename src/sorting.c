@@ -191,3 +191,18 @@ int sorting_compare(FolderSort s, gboolean da, gboolean db, const char *ka, cons
         r = -r;
     return r ? r : g_strcmp0(ka, kb);
 }
+
+/* what a folder has of its own, in a few words: the order, the view, or both ("sorted by size,
+ * largest first · details"); "" when nothing. The column's bar and the preview's say it alike. */
+char *sorting_own_text(FolderSort s)
+{
+    GString *t = g_string_new(NULL);
+    if (s.by != SORT_NAME || s.reverse) {
+        char *d = sorting_describe(s);
+        g_string_append_printf(t, _("sorted by %s"), d);
+        g_free(d);
+    }
+    if (s.view != VIEW_DEFAULT)         /* its own view, not the one all folders have */
+        g_string_append_printf(t, "%s%s", t->len ? " · " : "", s.view == VIEW_DETAILS ? _("details") : _("gallery"));
+    return g_string_free(t, FALSE);
+}

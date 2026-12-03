@@ -68,7 +68,7 @@
   <releases>
     <release version="0.9.6" date="2026-12-03">
       <description>
-        <p>Gallery or Details for all folders: a toggle under a folder's details in the preview, one click and it's remembered. A folder with a view of its own keeps it.</p>
+        <p>Gallery or Details for all folders: a bar on top of a folder's preview, one click and it's remembered. A folder with a view of its own keeps it.</p>
       </description>
     </release>
     <release version="0.9.5" date="2026-12-02">

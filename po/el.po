@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: millerx\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 09:25+0200\n"
+"POT-Creation-Date: 2026-12-03 09:35+0200\n"
 "PO-Revision-Date: 2026-11-23 10:15+0200\n"
 "Last-Translator: rizitis <elahistos@yahoo.gr>\n"
 "Language-Team: Greek\n"
@@ -134,20 +134,7 @@ msgstr "παλαιότερα"
 msgid "Sort:"
 msgstr "Ταξινόμηση:"
 
-#: src/column.c:1412
-#, c-format
-msgid "sorted by %s"
-msgstr "ταξινόμηση κατά %s"
-
-#: src/column.c:1417
-msgid "details"
-msgstr "λεπτομέρειες"
-
-#: src/column.c:1417
-msgid "gallery"
-msgstr "συλλογή"
-
-#: src/column.c:1532 src/dialogs.c:1539
+#: src/column.c:1523 src/dialogs.c:1539 src/preview.c:910
 msgid "Back to normal: by name, in the view all folders have"
 msgstr "Πίσω στο κανονικό: κατά όνομα, με την προβολή όλων των φακέλων"
 
@@ -255,7 +242,7 @@ msgstr "Αλλαγή"
 
 #. folders as the folder is; files the same without x (a folder needs x to be entered, a file
 #. * usually shouldn't have it) and without setuid, setgid, sticky
-#: src/dialogs.c:478 src/preview.c:2007
+#: src/dialogs.c:478 src/preview.c:2021
 msgid "Files"
 msgstr "Αρχεία"
 
@@ -297,7 +284,7 @@ msgstr "Ιδιότητες: %s"
 msgid "Close"
 msgstr "Κλείσιμο"
 
-#: src/dialogs.c:606 src/dialogs.c:1529 src/preview.c:1553 src/preview.c:2140
+#: src/dialogs.c:606 src/dialogs.c:1529 src/preview.c:1567 src/preview.c:2154
 #: src/window.c:2292
 msgid "Type"
 msgstr "Τύπος"
@@ -312,7 +299,7 @@ msgstr "Σύνδεσμος προς"
 
 #. the folders' contents counted in the background, the files' added
 #: src/dialogs.c:621 src/dialogs.c:646 src/dialogs.c:1103 src/dialogs.c:1115
-#: src/dialogs.c:1877 src/preview.c:1552 src/preview.c:2006 src/preview.c:2143
+#: src/dialogs.c:1877 src/preview.c:1566 src/preview.c:2020 src/preview.c:2157
 msgid "Size"
 msgstr "Μέγεθος"
 
@@ -324,7 +311,7 @@ msgstr "καταμέτρηση …"
 msgid "Free space"
 msgstr "Ελεύθερος χώρος"
 
-#: src/dialogs.c:649 src/preview.c:1554 src/preview.c:2150
+#: src/dialogs.c:649 src/preview.c:1568 src/preview.c:2164
 msgid "Modified"
 msgstr "Τροποποιήθηκε"
 
@@ -337,7 +324,7 @@ msgid "Created"
 msgstr "Δημιουργία"
 
 #: src/dialogs.c:665 src/dialogs.c:682 src/dialogs.c:1119 src/dialogs.c:1127
-#: src/preview.c:1556 src/preview.c:2179
+#: src/preview.c:1570 src/preview.c:2193
 msgid "Owner"
 msgstr "Ιδιοκτήτης"
 
@@ -382,7 +369,7 @@ msgid "Set the permissions of all files and folders in this folder"
 msgstr ""
 "Ορισμός δικαιωμάτων για όλα τα αρχεία και τους φακέλους σε αυτόν τον φάκελο"
 
-#: src/dialogs.c:726 src/dialogs.c:1171 src/preview.c:1555 src/preview.c:2170
+#: src/dialogs.c:726 src/dialogs.c:1171 src/preview.c:1569 src/preview.c:2184
 msgid "Permissions"
 msgstr "Δικαιώματα"
 
@@ -597,7 +584,7 @@ msgid "None. Right-click a folder → Show … to give it its own order or view.
 msgstr ""
 "Κανένας. Δεξί κλικ σε έναν φάκελο → Εμφάνιση … για δική του σειρά ή προβολή."
 
-#: src/dialogs.c:1526 src/netset.c:231 src/preview.c:1537 src/window.c:2291
+#: src/dialogs.c:1526 src/netset.c:231 src/preview.c:1551 src/window.c:2291
 msgid "Name"
 msgstr "Όνομα"
 
@@ -613,13 +600,13 @@ msgstr "Μέγεθος (μεγαλύτερα πρώτα)"
 msgid "Reversed"
 msgstr "Αντίστροφα"
 
-#. TRANSLATORS: the toggle under a folder's details: its files as thumbnails …
-#: src/dialogs.c:1534 src/dialogs.c:1854 src/preview.c:880 src/window.c:2311
+#. TRANSLATORS: the toggle on top of a folder's preview: its files as thumbnails …
+#: src/dialogs.c:1534 src/dialogs.c:1854 src/preview.c:894 src/window.c:2311
 msgid "Gallery"
 msgstr "Συλλογή"
 
 #. TRANSLATORS: … or as a list with size, date and the rest
-#: src/dialogs.c:1535 src/preview.c:882 src/window.c:2311
+#: src/dialogs.c:1535 src/preview.c:896 src/window.c:2311
 msgid "Details"
 msgstr "Λεπτομέρειες"
 
@@ -940,7 +927,9 @@ msgstr ""
 msgid ""
 "Folders with their own order or view (all others: by name, in the view all "
 "folders have)"
-msgstr "Φάκελοι με δική τους σειρά ή προβολή (όλοι οι άλλοι: κατά όνομα, με την προβολή όλων των φακέλων)"
+msgstr ""
+"Φάκελοι με δική τους σειρά ή προβολή (όλοι οι άλλοι: κατά όνομα, με την "
+"προβολή όλων των φακέλων)"
 
 #: src/dialogs.c:1909
 msgid "Recognise files"
@@ -2539,23 +2528,14 @@ msgid "Drive connected: %s (drive button to open)"
 msgstr "Συνδέθηκε μονάδα: %s (ανοίγει με το κουμπί μονάδων)"
 
 #. a button, not a round dot
-#: src/preview.c:886
+#: src/preview.c:900
 msgid ""
 "How every folder shows its files here (a folder can have its own: Show ▸)"
-msgstr "Πώς δείχνει κάθε φάκελος τα αρχεία του εδώ (ένας φάκελος μπορεί να έχει τη δική του: Εμφάνιση ▸)"
+msgstr ""
+"Πώς δείχνει κάθε φάκελος τα αρχεία του εδώ (ένας φάκελος μπορεί να έχει τη "
+"δική του: Εμφάνιση ▸)"
 
-#. TRANSLATORS: beside the Gallery | Details toggle: %s is the folder, which has a view of its own
-#: src/preview.c:912
-#, c-format
-msgid "“%s” has its own: details"
-msgstr "Ο «%s» έχει τη δική του: λεπτομέρειες"
-
-#: src/preview.c:913
-#, c-format
-msgid "“%s” has its own: gallery"
-msgstr "Ο «%s» έχει τη δική του: συλλογή"
-
-#: src/preview.c:1859
+#: src/preview.c:1873
 #, c-format
 msgid ""
 "%llu entry:\n"
@@ -2570,7 +2550,7 @@ msgstr[1] ""
 "%llu καταχωρίσεις:\n"
 "%s… και %llu ακόμα"
 
-#: src/preview.c:1863
+#: src/preview.c:1877
 #, c-format
 msgid ""
 "%llu entry:\n"
@@ -2585,21 +2565,21 @@ msgstr[1] ""
 "%llu καταχωρίσεις:\n"
 "%s"
 
-#: src/preview.c:1885
+#: src/preview.c:1899
 #, c-format
 msgid "%llu here, %llu file in total%s"
 msgid_plural "%llu here, %llu files in total%s"
 msgstr[0] "%llu εδώ, %llu αρχείο συνολικά%s"
 msgstr[1] "%llu εδώ, %llu αρχεία συνολικά%s"
 
-#: src/preview.c:1888
+#: src/preview.c:1902
 #, c-format
 msgid "%llu file in total%s"
 msgid_plural "%llu files in total%s"
 msgstr[0] "%llu αρχείο συνολικά%s"
 msgstr[1] "%llu αρχεία συνολικά%s"
 
-#: src/preview.c:2002
+#: src/preview.c:2016
 #, c-format
 msgid "<b>%u item selected</b>"
 msgid_plural "<b>%u items selected</b>"
@@ -2607,40 +2587,40 @@ msgstr[0] "<b>%u στοιχείο επιλεγμένο</b>"
 msgstr[1] "<b>%u στοιχεία επιλεγμένα</b>"
 
 #. on a server: its address
-#: src/preview.c:2058 src/preview.c:2204
+#: src/preview.c:2072 src/preview.c:2218
 msgid "Where"
 msgstr "Θέση"
 
-#: src/preview.c:2060
+#: src/preview.c:2074
 msgid "Device"
 msgstr "Συσκευή"
 
-#: src/preview.c:2062
+#: src/preview.c:2076
 msgid "File system"
 msgstr "Σύστημα αρχείων"
 
-#: src/preview.c:2071
+#: src/preview.c:2085
 #, c-format
 msgid "%s free of %s"
 msgstr "%s ελεύθερα από %s"
 
-#: src/preview.c:2072
+#: src/preview.c:2086
 msgid "Space"
 msgstr "Χώρος"
 
-#: src/preview.c:2075
+#: src/preview.c:2089
 msgid "Used"
 msgstr "Σε χρήση"
 
-#: src/preview.c:2145
+#: src/preview.c:2159
 msgid "Items"
 msgstr "Στοιχεία"
 
-#: src/preview.c:2189
+#: src/preview.c:2203
 msgid "Deleted from"
 msgstr "Διαγράφηκε από"
 
-#: src/preview.c:2197
+#: src/preview.c:2211
 msgid "Deleted"
 msgstr "Διαγράφηκε"
 
@@ -2740,6 +2720,20 @@ msgstr "τύπος"
 #: src/sorting.c:165
 msgid "name, Z to A"
 msgstr "όνομα, Ω έως Α"
+
+#: src/sorting.c:202
+#, c-format
+msgid "sorted by %s"
+msgstr "ταξινόμηση κατά %s"
+
+#. its own view, not the one all folders have
+#: src/sorting.c:206
+msgid "details"
+msgstr "λεπτομέρειες"
+
+#: src/sorting.c:206
+msgid "gallery"
+msgstr "συλλογή"
 
 #: src/trash.c:394 src/trash.c:453
 msgid "It doesn't say where it came from."
@@ -3568,6 +3562,14 @@ msgstr "Διαγράφονται ακόμα αρχεία. Κάντε επανε�
 #: src/window.c:3105
 msgid "Couldn't restart millerX"
 msgstr "Δεν ήταν δυνατή η επανεκκίνηση του millerX"
+
+#, c-format
+#~ msgid "“%s” has its own: details"
+#~ msgstr "Ο «%s» έχει τη δική του: λεπτομέρειες"
+
+#, c-format
+#~ msgid "“%s” has its own: gallery"
+#~ msgstr "Ο «%s» έχει τη δική του: συλλογή"
 
 #~ msgid "By name, as a gallery"
 #~ msgstr "Κατά όνομα, ως συλλογή"

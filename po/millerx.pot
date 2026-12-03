@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: millerx\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 09:25+0200\n"
+"POT-Creation-Date: 2026-12-03 09:35+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -132,20 +132,7 @@ msgstr ""
 msgid "Sort:"
 msgstr ""
 
-#: src/column.c:1412
-#, c-format
-msgid "sorted by %s"
-msgstr ""
-
-#: src/column.c:1417
-msgid "details"
-msgstr ""
-
-#: src/column.c:1417
-msgid "gallery"
-msgstr ""
-
-#: src/column.c:1532 src/dialogs.c:1539
+#: src/column.c:1523 src/dialogs.c:1539 src/preview.c:910
 msgid "Back to normal: by name, in the view all folders have"
 msgstr ""
 
@@ -249,7 +236,7 @@ msgstr ""
 
 #. folders as the folder is; files the same without x (a folder needs x to be entered, a file
 #. * usually shouldn't have it) and without setuid, setgid, sticky
-#: src/dialogs.c:478 src/preview.c:2007
+#: src/dialogs.c:478 src/preview.c:2021
 msgid "Files"
 msgstr ""
 
@@ -289,7 +276,7 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: src/dialogs.c:606 src/dialogs.c:1529 src/preview.c:1553 src/preview.c:2140
+#: src/dialogs.c:606 src/dialogs.c:1529 src/preview.c:1567 src/preview.c:2154
 #: src/window.c:2292
 msgid "Type"
 msgstr ""
@@ -304,7 +291,7 @@ msgstr ""
 
 #. the folders' contents counted in the background, the files' added
 #: src/dialogs.c:621 src/dialogs.c:646 src/dialogs.c:1103 src/dialogs.c:1115
-#: src/dialogs.c:1877 src/preview.c:1552 src/preview.c:2006 src/preview.c:2143
+#: src/dialogs.c:1877 src/preview.c:1566 src/preview.c:2020 src/preview.c:2157
 msgid "Size"
 msgstr ""
 
@@ -316,7 +303,7 @@ msgstr ""
 msgid "Free space"
 msgstr ""
 
-#: src/dialogs.c:649 src/preview.c:1554 src/preview.c:2150
+#: src/dialogs.c:649 src/preview.c:1568 src/preview.c:2164
 msgid "Modified"
 msgstr ""
 
@@ -329,7 +316,7 @@ msgid "Created"
 msgstr ""
 
 #: src/dialogs.c:665 src/dialogs.c:682 src/dialogs.c:1119 src/dialogs.c:1127
-#: src/preview.c:1556 src/preview.c:2179
+#: src/preview.c:1570 src/preview.c:2193
 msgid "Owner"
 msgstr ""
 
@@ -371,7 +358,7 @@ msgstr ""
 msgid "Set the permissions of all files and folders in this folder"
 msgstr ""
 
-#: src/dialogs.c:726 src/dialogs.c:1171 src/preview.c:1555 src/preview.c:2170
+#: src/dialogs.c:726 src/dialogs.c:1171 src/preview.c:1569 src/preview.c:2184
 msgid "Permissions"
 msgstr ""
 
@@ -576,7 +563,7 @@ msgstr ""
 msgid "None. Right-click a folder → Show … to give it its own order or view."
 msgstr ""
 
-#: src/dialogs.c:1526 src/netset.c:231 src/preview.c:1537 src/window.c:2291
+#: src/dialogs.c:1526 src/netset.c:231 src/preview.c:1551 src/window.c:2291
 msgid "Name"
 msgstr ""
 
@@ -592,13 +579,13 @@ msgstr ""
 msgid "Reversed"
 msgstr ""
 
-#. TRANSLATORS: the toggle under a folder's details: its files as thumbnails …
-#: src/dialogs.c:1534 src/dialogs.c:1854 src/preview.c:880 src/window.c:2311
+#. TRANSLATORS: the toggle on top of a folder's preview: its files as thumbnails …
+#: src/dialogs.c:1534 src/dialogs.c:1854 src/preview.c:894 src/window.c:2311
 msgid "Gallery"
 msgstr ""
 
 #. TRANSLATORS: … or as a list with size, date and the rest
-#: src/dialogs.c:1535 src/preview.c:882 src/window.c:2311
+#: src/dialogs.c:1535 src/preview.c:896 src/window.c:2311
 msgid "Details"
 msgstr ""
 
@@ -2322,23 +2309,12 @@ msgid "Drive connected: %s (drive button to open)"
 msgstr ""
 
 #. a button, not a round dot
-#: src/preview.c:886
+#: src/preview.c:900
 msgid ""
 "How every folder shows its files here (a folder can have its own: Show ▸)"
 msgstr ""
 
-#. TRANSLATORS: beside the Gallery | Details toggle: %s is the folder, which has a view of its own
-#: src/preview.c:912
-#, c-format
-msgid "“%s” has its own: details"
-msgstr ""
-
-#: src/preview.c:913
-#, c-format
-msgid "“%s” has its own: gallery"
-msgstr ""
-
-#: src/preview.c:1859
+#: src/preview.c:1873
 #, c-format
 msgid ""
 "%llu entry:\n"
@@ -2349,7 +2325,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/preview.c:1863
+#: src/preview.c:1877
 #, c-format
 msgid ""
 "%llu entry:\n"
@@ -2360,21 +2336,21 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/preview.c:1885
+#: src/preview.c:1899
 #, c-format
 msgid "%llu here, %llu file in total%s"
 msgid_plural "%llu here, %llu files in total%s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/preview.c:1888
+#: src/preview.c:1902
 #, c-format
 msgid "%llu file in total%s"
 msgid_plural "%llu files in total%s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/preview.c:2002
+#: src/preview.c:2016
 #, c-format
 msgid "<b>%u item selected</b>"
 msgid_plural "<b>%u items selected</b>"
@@ -2382,40 +2358,40 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. on a server: its address
-#: src/preview.c:2058 src/preview.c:2204
+#: src/preview.c:2072 src/preview.c:2218
 msgid "Where"
 msgstr ""
 
-#: src/preview.c:2060
+#: src/preview.c:2074
 msgid "Device"
 msgstr ""
 
-#: src/preview.c:2062
+#: src/preview.c:2076
 msgid "File system"
 msgstr ""
 
-#: src/preview.c:2071
+#: src/preview.c:2085
 #, c-format
 msgid "%s free of %s"
 msgstr ""
 
-#: src/preview.c:2072
+#: src/preview.c:2086
 msgid "Space"
 msgstr ""
 
-#: src/preview.c:2075
+#: src/preview.c:2089
 msgid "Used"
 msgstr ""
 
-#: src/preview.c:2145
+#: src/preview.c:2159
 msgid "Items"
 msgstr ""
 
-#: src/preview.c:2189
+#: src/preview.c:2203
 msgid "Deleted from"
 msgstr ""
 
-#: src/preview.c:2197
+#: src/preview.c:2211
 msgid "Deleted"
 msgstr ""
 
@@ -2510,6 +2486,20 @@ msgstr ""
 
 #: src/sorting.c:165
 msgid "name, Z to A"
+msgstr ""
+
+#: src/sorting.c:202
+#, c-format
+msgid "sorted by %s"
+msgstr ""
+
+#. its own view, not the one all folders have
+#: src/sorting.c:206
+msgid "details"
+msgstr ""
+
+#: src/sorting.c:206
+msgid "gallery"
 msgstr ""
 
 #: src/trash.c:394 src/trash.c:453

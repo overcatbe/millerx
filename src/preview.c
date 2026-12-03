@@ -858,7 +858,10 @@ static gboolean folder_ready(gpointer data)
     return G_SOURCE_REMOVE;
 }
 
-/* ---- Gallery | Details: the view of every folder without one of its own (random_guy, LQ) ---- */
+/* ---- the bar on top of a folder's preview (random_guy, LQ), like the bars on the columns:
+ *   Gallery | Details   the view of every folder without one of its own, one click, remembered
+ *   then, when the folder has something of its own, what (its order, its view), as its column says
+ *   ✕                   that folder back to normal ---- */
 static void on_view_toggled(GtkToggleButton *b, Preview *p)
 {
     if (p->view_quiet || !gtk_toggle_button_get_active(b))
@@ -871,13 +874,23 @@ static void on_view_toggled(GtkToggleButton *b, Preview *p)
     app_view_changed(p->win->app);
 }
 
+static void on_view_reset(GtkButton *b, Preview *p)
+{
+    (void) b;
+    char *dir = p->current ? g_file_get_path(p->current) : NULL;
+    if (dir) {
+        sorting_clear(dir);
+        app_sorting_changed(p->win->app, dir);
+    }
+    g_free(dir);
+}
+
 static void view_toggle_make(Preview *p, GtkWidget *box)
 {
-    p->viewsw = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
-    gtk_widget_set_halign(p->viewsw, GTK_ALIGN_FILL);
+    p->viewsw = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
     GtkWidget *pair = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
     gtk_style_context_add_class(gtk_widget_get_style_context(pair), "linked");
-    /* TRANSLATORS: the toggle under a folder's details: its files as thumbnails … */
+    /* TRANSLATORS: the toggle on top of a folder's preview: its files as thumbnails … */
     p->view_gal = gtk_radio_button_new_with_label(NULL, _("Gallery"));
     /* TRANSLATORS: … or as a list with size, date and the rest */
     p->view_det = gtk_radio_button_new_with_label_from_widget(GTK_RADIO_BUTTON(p->view_gal), _("Details"));
@@ -888,12 +901,17 @@ static void view_toggle_make(Preview *p, GtkWidget *box)
         g_signal_connect(b[i], "toggled", G_CALLBACK(on_view_toggled), p);
         gtk_box_pack_start(GTK_BOX(pair), b[i], FALSE, FALSE, 0);
     }
-    p->view_note = gtk_label_new("");
-    gtk_style_context_add_class(gtk_widget_get_style_context(p->view_note), "dim-label");
+    p->view_note = gtk_label_new("");           /* its own order or view, as its column's bar says */
     gtk_label_set_xalign(GTK_LABEL(p->view_note), 0);
-    gtk_label_set_line_wrap(GTK_LABEL(p->view_note), TRUE);
+    gtk_label_set_ellipsize(GTK_LABEL(p->view_note), PANGO_ELLIPSIZE_END);
+    gtk_widget_set_opacity(p->view_note, 0.7);
+    p->view_x = gtk_button_new_from_icon_name("window-close-symbolic", GTK_ICON_SIZE_MENU);
+    gtk_button_set_relief(GTK_BUTTON(p->view_x), GTK_RELIEF_NONE);
+    gtk_widget_set_tooltip_text(p->view_x, _("Back to normal: by name, in the view all folders have"));
+    g_signal_connect(p->view_x, "clicked", G_CALLBACK(on_view_reset), p);
     gtk_box_pack_start(GTK_BOX(p->viewsw), pair, FALSE, FALSE, 0);
     gtk_box_pack_start(GTK_BOX(p->viewsw), p->view_note, TRUE, TRUE, 0);
+    gtk_box_pack_start(GTK_BOX(p->viewsw), p->view_x, FALSE, FALSE, 0);
     gtk_widget_show_all(p->viewsw);
     gtk_widget_set_no_show_all(p->viewsw, TRUE);
     gtk_widget_hide(p->viewsw);
@@ -906,19 +924,14 @@ static void view_toggle_show(Preview *p, const char *dir)
     gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(LOOK.folder_details ? p->view_det : p->view_gal), TRUE);
     p->view_quiet = FALSE;
     FolderSort fs;
-    sorting_get(dir, &fs);
-    if (fs.view != VIEW_DEFAULT) {  /* this one shows its own way, whatever the toggle says */
-        char *base = g_path_get_basename(dir);
-        /* TRANSLATORS: beside the Gallery | Details toggle: %s is the folder, which has a view of its own */
-        char *t = g_strdup_printf(fs.view == VIEW_DETAILS ? _("“%s” has its own: details")
-                                                          : _("“%s” has its own: gallery"), base);
-        gtk_label_set_text(GTK_LABEL(p->view_note), t);
-        gtk_widget_show(p->view_note);
-        g_free(t);
-        g_free(base);
-    } else {
-        gtk_widget_hide(p->view_note);
-    }
+    gboolean own = sorting_get(dir, &fs);
+    char *t = own ? sorting_own_text(fs) : g_strdup("");
+    char *m = g_markup_printf_escaped("<small>%s</small>", t);
+    gtk_label_set_markup(GTK_LABEL(p->view_note), m);
+    gtk_widget_set_tooltip_text(p->view_note, *t ? t : NULL);     /* whole, when the pane cuts it short */
+    gtk_widget_set_visible(p->view_x, *t != 0);
+    g_free(m);
+    g_free(t);
     gtk_widget_show(p->viewsw);
 }
 
@@ -2338,8 +2351,8 @@ Preview *preview_new(Win *w)
     gtk_box_pack_start(GTK_BOX(p->header), info, TRUE, TRUE, 0);
     p->sep = gtk_separator_new(GTK_ORIENTATION_HORIZONTAL);
     gtk_widget_set_no_show_all(p->sep, TRUE);
+    view_toggle_make(p, p->box);        /* a folder's bar on top, like the columns' bars */
     gtk_box_pack_start(GTK_BOX(p->box), p->title, FALSE, FALSE, 0);
-    view_toggle_make(p, p->box);        /* Gallery | Details: right under the title, on the left like it */
     gtk_box_pack_start(GTK_BOX(p->box), p->header, FALSE, FALSE, 0);
     gtk_box_pack_start(GTK_BOX(p->box), p->sep, FALSE, FALSE, 0);
     gtk_box_pack_start(GTK_BOX(p->box), p->image_scroll, TRUE, TRUE, 0);

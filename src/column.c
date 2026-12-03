@@ -1405,20 +1405,11 @@ void column_apply_sort(Column *c)
     c->custom = sorting_get(path, &c->sort);
     g_free(path);
     if (c->custom) {
-        /* what's its own here: the order, the view, or both ("sorted by size · details") */
-        GString *t = g_string_new(NULL);
-        if (c->sort.by != SORT_NAME || c->sort.reverse) {
-            char *d = sorting_describe(c->sort);
-            g_string_append_printf(t, _("sorted by %s"), d);
-            g_free(d);
-        }
-        if (c->sort.view != VIEW_DEFAULT)      /* its own view, not the one all folders have */
-            g_string_append_printf(t, "%s%s", t->len ? " · " : "",
-                                   c->sort.view == VIEW_DETAILS ? _("details") : _("gallery"));
-        char *m = g_markup_printf_escaped("<small>%s</small>", t->str);
+        char *t = sorting_own_text(c->sort);
+        char *m = g_markup_printf_escaped("<small>%s</small>", t);
         gtk_label_set_markup(GTK_LABEL(c->sortlabel), m);
         g_free(m);
-        g_string_free(t, TRUE);
+        g_free(t);
         gtk_widget_show(c->sortbar);
     } else {
         gtk_widget_hide(c->sortbar);

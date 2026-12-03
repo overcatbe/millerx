@@ -1,7 +1,7 @@
 millerx (0.9.6) unstable; urgency=medium
 
-  * Gallery or Details for all folders: a toggle under a folder's details in
-    the preview; one click, remembered. A folder with its own view keeps it.
+  * Gallery or Details for all folders: a bar on top of a folder's
+    preview; one click, remembered. A folder with its own view keeps it.
 
  -- overcatbe <1771834+overcatbe@users.noreply.github.com>  Thu, 03 Dec 2026 10:00:00 +0200
 

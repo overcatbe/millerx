@@ -4,10 +4,11 @@
 
 A wish from the LinuxQuestions thread (thanks, random_guy).
 
-- **Gallery or Details for all folders**: a toggle **Gallery | Details** under a folder's details
-  in the preview. One click and every folder shows its files that way, remembered for the next
+- **Gallery or Details for all folders**: a bar on top of a folder's preview, like the bars on the
+  columns, with **Gallery | Details**. One click and every folder shows its files that way, remembered for the next
   start (`folder_details` in `settings.conf`). A folder with a view of its own (Show "…" → View)
-  keeps it, and a note beside the toggle says so ("“Pictures” has its own: gallery").
+  keeps it; the bar then also says what the folder has of its own, as its column does ("sorted by
+  date, newest first · gallery"), and its ✕ takes the folder back to normal.
 - **Back to normal** now means by name, in the view all folders have. The bar on top of a column
   says "details" or "gallery" only for a folder with its own view.
 - `sorting.conf` tells "the view all folders have" (`default`) from a view of its own; lines from

@@ -4,8 +4,8 @@ A small, native file browser with **Miller columns**: every folder from `/` down
 where you are sits in its own column, and the selected file is previewed on the right.
 Like a mind map of your disk. Written in C with GTK 3 and GIO.
 
-> **New in 0.9.6:** **Gallery or Details for all folders**: a toggle under a folder's details in
-> the preview, one click and it's remembered; a folder with its own view keeps it (thanks,
+> **New in 0.9.6:** **Gallery or Details for all folders**: a bar on top of a folder's preview,
+> one click and it's remembered; a folder with its own view keeps it (thanks,
 > random_guy).
 >
 > **0.9.5:** a **Details view** per folder: right-click a folder → **Show "…"** → View →
@@ -55,7 +55,7 @@ millerX carries his name.
 - **Sorting and view per folder**: everything is sorted by name, so your eye learns where things are.
   Folders show their files as a **gallery** or as **Details**, one row per file with name, size,
   type, modified, permissions and owner (a click on Name, Size, Type or Modified sorts the folder):
-  the toggle under a folder's details sets it for all of them, with one click. A folder can have
+  the bar on top of a folder's preview sets it for all of them, with one click. A folder can have
   its own order (date, size, type, reversed) and its own view: right-click it → Show …; a bar on
   top of its column and a ⇅ next to its name show it, and ✕ takes it back to normal.
 - **Double-click the preview** (a picture, a video's frame, a cover, a PDF page) to open the file

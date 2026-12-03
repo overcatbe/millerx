@@ -143,6 +143,7 @@ void sorting_set(const char *path, SortBy by, gboolean reverse);   /* keeps the 
 void sorting_set_view(const char *path, gboolean details);         /* its own view; keeps its order */
 void sorting_clear(const char *path);
 GList *sorting_paths(void);                                  /* new strings, sorted */
+char *sorting_own_text(FolderSort s);   /* "sorted by size … · details", "" when nothing of its own */
 
 /* trust.c: programs you trusted run without the question while they are the same file */
 enum { TRUST_NO, TRUST_YES, TRUST_CHANGED };
@@ -204,8 +205,8 @@ struct Preview {
     GtkWidget *box, *image, *icon, *text, *text_scroll, *title, *details;
     GtkWidget *grid_scroll, *grid;   /* a folder's contents as thumbnails, under its details */
     GtkWidget *list_scroll, *list;   /* … or as a list with details (the folder's view: Details) */
-    GtkWidget *viewsw, *view_gal, *view_det, *view_note;   /* Gallery | Details for all folders, under
-                                                            * the details; a note when this one has its own */
+    GtkWidget *viewsw, *view_gal, *view_det, *view_note, *view_x;   /* a folder's bar on top: Gallery |
+                                                            * Details for all folders, what it has of its own, ✕ */
     gboolean view_quiet;             /* the toggle set from here: not a click */
     GtkListStore *lstore;
     GtkWidget *header, *sep;         /* icon left + name and details right; a line under it */
