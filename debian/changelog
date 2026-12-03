@@ -1,3 +1,10 @@
+millerx (0.9.5.3) unstable; urgency=medium
+
+  * The Details list reaches the preview's edges, without a dark frame
+    around it.
+
+ -- overcatbe <1771834+overcatbe@users.noreply.github.com>  Thu, 03 Dec 2026 12:00:00 +0200
+
 millerx (0.9.5.2) unstable; urgency=medium
 
   * Gallery or Details for all folders in Settings too (Look, Preview,

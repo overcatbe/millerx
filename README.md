@@ -4,18 +4,15 @@ A small, native file browser with **Miller columns**: every folder from `/` down
 where you are sits in its own column, and the selected file is previewed on the right.
 Like a mind map of your disk. Written in C with GTK 3 and GIO.
 
-> **New in 0.9.5.2:** **Gallery or Details for all folders**: a bar on top of a folder's preview,
+> **New in 0.9.5.3:** the **Details list** reaches the preview's edges, without a dark frame.
+>
+> **0.9.5.2:** **Gallery or Details for all folders**: a bar on top of a folder's preview,
 > one click and it's remembered, and the same in **Settings → Look → Folders show** (thanks,
 > random_guy).
 >
 > **0.9.5:** a **Details view**: a folder's files as a list with size, type, modified,
 > permissions and owner; a click on a header sorts the folder · a **double-click on the preview** opens the file with its
 > default program (thanks, random_guy and FTIO).
->
-> **0.9.4:** **zip with a password** (AES-256 or ZipCrypto) and Extract asks for it ·
-> Compress gets **Save in** and a **compression level** · Properties: **type the permission
-> number** (644, 755), also for several items, and **Everything inside…** a folder at once ·
-> the info panel shows the **owner** and the **number** next to rwx (thanks, brobr and SCerovec).
 >
 > Older releases, and all the details: [CHANGELOG](CHANGELOG.md).
 

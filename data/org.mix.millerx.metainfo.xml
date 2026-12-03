@@ -66,6 +66,11 @@
   </keywords>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.9.5.3" date="2026-12-03">
+      <description>
+        <p>The Details list reaches the preview's edges, without a dark frame around it.</p>
+      </description>
+    </release>
     <release version="0.9.5.2" date="2026-12-03">
       <description>
         <p>Gallery or Details for all folders in Settings too (Look, Preview, Folders show). Simpler: the view is one setting for all folders, and a folder's right-click menu sorts it.</p>

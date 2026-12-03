@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.5.3 (2026-12-03)
+
+- The **Details list** reaches the preview's edges: no dark frame around it any more (the pane's
+  margin was around everything, and beside the list the strip between columns and preview showed
+  the window's colour). The gallery looks as before.
+
 ## 0.9.5.2 (2026-12-03)
 
 - **Settings → Look → Preview → Folders show: Gallery or Details**, the same setting as the bar on
