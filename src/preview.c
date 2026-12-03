@@ -2339,8 +2339,8 @@ Preview *preview_new(Win *w)
     p->sep = gtk_separator_new(GTK_ORIENTATION_HORIZONTAL);
     gtk_widget_set_no_show_all(p->sep, TRUE);
     gtk_box_pack_start(GTK_BOX(p->box), p->title, FALSE, FALSE, 0);
+    view_toggle_make(p, p->box);        /* Gallery | Details: right under the title, on the left like it */
     gtk_box_pack_start(GTK_BOX(p->box), p->header, FALSE, FALSE, 0);
-    view_toggle_make(p, p->box);        /* Gallery | Details: on the left, like the title, over the files */
     gtk_box_pack_start(GTK_BOX(p->box), p->sep, FALSE, FALSE, 0);
     gtk_box_pack_start(GTK_BOX(p->box), p->image_scroll, TRUE, TRUE, 0);
     gtk_box_pack_start(GTK_BOX(p->box), p->text_scroll, TRUE, TRUE, 0);
