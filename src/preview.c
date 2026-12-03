@@ -93,6 +93,8 @@ void preview_clear(Preview *p)
     gtk_widget_hide(p->grid_scroll);
     gtk_widget_hide(p->list_scroll);
     gtk_widget_hide(p->viewsw);
+    if (p->win->pane_divider)
+        gtk_widget_queue_draw(p->win->pane_divider);    /* its background follows the list (window.c) */
     gtk_list_store_clear(p->lstore);
     GList *thumbs = gtk_container_get_children(GTK_CONTAINER(p->grid));
     for (GList *l = thumbs; l; l = l->next)
@@ -1400,6 +1402,8 @@ static void list_fill(Preview *p, GPtrArray *entries, const char *dir, FolderSor
     if (entries && entries->len) {
         gtk_widget_show(p->sep);
         gtk_widget_show(p->list_scroll);
+        if (p->win->pane_divider)
+            gtk_widget_queue_draw(p->win->pane_divider);
     }
 }
 

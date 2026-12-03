@@ -2194,6 +2194,17 @@ static void on_menu_hidden(GtkCheckMenuItem *mi, Win *w)
         win_toggle_hidden(w);
 }
 
+/* the strip between the columns and the preview: beside the Details list it takes the list's
+ * background, so there's no dark edge between them (beside a gallery it's the window's, as before) */
+static gboolean pane_divider_draw(GtkWidget *d, cairo_t *cr, Win *w)
+{
+    if (!w->preview || !gtk_widget_get_visible(w->preview->list_scroll))
+        return FALSE;
+    gtk_render_background(gtk_widget_get_style_context(w->preview->list), cr, 0, 0,
+                          gtk_widget_get_allocated_width(d), gtk_widget_get_allocated_height(d));
+    return FALSE;
+}
+
 /* ---- per-folder sorting ------------------------------------------------------------ */
 /* a folder's order changed: its columns resort, every column redraws its ⇅ marks, and a gallery
  * showing that folder is made again */
@@ -2910,6 +2921,7 @@ Win *win_new(GtkApplication *app, GFile *start)
                      G_CALLBACK(on_hadj_changed), w);
     w->preview = preview_new(w);
     w->pane_divider = divider_new(preview_drag, preview_reset, preview_drag_done, w, FALSE);
+    g_signal_connect(w->pane_divider, "draw", G_CALLBACK(pane_divider_draw), w);
     GtkWidget *pane = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
     gtk_box_pack_start(GTK_BOX(pane), w->hscroll, FALSE, TRUE, 0);
     gtk_box_pack_start(GTK_BOX(pane), w->pane_divider, FALSE, FALSE, 0);
