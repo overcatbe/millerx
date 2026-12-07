@@ -10,7 +10,8 @@
 Look LOOK = { NULL, 2, FALSE, PREVIEW_DEFAULT, TRUE, FALSE, .column_width = COL_DEFAULT,
               .use_ffmpeg = TRUE, .use_pdftoppm = TRUE, .use_pkexec = TRUE, .use_blender = TRUE, .use_git = FALSE, .git_colours = FALSE, .automount = FALSE, .clicks = CLICKS_CLASSIC, .update_notice = TRUE,
               .thumb_size = TSIZE_MEDIUM,
-              .thumbs = THUMBS_LOCAL, .detect = DETECT_NAME, .ask_programs = TRUE, .trust_system = TRUE };
+              .thumbs = THUMBS_LOCAL, .detect = DETECT_NAME, .ask_programs = TRUE, .trust_system = TRUE,
+              .trash_button = TRUE, .trash_bookmark = TRUE, .trash_cat = TRUE };
 
 static char *config_file(void)
 {
@@ -178,6 +179,11 @@ void look_load(void)
     LOOK.git_colours = get_bool(kf, "helpers", "git_colours", FALSE);
     LOOK.automount = get_bool(kf, "devices", "automount", FALSE);
     LOOK.update_notice = get_bool(kf, "updates", "notice", TRUE);
+    LOOK.trash_button = get_bool(kf, "trash", "button", TRUE);
+    LOOK.trash_bookmark = get_bool(kf, "trash", "bookmark", TRUE);
+    char *ti = get_str(kf, "trash", "icon");          /* "cat" (the default) or "bin" */
+    LOOK.trash_cat = g_strcmp0(ti, "bin") != 0;
+    g_free(ti);
     char *th = get_str(kf, "thumbnails", "show");
     LOOK.thumbs = !g_strcmp0(th, "always") ? THUMBS_ALWAYS : !g_strcmp0(th, "never") ? THUMBS_NEVER : THUMBS_LOCAL;
     g_free(th);
@@ -254,6 +260,9 @@ gboolean look_save(GError **err)
     g_key_file_set_boolean(kf, "helpers", "git_colours", LOOK.git_colours);
     g_key_file_set_boolean(kf, "devices", "automount", LOOK.automount);
     g_key_file_set_boolean(kf, "updates", "notice", LOOK.update_notice);
+    g_key_file_set_boolean(kf, "trash", "button", LOOK.trash_button);
+    g_key_file_set_boolean(kf, "trash", "bookmark", LOOK.trash_bookmark);
+    g_key_file_set_string(kf, "trash", "icon", LOOK.trash_cat ? "cat" : "bin");
     set_free(kf, "helpers", "compare", LOOK.compare ? LOOK.compare : "auto");
     g_key_file_set_string(kf, "thumbnails", "show",
                           LOOK.thumbs == THUMBS_LOCAL ? "local" : LOOK.thumbs == THUMBS_NEVER ? "never" : "always");

@@ -66,6 +66,9 @@ install_data('data/org.mix.millerx.metainfo.xml', install_dir : datadir / 'metai
 install_man('data/millerx.1')
 install_data('po/millerx.pot', install_dir : datadir / 'millerx')   # the start for people's own languages
 install_data('data/icons/millerx.svg', install_dir : datadir / 'icons/hicolor/scalable/apps')
+# the trash's cats (Settings → Trash): symbolic, so the theme colours them
+install_data('data/icons/millerx-trash-cat-symbolic.svg', 'data/icons/millerx-trash-cat-full-symbolic.svg',
+  install_dir : datadir / 'icons/hicolor/scalable/apps')
 foreach s : ['16', '24', '32', '48', '64', '128', '256']
   install_data('data/icons/millerx-' + s + '.png',
     install_dir : datadir / 'icons/hicolor' / (s + 'x' + s) / 'apps',

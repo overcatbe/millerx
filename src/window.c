@@ -2828,6 +2828,68 @@ static void on_cancel_jobs(GtkButton *b, Win *w)
         job_cancel(l->data);
 }
 
+/* ---- the toolbar's trash (Settings → Trash, brobr): a click opens it in a window of its own, as
+ * the bookmark line does; a right click offers Empty trash…; its icon follows the trash ---- */
+static void on_trash_open(GtkWidget *any, Win *w)
+{
+    (void) any;
+    GFile *t = trash_root_file();
+    win_new(w->app, t);
+    g_object_unref(t);
+}
+
+static void on_trash_empty(GtkMenuItem *mi, Win *w)
+{
+    (void) mi;
+    win_empty_trash(w);
+}
+
+static gboolean on_trash_press(GtkWidget *b, GdkEventButton *ev, Win *w)
+{
+    if (ev->type != GDK_BUTTON_PRESS || ev->button != 3)
+        return FALSE;
+    GtkWidget *m = gtk_menu_new();
+    GtkWidget *mi = gtk_menu_item_new_with_label(_("Open the trash"));
+    g_signal_connect(mi, "activate", G_CALLBACK(on_trash_open), w);
+    gtk_menu_shell_append(GTK_MENU_SHELL(m), mi);
+    mi = gtk_menu_item_new_with_label(_("Empty trash…"));
+    gtk_widget_set_sensitive(mi, trash_count() > 0);
+    g_signal_connect(mi, "activate", G_CALLBACK(on_trash_empty), w);
+    gtk_menu_shell_append(GTK_MENU_SHELL(m), mi);
+    gtk_widget_show_all(m);
+    gtk_menu_attach_to_widget(GTK_MENU(m), b, NULL);
+    g_signal_connect(m, "deactivate", G_CALLBACK(gtk_widget_destroy), NULL);
+    gtk_menu_popup_at_pointer(GTK_MENU(m), (GdkEvent *) ev);
+    return TRUE;
+}
+
+void win_trash_button_update(Win *w)
+{
+    if (!w->trash_button)
+        return;
+    gtk_widget_set_visible(w->trash_button, LOOK.trash_button);
+    if (!LOOK.trash_button)
+        return;
+    guint n = trash_count();
+    GtkWidget *img = gtk_bin_get_child(GTK_BIN(w->trash_button));
+    gtk_image_set_from_icon_name(GTK_IMAGE(img), trash_icon(n), GTK_ICON_SIZE_BUTTON);
+    gtk_widget_show(img);
+    char *tip = n ? g_strdup_printf(ngettext("Trash: %u item (right click: Empty trash…)",
+                                             "Trash: %u items (right click: Empty trash…)", n), n)
+                  : g_strdup(_("Trash: empty"));
+    gtk_widget_set_tooltip_text(w->trash_button, tip);
+    g_free(tip);
+}
+
+/* back in the window: a disk with its own trash may have come, something trashed elsewhere */
+static gboolean on_focus_trash(GtkWidget *win, GdkEventFocus *ev, Win *w)
+{
+    (void) win; (void) ev;
+    trash_watch(w->app);
+    win_trash_button_update(w);
+    return FALSE;
+}
+
 static void on_hadj_changed(GtkAdjustment *adj, Win *w)
 {
     (void) adj;
@@ -2872,6 +2934,11 @@ Win *win_new(GtkApplication *app, GFile *start)
     w->bm_button = bm;
     g_object_set_data(G_OBJECT(bm), "bm", GINT_TO_POINTER(1));
     g_signal_connect(bm, "clicked", G_CALLBACK(places_clicked), w);
+    w->trash_button = gtk_button_new();
+    gtk_container_add(GTK_CONTAINER(w->trash_button), gtk_image_new());
+    gtk_widget_set_no_show_all(w->trash_button, TRUE);  /* shown or not by Settings → Trash */
+    g_signal_connect(w->trash_button, "clicked", G_CALLBACK(on_trash_open), w);
+    g_signal_connect(w->trash_button, "button-press-event", G_CALLBACK(on_trash_press), w);
     GtkWidget *main_menu = gtk_menu_new();
     GtkWidget *mi = gtk_menu_item_new_with_label(_("New window"));
     gtk_accel_label_set_accel(GTK_ACCEL_LABEL(gtk_bin_get_child(GTK_BIN(mi))), GDK_KEY_n, GDK_CONTROL_MASK);
@@ -2906,7 +2973,7 @@ Win *win_new(GtkApplication *app, GFile *start)
 
     GtkWidget *bar = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 4);
     g_object_set(bar, "margin", 4, NULL);
-    GtkWidget *btns[] = { up, home, root, bm };
+    GtkWidget *btns[] = { up, home, root, bm, w->trash_button };
     for (guint i = 0; i < G_N_ELEMENTS(btns); i++)
         gtk_box_pack_start(GTK_BOX(bar), btns[i], FALSE, FALSE, 0);
     gtk_box_pack_start(GTK_BOX(bar), w->location, TRUE, TRUE, 0);
@@ -2963,12 +3030,16 @@ Win *win_new(GtkApplication *app, GFile *start)
     gtk_container_add(GTK_CONTAINER(w->window), box);
     g_signal_connect(w->window, "key-press-event", G_CALLBACK(on_key), w);
     g_signal_connect(w->window, "destroy", G_CALLBACK(on_destroy), w);
+    g_signal_connect(w->window, "focus-in-event", G_CALLBACK(on_focus_trash), w);
 
     places_watch_volumes(w);
+    if (first)
+        trash_watch(app);
 
     gtk_widget_show_all(w->window);
     gtk_widget_hide(w->progress);
     gtk_widget_hide(w->cancel_btn);
+    win_trash_button_update(w);
     preview_clear(w->preview);
     win_open_path(w, start);
     if (SELF_UPDATED)                    /* a new window of an outdated millerX says so too */
@@ -3009,6 +3080,7 @@ void app_apply_look(GtkApplication *app, const Look *nl)
                 win_notice_close(w, "update");
             else if (upd_changed && SELF_UPDATED)        /* switched on after an update: it comes */
                 self_notice(w);
+            win_trash_button_update(w);     /* Settings → Trash: the button, its icon */
             if (git_changed)                 /* Git colours on or off: at once */
                 for (GList *k = w->columns; k; k = k->next)
                     git_colours_schedule(k->data);

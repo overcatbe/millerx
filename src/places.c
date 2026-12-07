@@ -229,16 +229,19 @@ void places_fill_bookmarks(Win *w)
         g_free(label);
         g_free(base);
     }
-    /* the trash last, always there (no ✕); its icon says whether there is anything in it */
-    gtk_menu_shell_append(GTK_MENU_SHELL(m), gtk_separator_menu_item_new());
-    GFile *trash = trash_root_file();
-    guint tn = trash_count();             /* read by millerX itself: no GVfs needed */
-    GtkWidget *tmi = menu_item_new(_("Trash"), NULL, tn ? "user-trash-full" : "user-trash");
-    char *ttip = tn ? g_strdup_printf(ngettext("%u item", "%u items", tn), tn) : g_strdup(_("empty"));
-    gtk_widget_set_tooltip_text(tmi, ttip);
-    g_free(ttip);
-    add(m, tmi, trash, G_CALLBACK(on_open_trash), w);
-    g_object_unref(trash);
+    /* the trash last (no ✕; Settings → Trash can leave it out); its icon says whether there is
+     * anything in it */
+    if (LOOK.trash_bookmark) {
+        gtk_menu_shell_append(GTK_MENU_SHELL(m), gtk_separator_menu_item_new());
+        GFile *trash = trash_root_file();
+        guint tn = trash_count();         /* read by millerX itself: no GVfs needed */
+        GtkWidget *tmi = menu_item_new(_("Trash"), NULL, trash_icon(tn));
+        char *ttip = tn ? g_strdup_printf(ngettext("%u item", "%u items", tn), tn) : g_strdup(_("empty"));
+        gtk_widget_set_tooltip_text(tmi, ttip);
+        g_free(ttip);
+        add(m, tmi, trash, G_CALLBACK(on_open_trash), w);
+        g_object_unref(trash);
+    }
     gtk_widget_show_all(m);
     g_free(cur_uri);
     g_object_unref(cur);

@@ -204,6 +204,61 @@ guint trash_count(void)
     return n;
 }
 
+/* the trash's icon (Settings → Trash): millerX's cats, asleep when it's empty and being sick when
+ * it's full (symbolic: the theme colours them), or the theme's bin */
+const char *trash_icon(guint n)
+{
+    if (LOOK.trash_cat)
+        return n ? "millerx-trash-cat-full-symbolic" : "millerx-trash-cat-symbolic";
+    return n ? "user-trash-full" : "user-trash";
+}
+
+/* ---- the trash watched: every window's trash button follows it (something trashed here, by
+ * another program, emptied) ---- */
+static GPtrArray *WATCH;               /* GFileMonitor*, one per trash folder's files/ */
+static guint WATCH_IDLE;
+static GtkApplication *WATCH_APP;
+
+static gboolean watch_idle(gpointer d)
+{
+    (void) d;
+    WATCH_IDLE = 0;
+    for (GList *l = gtk_application_get_windows(WATCH_APP); l; l = l->next) {
+        Win *w = g_object_get_data(G_OBJECT(l->data), "millerx-win");
+        if (w && !w->dead)
+            win_trash_button_update(w);
+    }
+    return G_SOURCE_REMOVE;
+}
+
+static void watch_changed(GFileMonitor *m, GFile *f, GFile *o, GFileMonitorEvent ev, gpointer d)
+{
+    (void) m; (void) f; (void) o; (void) ev; (void) d;
+    if (!WATCH_IDLE)                    /* many at once (emptying): one look afterwards */
+        WATCH_IDLE = g_timeout_add(300, watch_idle, NULL);
+}
+
+void trash_watch(GtkApplication *app)
+{
+    WATCH_APP = app;
+    if (WATCH)
+        g_ptr_array_unref(WATCH);       /* again: a disk with its own trash may have come or gone */
+    WATCH = g_ptr_array_new_with_free_func(g_object_unref);
+    GPtrArray *dirs = trash_dirs();
+    for (guint i = 0; i < dirs->len; i++) {
+        char *p = g_build_filename(dirs->pdata[i], "files", NULL);
+        GFile *f = g_file_new_for_path(p);
+        GFileMonitor *m = g_file_monitor_directory(f, G_FILE_MONITOR_NONE, NULL, NULL);
+        if (m) {
+            g_signal_connect(m, "changed", G_CALLBACK(watch_changed), NULL);
+            g_ptr_array_add(WATCH, m);
+        }
+        g_object_unref(f);
+        g_free(p);
+    }
+    g_ptr_array_unref(dirs);
+}
+
 /* the .trashinfo of an item right in the trash; NULL for anything else */
 static char *info_path(GFile *f, char **dir_out)
 {

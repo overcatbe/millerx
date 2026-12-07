@@ -1,5 +1,12 @@
 # Changelog
 
+## Next
+
+- **A trash button in the toolbar**, one click away and not only among the bookmarks: a click
+  opens the trash, a right click empties it (thanks, brobr). Its icon is **a cat**: asleep while
+  the trash is empty, being sick when it's full, and it changes as soon as something lands in the
+  trash. **Settings → Trash**: the button, the bookmark line, and a cat or a plain bin.
+
 ## 0.9.6 (2026-12-03)
 
 - **Details in a root window**: the list works as root too, with its bar on top. The gallery stays

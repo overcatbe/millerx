@@ -1187,6 +1187,7 @@ typedef struct {
     GtkWidget *git_col;        /* Git colours; NULL when git isn't installed */
     GtkWidget *automount;      /* Tools → Devices */
     GtkWidget *hl_auto, *hl_own, *hl_colour, *hl_sys, *hl_unsys;
+    GtkWidget *trash_btn, *trash_bm, *trash_icon;   /* Trash: the toolbar button, the bookmark line, cat or bin */
     Look shown;                /* what the window showed: only what you change here is taken from it */
 } Set;
 
@@ -1240,6 +1241,11 @@ static void settings_changed(GtkWidget *any, Set *s)
     }
     nl.automount = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(s->automount));
     nl.update_notice = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(s->upd));
+    if (s->trash_icon) {                /* built last: not there yet while the window is made */
+        nl.trash_button = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(s->trash_btn));
+        nl.trash_bookmark = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(s->trash_bm));
+        nl.trash_cat = g_strcmp0(gtk_combo_box_get_active_id(GTK_COMBO_BOX(s->trash_icon)), "bin") != 0;
+    }
     nl.detect = !g_strcmp0(gtk_combo_box_get_active_id(GTK_COMBO_BOX(s->detect)), "content") ? DETECT_CONTENT
                                                                                               : DETECT_NAME;
     nl.ask_programs = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(s->ask));
@@ -1265,6 +1271,7 @@ static void settings_changed(GtkWidget *any, Set *s)
     TAKE(cache_auto); TAKE(column_width); TAKE(thumbs); TAKE(detect); TAKE(trust_system); TAKE(ask_programs);
     TAKE(use_ffmpeg); TAKE(use_pdftoppm); TAKE(use_pkexec); TAKE(use_blender); TAKE(git_colours); TAKE(use_git);
     TAKE(automount); TAKE(clicks); TAKE(update_notice); TAKE(thumb_size); TAKE_S(language); TAKE_S(compare);
+    TAKE(trash_button); TAKE(trash_bookmark); TAKE(trash_cat);
 #undef TAKE
 #undef TAKE_S
     app_apply_look(s->w->app, &nl);
@@ -1727,6 +1734,8 @@ void dialog_settings(Win *w)
     /* TRANSLATORS: a tab of the settings: servers (sftp, smb, rsh) and their passwords */
     GtkWidget *network_tab = tab(nb, _("Network"), max_h);
     gtk_box_pack_start(GTK_BOX(network_tab), netset_page(w, max_h), FALSE, FALSE, 0);
+    /* TRANSLATORS: a tab of the settings: where the trash shows and how it looks */
+    GtkWidget *trash_tab = tab(nb, _("Trash"), max_h);
     GtkWidget *grid = NULL;
     Set *s = g_new0(Set, 1);
     s->w = win_ref(w);                 /* the window it was opened from may close first */
@@ -2018,6 +2027,27 @@ void dialog_settings(Win *w)
     srow(grid, &r, "", s->upd);
     g_signal_connect(s->upd, "toggled", G_CALLBACK(settings_changed), s);
 
+    /* Trash: where it shows, and as what (brobr: one click away, not among the bookmarks) */
+    new_column(trash_tab);
+    section(&grid, &r, _("Trash"));
+    s->trash_btn = gtk_check_button_new_with_label(_("A trash button in the toolbar"));
+    gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(s->trash_btn), LOOK.trash_button);
+    gtk_widget_set_tooltip_text(s->trash_btn, _("A click opens the trash, a right click empties it."));
+    srow(grid, &r, "", s->trash_btn);
+    s->trash_bm = gtk_check_button_new_with_label(_("The trash in the bookmarks"));
+    gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(s->trash_bm), LOOK.trash_bookmark);
+    srow(grid, &r, "", s->trash_bm);
+    s->trash_icon = gtk_combo_box_text_new();
+    /* TRANSLATORS: the trash's icon: a cat asleep when it's empty, a cat being sick when it's full */
+    gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(s->trash_icon), "cat", _("A cat"));
+    gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(s->trash_icon), "bin", _("A bin"));
+    gtk_combo_box_set_active_id(GTK_COMBO_BOX(s->trash_icon), LOOK.trash_cat ? "cat" : "bin");
+    gtk_widget_set_tooltip_text(s->trash_icon, _("The cat sleeps while the trash is empty and is sick when it's full."));
+    srow(grid, &r, _("Icon"), s->trash_icon);
+    g_signal_connect(s->trash_btn, "toggled", G_CALLBACK(settings_changed), s);
+    g_signal_connect(s->trash_bm, "toggled", G_CALLBACK(settings_changed), s);
+    g_signal_connect(s->trash_icon, "changed", G_CALLBACK(settings_changed), s);
+
     g_signal_connect(s->auto_rb, "toggled", G_CALLBACK(settings_changed), s);
     g_signal_connect(s->colour, "color-set", G_CALLBACK(settings_changed), s);
     g_signal_connect(s->width, "value-changed", G_CALLBACK(settings_changed), s);
@@ -2062,7 +2092,7 @@ void dialog_settings(Win *w)
 void dialog_settings_at(Win *w, const char *which)
 {
     if (!g_strcmp0(which, "network"))
-        LAST_TAB = 6;                  /* Look, Unleash, Thumbnails, Folders, Programs, Tools, Network */
+        LAST_TAB = 6;                  /* Look, Unleash, Thumbnails, Folders, Programs, Tools, Network, Trash */
     dialog_settings(w);
 }
 

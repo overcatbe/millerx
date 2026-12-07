@@ -92,8 +92,10 @@ millerX carries his name.
 - **Links** show in italics with the link emblem, in the columns and the gallery.
 - **Rename, new folder, new file, move to trash, delete permanently**, with a conflict dialog
   (skip, keep both, replace or merge, "do this for all").
-- **Bookmarks**, shared with Thunar and the GTK file dialogs. The **Trash** is always the last
-  line of the menu. It opens in a window of its own (close it and you are back) with the trash of
+- **Bookmarks**, shared with Thunar and the GTK file dialogs. The **Trash** is the last line of
+  the menu, and it has **a button of its own in the toolbar**: a click opens it, a right click
+  empties it. Its icon is **a cat**: asleep while the trash is empty, being sick when it's full.
+  Settings → **Trash** takes the button or the bookmark line away, or gives you a plain bin. It opens in a window of its own (close it and you are back) with the trash of
   every disk, read by millerX itself (no GVfs needed), sorted by name or with its buttons by size, newest or oldest deleted; the preview says where each item came from and when it was deleted, right-click puts items
   back, deletes them for good or empties the trash.
 - **Search** (Ctrl+F): names with the typed text in, in this folder and every folder below it,
@@ -262,7 +264,7 @@ fast and clear, it leaves some things out on purpose:
 | Delete, Shift+Delete | move to trash, delete permanently |
 | Ctrl+C, Ctrl+X, Ctrl+V | copy, cut, paste |
 | Ctrl+Shift+N | new folder |
-| Ctrl+B | the bookmarks menu (the Trash is its last line) |
+| Ctrl+B | the bookmarks menu (the Trash is its last line; it has a toolbar button too) |
 | Ctrl+D | bookmark this folder |
 | Ctrl+H | show hidden files (also ☰ → Show hidden files); a folder you type or bookmark shows even when they are hidden |
 | Ctrl+L | location bar |
