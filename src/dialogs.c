@@ -1504,6 +1504,25 @@ static void sortrow_remove(GtkButton *b, Set *s)
     fill_sort_list(s);
 }
 
+/* every folder with its own order at once, after asking (one at a time: its ✕) */
+static void sortrows_reset(GtkButton *b, Set *s)
+{
+    (void) b;
+    GList *paths = sorting_paths();
+    guint n = g_list_length(paths);
+    char *msg = g_strdup_printf(ngettext("%u folder with its own order is sorted by name again.",
+                                         "%u folders with their own order are sorted by name again.", n), n);
+    gboolean ok = n && win_confirm(s->w, _("All folders back to normal?"), msg, _("All back to normal"));
+    g_free(msg);
+    for (GList *p = ok ? paths : NULL; p; p = p->next) {
+        sorting_clear(p->data);
+        app_sorting_changed(s->w->app, p->data);
+    }
+    g_list_free_full(paths, g_free);
+    if (ok)
+        fill_sort_list(s);
+}
+
 static void fill_sort_list(Set *s)
 {
     GList *kids = gtk_container_get_children(GTK_CONTAINER(s->sort_list));
@@ -1551,6 +1570,14 @@ static void fill_sort_list(Set *s)
         gtk_box_pack_start(GTK_BOX(row), rev, FALSE, FALSE, 0);
         gtk_box_pack_start(GTK_BOX(row), x, FALSE, FALSE, 0);
         gtk_box_pack_start(GTK_BOX(s->sort_list), row, FALSE, FALSE, 0);
+    }
+    if (paths) {                        /* all at once (one at a time: the ✕ on its row) */
+        GtkWidget *all = gtk_button_new_with_label(_("All back to normal…"));
+        gtk_widget_set_halign(all, GTK_ALIGN_START);
+        gtk_widget_set_margin_top(all, 6);
+        gtk_widget_set_tooltip_text(all, _("Every folder here sorted by name again"));
+        g_signal_connect(all, "clicked", G_CALLBACK(sortrows_reset), s);
+        gtk_box_pack_start(GTK_BOX(s->sort_list), all, FALSE, FALSE, 0);
     }
     g_list_free_full(paths, g_free);
     gtk_widget_show_all(s->sort_list);

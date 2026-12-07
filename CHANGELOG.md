@@ -6,6 +6,8 @@
   opens the trash, a right click empties it (thanks, brobr). Its icon is **a cat**: asleep while
   the trash is empty, being sick when it's full, and it changes as soon as something lands in the
   trash. **Settings → Trash**: the button, the bookmark line, and a cat or a plain bin.
+- **Settings → Folders → All back to normal…**: every folder with its own order sorted by name
+  again at once, after asking (one at a time: the ✕ on its row).
 
 ## 0.9.6 (2026-12-03)
 
