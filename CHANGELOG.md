@@ -1,6 +1,6 @@
 # Changelog
 
-## Next
+## 0.9.7 (2026-12-07)
 
 - **A trash button in the toolbar**, one click away and not only among the bookmarks: a click
   opens the trash, a right click empties it (thanks, brobr). Its icon is **a cat**: asleep while

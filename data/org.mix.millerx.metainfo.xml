@@ -66,6 +66,11 @@
   </keywords>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.9.7" date="2026-12-07">
+      <description>
+        <p>A trash button in the toolbar, with a cat for an icon: asleep while the trash is empty, being sick when it is full. Settings → Trash: the button, the bookmark line, a cat or a bin. Settings → Folders: all folders back to normal at once.</p>
+      </description>
+    </release>
     <release version="0.9.6" date="2026-12-03">
       <description>
         <p>Details works in a root window too. Sorting no longer reloads the whole preview, only its files.</p>

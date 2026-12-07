@@ -4,7 +4,11 @@ A small, native file browser with **Miller columns**: every folder from `/` down
 where you are sits in its own column, and the selected file is previewed on the right.
 Like a mind map of your disk. Written in C with GTK 3 and GIO.
 
-> **New in 0.9.6:** **Details works in a root window** too (thanks, random_guy) · sorting
+> **New in 0.9.7:** **a trash button in the toolbar** with **a cat** for an icon: asleep while
+> the trash is empty, being sick when it's full (thanks, brobr) · **Settings → Trash** · Settings →
+> Folders → **All back to normal…**
+>
+> **0.9.6:** **Details works in a root window** too (thanks, random_guy) · sorting
 > no longer reloads the whole preview, only its files · 0.9.5.3: the
 > **Details list** reaches the preview's edges, without a dark frame.
 >

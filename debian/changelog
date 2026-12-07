@@ -1,3 +1,13 @@
+millerx (0.9.7) unstable; urgency=medium
+
+  * A trash button in the toolbar with a cat for an icon (asleep: empty,
+    being sick: full); Settings -> Trash: the button, the bookmark line, a
+    cat or a bin.
+  * Settings -> Folders -> All back to normal: every folder sorted by name
+    again at once.
+
+ -- overcatbe <1771834+overcatbe@users.noreply.github.com>  Mon, 07 Dec 2026 17:30:00 +0200
+
 millerx (0.9.6) unstable; urgency=medium
 
   * Details works in a root window too (the gallery stays off as root).
