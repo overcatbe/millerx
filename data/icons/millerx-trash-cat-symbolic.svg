@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 1024 1024">
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="48 143.5 958 958">
   <!-- millerX's trash cat, asleep: the trash is empty. Drawn as lines on a 32 grid (stroke 2, square ends,
-       mitred corners) and traced into one filled shape with potrace -a 0, so GTK can colour it:
+       mitred corners), traced into one filled shape with potrace -a 0 so GTK can colour it, and
+       cut as wide as the cat, the space above and below even (so it sits in the middle):
        M3 27 L4 19 L6 13 L9 17 L13 16 L16 13 L17 19 H24 L28 22 V27 Z M6 21 L8 22 M12 21 L14 22 M28 22 L30 19 L29 15 -->
   <g fill="#bebebe" transform="translate(0.000000,1024.000000) scale(0.100000,-0.100000)"
  stroke="none">

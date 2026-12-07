@@ -2873,6 +2873,8 @@ void win_trash_button_update(Win *w)
     guint n = trash_count();
     GtkWidget *img = gtk_bin_get_child(GTK_BIN(w->trash_button));
     gtk_image_set_from_icon_name(GTK_IMAGE(img), trash_icon(n), GTK_ICON_SIZE_BUTTON);
+    /* the cats' icons are cut as wide as the cat: at 28 px it fills the button (the bin as the theme has it) */
+    gtk_image_set_pixel_size(GTK_IMAGE(img), LOOK.trash_cat ? 28 : -1);
     gtk_widget_show(img);
     char *tip = n ? g_strdup_printf(ngettext("Trash: %u item (right click: Empty trash…)",
                                              "Trash: %u items (right click: Empty trash…)", n), n)
