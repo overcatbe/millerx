@@ -1567,7 +1567,7 @@ Column *column_new(Win *w, GFile *gfile, GPtrArray *chain)
 
     if (c->trash_root) {           /* not trash:/// (GVfs): each trash folder's files/ itself */
         c->tmons = g_ptr_array_new_with_free_func(g_object_unref);
-        GPtrArray *dirs = trash_dirs();
+        GPtrArray *dirs = trash_local_dirs();   /* watched: never a network disk's (a dead server would hold us) */
         for (guint i = 0; i < dirs->len; i++) {
             char *files = g_build_filename(dirs->pdata[i], "files", NULL);
             GFile *ff = g_file_new_for_path(files);

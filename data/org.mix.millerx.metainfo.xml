@@ -66,6 +66,11 @@
   </keywords>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.9.8" date="2026-12-09">
+      <description>
+        <p>The trash of network disks (NFS, SMB, SSHFS) counts and shows too, looked at without ever holding a window. The trash button's right-click menu works. Compare: the older file is always the old one; Swap; Save as .diff.</p>
+      </description>
+    </release>
     <release version="0.9.7" date="2026-12-07">
       <description>
         <p>A trash button in the toolbar, with a cat for an icon: asleep while the trash is empty, being sick when it is full. Settings → Trash: the button, the bookmark line, a cat or a bin. Settings → Folders: all folders back to normal at once.</p>

@@ -1619,6 +1619,7 @@ void win_trash(Win *w, GList *files)
             g_error_free(err);
         }
     }
+    trash_net_look();                   /* on a network disk it went into that disk's trash: the cat looks */
     if (failed && denied && !is_root()) {
         char *names = some_names(failed, 5);
         char *msg = g_strdup_printf("%s: %s", names, first_err);
@@ -2858,7 +2859,7 @@ static gboolean on_trash_press(GtkWidget *b, GdkEventButton *ev, Win *w)
     gtk_menu_shell_append(GTK_MENU_SHELL(m), mi);
     gtk_widget_show_all(m);
     gtk_menu_attach_to_widget(GTK_MENU(m), b, NULL);
-    g_signal_connect(m, "deactivate", G_CALLBACK(gtk_widget_destroy), NULL);
+    g_signal_connect(m, "deactivate", G_CALLBACK(menu_done), NULL);    /* later: the item acts first (brobr) */
     gtk_menu_popup_at_pointer(GTK_MENU(m), (GdkEvent *) ev);
     return TRUE;
 }

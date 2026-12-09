@@ -734,11 +734,30 @@ void dialog_properties(Win *w, GFile *f)
 
 /* ---- compare two files ------------------------------------------------------------------------- */
 /* diff runs in the background: two big folders took minutes and froze the window (rizitis, #5).
- * The window shows "Comparing…" at once; Close stops diff. */
+ * The window shows "Comparing…" at once; Close stops diff. The older of the two (by date) is the
+ * "old" one, whatever their order in the column; Swap turns them round, Save as .diff… keeps the
+ * differences as a file to patch with (brobr). */
 typedef struct {
     GtkWidget *d, *area, *wait;         /* d is NULL once the window is closed */
     GCancellable *cancel;
 } Cmp;
+
+enum { CMP_SWAP = 1, CMP_SAVE = 2 };
+
+typedef struct {                        /* what the window's buttons need: lives as long as it */
+    Win *w;
+    char *a, *b, *text;
+} CmpWin;
+
+static void cmpwin_free(gpointer p)
+{
+    CmpWin *x = p;
+    win_unref(x->w);
+    g_free(x->a), g_free(x->b), g_free(x->text);
+    g_free(x);
+}
+
+static void compare_text(Win *w, const char *a, const char *b);
 
 static void cmp_free(Cmp *c)
 {
@@ -771,6 +790,12 @@ static void cmp_done(GObject *src, GAsyncResult *res, gpointer data)
     const char *out = ob ? g_bytes_get_data(ob, &olen) : NULL;
     const char *err = eb ? g_bytes_get_data(eb, &elen) : NULL;
     if (ok && olen) {                   /* the differences, as diff writes them */
+        CmpWin *x = g_object_get_data(G_OBJECT(c->d), "millerx-cmp");
+        if (x) {
+            g_free(x->text);
+            x->text = g_strndup(out, olen);
+            gtk_dialog_set_response_sensitive(GTK_DIALOG(c->d), CMP_SAVE, TRUE);
+        }
         GtkWidget *sc = gtk_scrolled_window_new(NULL, NULL);
         GtkWidget *tv = gtk_text_view_new();
         gtk_text_view_set_editable(GTK_TEXT_VIEW(tv), FALSE);
@@ -803,6 +828,36 @@ out:
     cmp_free(c);
 }
 
+static void cmp_response(GtkDialog *d, int resp, gpointer data)
+{
+    (void) data;
+    CmpWin *x = g_object_get_data(G_OBJECT(d), "millerx-cmp");
+    if (resp == CMP_SWAP && x) {        /* the other way round: a window of its own, this one goes */
+        compare_text(x->w, x->b, x->a);
+    } else if (resp == CMP_SAVE && x && x->text) {
+        GtkWidget *fc = gtk_file_chooser_dialog_new(_("Save as .diff"), GTK_WINDOW(d), GTK_FILE_CHOOSER_ACTION_SAVE,
+                                                    _("_Cancel"), GTK_RESPONSE_CANCEL, _("_Save"), GTK_RESPONSE_ACCEPT, NULL);
+        gtk_file_chooser_set_do_overwrite_confirmation(GTK_FILE_CHOOSER(fc), TRUE);
+        char *dir = g_path_get_dirname(x->b), *base = g_path_get_basename(x->b);
+        char *name = g_strconcat(base, ".diff", NULL);
+        gtk_file_chooser_set_current_folder(GTK_FILE_CHOOSER(fc), dir);
+        gtk_file_chooser_set_current_name(GTK_FILE_CHOOSER(fc), name);
+        g_free(dir), g_free(base), g_free(name);
+        if (gtk_dialog_run(GTK_DIALOG(fc)) == GTK_RESPONSE_ACCEPT) {
+            char *to = gtk_file_chooser_get_filename(GTK_FILE_CHOOSER(fc));
+            GError *e = NULL;
+            if (to && !g_file_set_contents(to, x->text, -1, &e)) {
+                win_error(x->w, _("Couldn't save"), e->message);
+                g_error_free(e);
+            }
+            g_free(to);
+        }
+        gtk_widget_destroy(fc);
+        return;                         /* the window stays */
+    }
+    gtk_widget_destroy(GTK_WIDGET(d));
+}
+
 static void compare_text(Win *w, const char *a, const char *b)
 {
     gboolean dirs = g_file_test(a, G_FILE_TEST_IS_DIR) && g_file_test(b, G_FILE_TEST_IS_DIR);
@@ -819,7 +874,12 @@ static void compare_text(Win *w, const char *a, const char *b)
     c->cancel = g_cancellable_new();
     char *ta = g_path_get_basename(a), *tb = g_path_get_basename(b);
     char *title = g_strdup_printf(_("%s and %s"), ta, tb);
-    c->d = gtk_dialog_new_with_buttons(title, GTK_WINDOW(w->window), 0, _("Close"), GTK_RESPONSE_CLOSE, NULL);
+    c->d = gtk_dialog_new_with_buttons(title, GTK_WINDOW(w->window), 0, _("Swap"), CMP_SWAP, _("Save as .diff…"),
+                                       CMP_SAVE, _("Close"), GTK_RESPONSE_CLOSE, NULL);
+    gtk_dialog_set_response_sensitive(GTK_DIALOG(c->d), CMP_SAVE, FALSE);    /* till there's something to save */
+    CmpWin *x = g_new0(CmpWin, 1);
+    x->w = win_ref(w), x->a = g_strdup(a), x->b = g_strdup(b);
+    g_object_set_data_full(G_OBJECT(c->d), "millerx-cmp", x, cmpwin_free);
     g_free(title);
     g_free(ta);
     g_free(tb);
@@ -833,7 +893,7 @@ static void compare_text(Win *w, const char *a, const char *b)
     gtk_box_pack_start(GTK_BOX(c->wait), spin, FALSE, FALSE, 0);
     gtk_box_pack_start(GTK_BOX(c->wait), gtk_label_new(_("Comparing…")), FALSE, FALSE, 0);
     gtk_box_pack_start(GTK_BOX(c->area), c->wait, TRUE, TRUE, 0);
-    g_signal_connect(c->d, "response", G_CALLBACK(gtk_widget_destroy), NULL);
+    g_signal_connect(c->d, "response", G_CALLBACK(cmp_response), NULL);
     g_signal_connect(c->d, "destroy", G_CALLBACK(cmp_closed), c);
     gtk_widget_show_all(c->d);
     g_subprocess_communicate_async(proc, NULL, c->cancel, cmp_done, c);
@@ -847,6 +907,13 @@ void compare_files(Win *w, GFile *fa, GFile *fb)
         g_free(a);
         g_free(b);
         return;
+    }
+    struct stat sa, sb;                 /* the older one is "old", whatever the column's order */
+    if (stat(a, &sa) == 0 && stat(b, &sb) == 0 &&
+        (sb.st_mtim.tv_sec < sa.st_mtim.tv_sec ||
+         (sb.st_mtim.tv_sec == sa.st_mtim.tv_sec && sb.st_mtim.tv_nsec < sa.st_mtim.tv_nsec))) {
+        char *t = a;
+        a = b, b = t;
     }
     char **argv = NULL;
     const char *setting = LOOK.compare && *LOOK.compare ? LOOK.compare : "auto";

@@ -120,10 +120,22 @@ static void add_dir(GPtrArray *a, GHashTable *seen, char *dir)
 
 /* network and system file systems are never looked into: a server that stopped answering would
  * hang the trash window, and nothing there is a trash of yours */
+static const char *const NET_FS[] = { "nfs", "nfs4", "cifs", "smb3", "smbfs", "fuse.sshfs", "sshfs", "fuse.rclone",
+                                      "9p", "afs", "ceph", "davfs", "fuse.curlftpfs", NULL };
+
+static gboolean net_fs(const struct mntent *e)
+{
+    for (int i = 0; NET_FS[i]; i++)
+        if (!strcmp(e->mnt_type, NET_FS[i]))
+            return TRUE;
+    return FALSE;
+}
+
 static gboolean fs_skipped(const struct mntent *e)
 {
-    static const char *const SKIP[] = { "nfs", "nfs4", "cifs", "smb3", "smbfs", "fuse.sshfs", "sshfs", "fuse.rclone",
-                                        "9p", "afs", "ceph", "davfs", "fuse.curlftpfs", "fuse.gvfsd-fuse", "fuse.portal",
+    if (net_fs(e))                      /* a network disk: looked at in a thread of its own (below) */
+        return TRUE;
+    static const char *const SKIP[] = { "fuse.gvfsd-fuse", "fuse.portal",
                                         "proc", "sysfs", "devtmpfs", "devpts", "cgroup", "cgroup2", "securityfs",
                                         "pstore", "bpf", "debugfs", "tracefs", "mqueue", "hugetlbfs", "configfs",
                                         "fusectl", "efivarfs", "autofs", "binfmt_misc", "squashfs", NULL };
@@ -134,8 +146,126 @@ static gboolean fs_skipped(const struct mntent *e)
            || g_str_has_prefix(e->mnt_dir, "/dev");
 }
 
-/* every trash folder of yours: home first, then each disk's */
-GPtrArray *trash_dirs(void)
+/* a disk's trash folders of yours ($top/.Trash/UID in a sticky .Trash, $top/.Trash-UID) into a */
+static void mount_trash(GPtrArray *a, GHashTable *seen, const char *top_dir)
+{
+    char uid[24], own[32];
+    g_snprintf(uid, sizeof uid, "%u", (unsigned) getuid());
+    g_snprintf(own, sizeof own, ".Trash-%u", (unsigned) getuid());
+    char *top = g_build_filename(top_dir, ".Trash", NULL);
+    struct stat st;
+    if (lstat(top, &st) == 0 && S_ISDIR(st.st_mode) && (st.st_mode & S_ISVTX)) {
+        char *u = g_build_filename(top, uid, NULL);
+        if (dir_ok(u, FALSE, TRUE))
+            add_dir(a, seen, u);
+        else
+            g_free(u);
+    }
+    g_free(top);
+    char *o = g_build_filename(top_dir, own, NULL);
+    if (dir_ok(o, FALSE, TRUE))
+        add_dir(a, seen, o);
+    else
+        g_free(o);
+}
+
+/* ---- network disks (NFS, SMB, SSHFS …): their trash looked at in a thread of its own, so a server
+ * that stopped answering never holds a window; what it found is kept (folders and items) and used
+ * as it is. GLib's g_file_trash puts what's deleted there into that disk's .Trash-UID: without
+ * this, the cat slept through it and the trash window never showed it (brobr). Looked at: when the
+ * trash is watched again (start, a window back in front), after millerX moved something to the
+ * trash, and every 30 seconds while a network disk is mounted. One look at a time. ---- */
+static GMutex NET_LOCK;
+static GPtrArray *NET_DIRS, *NET_ITEMS;    /* char*: the folders, their files/NAME */
+static gint NET_BUSY;
+static gboolean net_found(gpointer d);
+
+static gboolean any_net_disk(void)       /* only /proc/self/mounts: no server asked */
+{
+    FILE *m = setmntent("/proc/self/mounts", "r");
+    struct mntent e;
+    char buf[4096];
+    gboolean any = FALSE;
+    while (m && !any && getmntent_r(m, &e, buf, sizeof buf))
+        any = net_fs(&e);
+    if (m)
+        endmntent(m);
+    return any;
+}
+
+static gpointer net_look(gpointer d)
+{
+    (void) d;
+    GPtrArray *dirs = g_ptr_array_new_with_free_func(g_free), *items = g_ptr_array_new_with_free_func(g_free);
+    GHashTable *seen = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, NULL);
+    FILE *m = setmntent("/proc/self/mounts", "r");
+    struct mntent e;
+    char buf[4096];
+    while (m && getmntent_r(m, &e, buf, sizeof buf))
+        if (net_fs(&e))
+            mount_trash(dirs, seen, e.mnt_dir);    /* a dead server: only this thread waits */
+    if (m)
+        endmntent(m);
+    g_hash_table_destroy(seen);
+    for (guint i = 0; i < dirs->len; i++) {
+        char *files = g_build_filename(dirs->pdata[i], "files", NULL);
+        GDir *dd = g_dir_open(files, 0, NULL);
+        const char *n;
+        while (dd && (n = g_dir_read_name(dd)))
+            g_ptr_array_add(items, g_build_filename(files, n, NULL));
+        if (dd)
+            g_dir_close(dd);
+        g_free(files);
+    }
+    g_mutex_lock(&NET_LOCK);
+    GPtrArray *od = NET_DIRS, *oi = NET_ITEMS;
+    NET_DIRS = dirs, NET_ITEMS = items;
+    g_mutex_unlock(&NET_LOCK);
+    if (od)
+        g_ptr_array_unref(od);
+    if (oi)
+        g_ptr_array_unref(oi);
+    g_atomic_int_set(&NET_BUSY, 0);
+    g_idle_add(net_found, NULL);        /* the windows' trash buttons, in the main thread */
+    return NULL;
+}
+
+void trash_net_look(void)
+{
+    if (!any_net_disk()) {              /* none (any more): nothing kept */
+        g_mutex_lock(&NET_LOCK);
+        gboolean had = (NET_DIRS && NET_DIRS->len) || (NET_ITEMS && NET_ITEMS->len);
+        g_clear_pointer(&NET_DIRS, g_ptr_array_unref);
+        g_clear_pointer(&NET_ITEMS, g_ptr_array_unref);
+        g_mutex_unlock(&NET_LOCK);
+        if (had)
+            g_idle_add(net_found, NULL);
+        return;
+    }
+    if (!g_atomic_int_compare_and_exchange(&NET_BUSY, 0, 1))
+        return;                         /* one look at a time (a hung one stays the only one) */
+    GThread *t = g_thread_try_new("millerx-net-trash", net_look, NULL, NULL);
+    if (t)
+        g_thread_unref(t);
+    else
+        g_atomic_int_set(&NET_BUSY, 0);
+}
+
+/* the network disks' as found last: copies, no server asked */
+static void net_add(GPtrArray *to, gboolean items)
+{
+    g_mutex_lock(&NET_LOCK);
+    GPtrArray *from = items ? NET_ITEMS : NET_DIRS;
+    for (guint i = 0; from && i < from->len; i++)
+        if (items)
+            g_ptr_array_add(to, g_file_new_for_path(from->pdata[i]));
+        else
+            g_ptr_array_add(to, g_strdup(from->pdata[i]));
+    g_mutex_unlock(&NET_LOCK);
+}
+
+/* your trash folders on this computer's own disks (home first): read now */
+static GPtrArray *local_dirs(void)
 {
     GPtrArray *a = g_ptr_array_new_with_free_func(g_free);
     GHashTable *seen = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, NULL);
@@ -144,33 +274,28 @@ GPtrArray *trash_dirs(void)
         add_dir(a, seen, home);
     else
         g_free(home);
-    char uid[24], own[32];
-    g_snprintf(uid, sizeof uid, "%u", (unsigned) getuid());
-    g_snprintf(own, sizeof own, ".Trash-%u", (unsigned) getuid());
     FILE *m = setmntent("/proc/self/mounts", "r");
-    struct mntent *e;
-    while (m && (e = getmntent(m))) {
-        if (fs_skipped(e))
-            continue;
-        char *top = g_build_filename(e->mnt_dir, ".Trash", NULL);
-        struct stat st;
-        if (lstat(top, &st) == 0 && S_ISDIR(st.st_mode) && (st.st_mode & S_ISVTX)) {
-            char *u = g_build_filename(top, uid, NULL);
-            if (dir_ok(u, FALSE, TRUE))
-                add_dir(a, seen, u);
-            else
-                g_free(u);
-        }
-        g_free(top);
-        char *o = g_build_filename(e->mnt_dir, own, NULL);
-        if (dir_ok(o, FALSE, TRUE))
-            add_dir(a, seen, o);
-        else
-            g_free(o);
-    }
+    struct mntent e;
+    char buf[4096];
+    while (m && getmntent_r(m, &e, buf, sizeof buf))
+        if (!fs_skipped(&e))
+            mount_trash(a, seen, e.mnt_dir);
     if (m)
         endmntent(m);
     g_hash_table_destroy(seen);
+    return a;
+}
+
+GPtrArray *trash_local_dirs(void)
+{
+    return local_dirs();
+}
+
+/* every trash folder of yours: home first, then each disk's, the network disks' as found last */
+GPtrArray *trash_dirs(void)
+{
+    GPtrArray *a = local_dirs();
+    net_add(a, FALSE);
     return a;
 }
 
@@ -178,7 +303,7 @@ GPtrArray *trash_dirs(void)
 GPtrArray *trash_items(void)
 {
     GPtrArray *items = g_ptr_array_new_with_free_func(g_object_unref);
-    GPtrArray *dirs = trash_dirs();
+    GPtrArray *dirs = local_dirs();
     for (guint i = 0; i < dirs->len; i++) {
         char *files = g_build_filename(dirs->pdata[i], "files", NULL);
         GDir *d = g_dir_open(files, 0, NULL);
@@ -193,6 +318,7 @@ GPtrArray *trash_items(void)
         g_free(files);
     }
     g_ptr_array_unref(dirs);
+    net_add(items, TRUE);               /* the network disks': as found last */
     return items;
 }
 
@@ -231,6 +357,21 @@ static gboolean watch_idle(gpointer d)
     return G_SOURCE_REMOVE;
 }
 
+static gboolean net_found(gpointer d)
+{
+    (void) d;
+    if (WATCH_APP && !WATCH_IDLE)
+        WATCH_IDLE = g_timeout_add(50, watch_idle, NULL);
+    return G_SOURCE_REMOVE;
+}
+
+static gboolean net_tick(gpointer d)
+{
+    (void) d;
+    trash_net_look();
+    return G_SOURCE_CONTINUE;
+}
+
 static void watch_changed(GFileMonitor *m, GFile *f, GFile *o, GFileMonitorEvent ev, gpointer d)
 {
     (void) m; (void) f; (void) o; (void) ev; (void) d;
@@ -244,7 +385,11 @@ void trash_watch(GtkApplication *app)
     if (WATCH)
         g_ptr_array_unref(WATCH);       /* again: a disk with its own trash may have come or gone */
     WATCH = g_ptr_array_new_with_free_func(g_object_unref);
-    GPtrArray *dirs = trash_dirs();
+    static guint tick;
+    if (!tick)
+        tick = g_timeout_add_seconds(30, net_tick, NULL);
+    trash_net_look();
+    GPtrArray *dirs = local_dirs();     /* watched: this computer's disks only (a dead server never holds us) */
     for (guint i = 0; i < dirs->len; i++) {
         char *p = g_build_filename(dirs->pdata[i], "files", NULL);
         GFile *f = g_file_new_for_path(p);

@@ -505,10 +505,12 @@ gboolean trash_top(GFile *f);
 GFile *trash_root_file(void);                 /* trash:///, the trash column's name */
 gboolean trash_is_root(GFile *f);
 GPtrArray *trash_dirs(void);                  /* your trash folders (home, each disk's): paths */
+GPtrArray *trash_local_dirs(void);            /* only this computer's disks' (to watch: a dead server never holds us) */
 GPtrArray *trash_items(void);                 /* GFiles right in them (files/NAME) */
 guint trash_count(void);
 const char *trash_icon(guint n);              /* the trash's icon with n items: the cat or the bin (LOOK) */
 void trash_watch(GtkApplication *app);        /* the trash folders watched: every window's trash button follows */
+void trash_net_look(void);                    /* the network disks' trash, looked at in a thread of its own */
 void win_trash_button_update(Win *w);         /* window.c: shown or not, its icon and tooltip */
 gboolean trash_item_info(GFile *f, char **orig, char **when);   /* from its .trashinfo */
 GFileInfo *trash_query(GFile *f);             /* ATTRS + the name it had + deletion date */

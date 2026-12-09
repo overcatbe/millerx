@@ -4,7 +4,11 @@ A small, native file browser with **Miller columns**: every folder from `/` down
 where you are sits in its own column, and the selected file is previewed on the right.
 Like a mind map of your disk. Written in C with GTK 3 and GIO.
 
-> **New in 0.9.7:** **a trash button in the toolbar** with **a cat** for an icon: asleep while
+> **New in 0.9.8:** **the trash of network disks** (NFS, SMB, SSHFS) counts and shows, never
+> holding a window · the trash button's right click works · **Compare**: the older file is the old
+> one, **Swap**, **Save as .diff…** (thanks, brobr)
+>
+> **0.9.7:** **a trash button in the toolbar** with **a cat** for an icon: asleep while
 > the trash is empty, being sick when it's full (thanks, brobr) · **Settings → Trash** · Settings →
 > Folders → **All back to normal…**
 >
@@ -15,10 +19,6 @@ Like a mind map of your disk. Written in C with GTK 3 and GIO.
 > **0.9.5.2:** **Gallery or Details for all folders**: a bar on top of a folder's preview,
 > one click and it's remembered, and the same in **Settings → Look → Folders show** (thanks,
 > random_guy).
->
-> **0.9.5:** a **Details view**: a folder's files as a list with size, type, modified,
-> permissions and owner; a click on a header sorts the folder · a **double-click on the preview** opens the file with its
-> default program (thanks, random_guy and FTIO).
 >
 > Older releases, and all the details: [CHANGELOG](CHANGELOG.md).
 

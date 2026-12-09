@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: millerx\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 18:00+0200\n"
+"POT-Creation-Date: 2026-12-09 15:10+0200\n"
 "PO-Revision-Date: 2026-11-23 08:30+0200\n"
 "Last-Translator: overcatbe\n"
 "Language-Team: Viennese (Wienerisch)\n"
@@ -104,15 +104,15 @@ msgid "Link here"
 msgstr "Do her verknüpfn"
 
 #: src/column.c:1223 src/dialogs.c:28 src/dialogs.c:90 src/dialogs.c:469
-#: src/dialogs.c:1333 src/git.c:190 src/net.c:509 src/net.c:931 src/netset.c:45
+#: src/dialogs.c:1408 src/git.c:190 src/net.c:509 src/net.c:931 src/netset.c:45
 #: src/netset.c:215 src/netset.c:651 src/netstore.c:222 src/udisks.c:561
 #: src/window.c:306 src/window.c:317 src/window.c:960 src/window.c:1003
-#: src/window.c:1052 src/window.c:1140 src/window.c:1816 src/window.c:1922
-#: src/window.c:2941
+#: src/window.c:1052 src/window.c:1140 src/window.c:1817 src/window.c:1923
+#: src/window.c:3009
 msgid "Cancel"
 msgstr "Loss guat sein"
 
-#: src/column.c:1348 src/sorting.c:154
+#: src/column.c:1348 src/sorting.c:145
 msgid "name"
 msgstr "Nam"
 
@@ -134,18 +134,9 @@ msgstr "des Ölteste"
 msgid "Sort:"
 msgstr "Sortier:"
 
-#: src/column.c:1412
-#, c-format
-msgid "sorted by %s"
-msgstr "sortiert nach %s"
-
-#: src/column.c:1416
-msgid "details"
-msgstr "ois gnau"
-
-#: src/column.c:1531 src/dialogs.c:1539
-msgid "Back to normal: by name, as a gallery"
-msgstr "Wieda normal: nach Nam, ois Galerie"
+#: src/column.c:1523 src/dialogs.c:1626 src/preview.c:914 src/window.c:2309
+msgid "Sort by name again"
+msgstr "Wieda noch'm Nam sortiern"
 
 #: src/dialogs.c:20
 #, c-format
@@ -206,18 +197,18 @@ msgstr "Des Passwort is foisch. No amoi:"
 msgid "Enter its password:"
 msgstr "Gib des Passwort ei:"
 
-#: src/dialogs.c:91 src/window.c:1817
+#: src/dialogs.c:91 src/window.c:1818
 msgid "Extract"
 msgstr "Auspackn"
 
-#: src/dialogs.c:145 src/dialogs.c:1091
+#: src/dialogs.c:145 src/dialogs.c:1158
 #, c-format
 msgid "%llu file"
 msgid_plural "%llu files"
 msgstr[0] "%llu Ding"
 msgstr[1] "%llu Dinga"
 
-#: src/dialogs.c:147 src/dialogs.c:1092
+#: src/dialogs.c:147 src/dialogs.c:1159
 #, c-format
 msgid "%llu folder"
 msgid_plural "%llu folders"
@@ -228,8 +219,8 @@ msgstr[1] "%llu Ordna"
 msgid "   (not yours, read only)"
 msgstr "   (ghert ned dir, nur schaun, ned greifn)"
 
-#: src/dialogs.c:297 src/dialogs.c:319 src/dialogs.c:522 src/dialogs.c:974
-#: src/dialogs.c:1007
+#: src/dialogs.c:297 src/dialogs.c:319 src/dialogs.c:522 src/dialogs.c:1041
+#: src/dialogs.c:1074
 msgid "Couldn't change permissions"
 msgstr "De Rechte lossn si ned ändern"
 
@@ -249,11 +240,11 @@ msgstr "Ändern"
 
 #. folders as the folder is; files the same without x (a folder needs x to be entered, a file
 #. * usually shouldn't have it) and without setuid, setgid, sticky
-#: src/dialogs.c:478 src/preview.c:1942
+#: src/dialogs.c:478 src/preview.c:2053
 msgid "Files"
 msgstr "Dinga"
 
-#: src/dialogs.c:479 src/dialogs.c:1721
+#: src/dialogs.c:479 src/dialogs.c:1825
 msgid "Folders"
 msgstr "Ordna"
 
@@ -286,17 +277,17 @@ msgstr "Do gibt's nix zum Sogn"
 msgid "Properties: %s"
 msgstr "Wos is des: %s"
 
-#: src/dialogs.c:577 src/dialogs.c:822 src/dialogs.c:1067 src/dialogs.c:1700
+#: src/dialogs.c:577 src/dialogs.c:878 src/dialogs.c:1134 src/dialogs.c:1804
 #: src/window.c:292
 msgid "Close"
 msgstr "Zuamochn"
 
-#: src/dialogs.c:606 src/dialogs.c:1529 src/preview.c:1488 src/preview.c:2075
-#: src/window.c:2279
+#: src/dialogs.c:606 src/dialogs.c:1620 src/preview.c:1598 src/preview.c:2186
+#: src/window.c:2290
 msgid "Type"
 msgstr "Sortn"
 
-#: src/dialogs.c:611 src/dialogs.c:1099
+#: src/dialogs.c:611 src/dialogs.c:1166
 msgid "Location"
 msgstr "Wo"
 
@@ -305,12 +296,12 @@ msgid "Link to"
 msgstr "Zeigt auf"
 
 #. the folders' contents counted in the background, the files' added
-#: src/dialogs.c:621 src/dialogs.c:646 src/dialogs.c:1103 src/dialogs.c:1115
-#: src/dialogs.c:1877 src/preview.c:1487 src/preview.c:1941 src/preview.c:2078
+#: src/dialogs.c:621 src/dialogs.c:646 src/dialogs.c:1170 src/dialogs.c:1182
+#: src/dialogs.c:1991 src/preview.c:1597 src/preview.c:2052 src/preview.c:2189
 msgid "Size"
 msgstr "Größn"
 
-#: src/dialogs.c:621 src/dialogs.c:1103
+#: src/dialogs.c:621 src/dialogs.c:1170
 msgid "counting …"
 msgstr "i zöhl no …"
 
@@ -318,7 +309,7 @@ msgstr "i zöhl no …"
 msgid "Free space"
 msgstr "Wos no frei is"
 
-#: src/dialogs.c:649 src/preview.c:1489 src/preview.c:2085
+#: src/dialogs.c:649 src/preview.c:1599 src/preview.c:2196
 msgid "Modified"
 msgstr "Zletzt grührt"
 
@@ -330,32 +321,32 @@ msgstr "Zletzt aungschaut"
 msgid "Created"
 msgstr "Gmocht"
 
-#: src/dialogs.c:665 src/dialogs.c:682 src/dialogs.c:1119 src/dialogs.c:1127
-#: src/preview.c:1491 src/preview.c:2114
+#: src/dialogs.c:665 src/dialogs.c:682 src/dialogs.c:1186 src/dialogs.c:1194
+#: src/preview.c:1601 src/preview.c:2225
 msgid "Owner"
 msgstr "Wem ghörts"
 
-#: src/dialogs.c:681 src/dialogs.c:1126
+#: src/dialogs.c:681 src/dialogs.c:1193
 msgid "Read"
 msgstr "Lesn"
 
-#: src/dialogs.c:681 src/dialogs.c:1126
+#: src/dialogs.c:681 src/dialogs.c:1193
 msgid "Write"
 msgstr "Schreibn"
 
-#: src/dialogs.c:681 src/dialogs.c:1125
+#: src/dialogs.c:681 src/dialogs.c:1192
 msgid "Enter"
 msgstr "Eine"
 
-#: src/dialogs.c:681 src/dialogs.c:1125
+#: src/dialogs.c:681 src/dialogs.c:1192
 msgid "Exec"
 msgstr "Ausführn"
 
-#: src/dialogs.c:682 src/dialogs.c:1127
+#: src/dialogs.c:682 src/dialogs.c:1194
 msgid "Group"
 msgstr "Partie"
 
-#: src/dialogs.c:682 src/dialogs.c:1127
+#: src/dialogs.c:682 src/dialogs.c:1194
 msgid "Others"
 msgstr "De andern"
 
@@ -375,169 +366,193 @@ msgstr "Ois drin…"
 msgid "Set the permissions of all files and folders in this folder"
 msgstr "Wer derf bei olle Dinga und Ordna in dem Ordna"
 
-#: src/dialogs.c:726 src/dialogs.c:1171 src/preview.c:1490 src/preview.c:2105
+#: src/dialogs.c:726 src/dialogs.c:1238 src/preview.c:1600 src/preview.c:2216
 msgid "Permissions"
 msgstr "Wer derf"
 
-#: src/dialogs.c:786
+#: src/dialogs.c:811
 msgid "The two are the same."
 msgstr "De zwa san gleich."
 
-#: src/dialogs.c:787
+#: src/dialogs.c:812
 msgid "diff found nothing to show."
 msgstr "diff hot nix zum Herzagn gfundn."
 
-#: src/dialogs.c:814 src/dialogs.c:846 src/dialogs.c:857 src/dialogs.c:886
+#: src/dialogs.c:838
+msgid "Save as .diff"
+msgstr ""
+
+#: src/dialogs.c:839
+msgid "_Cancel"
+msgstr ""
+
+#: src/dialogs.c:839
+msgid "_Save"
+msgstr ""
+
+#: src/dialogs.c:850
+msgid "Couldn't save"
+msgstr ""
+
+#: src/dialogs.c:869 src/dialogs.c:906 src/dialogs.c:924 src/dialogs.c:953
 msgid "Couldn't compare"
 msgstr "Vergleichn is ned gangen"
 
-#: src/dialogs.c:821
+#: src/dialogs.c:876
 #, c-format
 msgid "%s and %s"
 msgstr "%s und %s"
 
-#: src/dialogs.c:834
+#: src/dialogs.c:877
+msgid "Swap"
+msgstr ""
+
+#: src/dialogs.c:877
+msgid "Save as .diff…"
+msgstr ""
+
+#: src/dialogs.c:894
 msgid "Comparing…"
 msgstr "Vergleich grod …"
 
-#: src/dialogs.c:846
+#: src/dialogs.c:906
 msgid "Only files on this computer can be compared."
 msgstr "Nur Dateien auf dem Kastl do kann ma vergleichn."
 
-#: src/dialogs.c:972 src/dialogs.c:1005
+#: src/dialogs.c:1039 src/dialogs.c:1072
 #, c-format
 msgid "%d item wasn't changed: %s"
 msgid_plural "%d items weren't changed: %s"
 msgstr[0] "%d Trumm is ned gändert wordn: %s"
 msgstr[1] "%d Trümmer san ned gändert wordn: %s"
 
-#: src/dialogs.c:1066
+#: src/dialogs.c:1133
 #, c-format
 msgid "Properties: %u item"
 msgid_plural "Properties: %u items"
 msgstr[0] "Wos is des: %u Trumm"
 msgstr[1] "Wos is des: %u Trümmer"
 
-#: src/dialogs.c:1081 src/places.c:237 src/window.c:1929
+#: src/dialogs.c:1148 src/places.c:239 src/window.c:1930
 #, c-format
 msgid "%u item"
 msgid_plural "%u items"
 msgstr[0] "%u Trumm"
 msgstr[1] "%u Trümmer"
 
-#: src/dialogs.c:1094 src/netset.c:236
+#: src/dialogs.c:1161 src/netset.c:236
 msgid "Kind"
 msgstr "Wos fia ans"
 
-#: src/dialogs.c:1099
+#: src/dialogs.c:1166
 msgid "several folders"
 msgstr "a poar Ordner"
 
-#: src/dialogs.c:1119 src/dialogs.c:1150
+#: src/dialogs.c:1186 src/dialogs.c:1217
 msgid "mixed"
 msgstr "gmischt"
 
-#: src/dialogs.c:1125
+#: src/dialogs.c:1192
 msgid "Exec / Enter"
 msgstr "Ausführn / Eine"
 
-#: src/dialogs.c:1152
+#: src/dialogs.c:1219
 msgid ""
 "Type the number as for chmod (644, 755, 4755) and press Enter: all of them "
 "get it."
 msgstr ""
 "Schreib de Zoi wia bei chmod (644, 755, 4755) und druck Enter: olle kriagn's."
 
-#: src/dialogs.c:1165
+#: src/dialogs.c:1232
 msgid "A dash: some have it, some don't. A click sets it for all of them."
 msgstr "A Strichl: manche hams, manche ned. A Klick und olle hams (oder kana)."
 
-#: src/dialogs.c:1166
+#: src/dialogs.c:1233
 msgid "Not all of them are yours: read only."
 msgstr "Ned olle san deine: nur schaun."
 
-#: src/dialogs.c:1287
+#: src/dialogs.c:1362
 msgid "Couldn't save the settings"
 msgstr "De Einstellungen hob i ned speichern kenna"
 
-#: src/dialogs.c:1332
+#: src/dialogs.c:1407
 msgid "Add a language file"
 msgstr "A Sprochdatei dazuagebn"
 
-#: src/dialogs.c:1333 src/git.c:475
+#: src/dialogs.c:1408 src/git.c:475
 msgid "Add"
 msgstr "Dazuagebn"
 
-#: src/dialogs.c:1335
+#: src/dialogs.c:1410
 msgid "Language files (.po, .mo)"
 msgstr "Sprochdateien (.po, .mo)"
 
-#: src/dialogs.c:1353
+#: src/dialogs.c:1428
 #, c-format
 msgid "Couldn't add “%s”"
 msgstr "„%s“ hama ned dazuagebn kennan"
 
-#: src/dialogs.c:1408
+#: src/dialogs.c:1483
 msgid "video frames, music covers, AVIF and HEIC pictures"
 msgstr "Büdln aus Videos, Musik-Cover, AVIF- und HEIC-Büdln"
 
-#: src/dialogs.c:1409
+#: src/dialogs.c:1484
 msgid "videos and music show their icon, AVIF/HEIC too"
 msgstr "Videos und Musik zeigen nur ihr Zeichn, AVIF/HEIC a"
 
-#: src/dialogs.c:1409
+#: src/dialogs.c:1484
 msgid "ffmpeg (Slackware: l/ffmpeg)"
 msgstr "ffmpeg (Slackware: l/ffmpeg)"
 
-#: src/dialogs.c:1410
+#: src/dialogs.c:1485
 msgid "the first page of PDFs"
 msgstr "de erste Seitn vo de PDFs"
 
-#: src/dialogs.c:1411
+#: src/dialogs.c:1486
 msgid "PDFs show their icon"
 msgstr "PDFs zeigen nur ihr Zeichn"
 
-#: src/dialogs.c:1411
+#: src/dialogs.c:1486
 msgid "poppler (Debian/Ubuntu: poppler-utils)"
 msgstr "poppler (Debian/Ubuntu: poppler-utils)"
 
-#: src/dialogs.c:1412
+#: src/dialogs.c:1487
 msgid "“Open as root”"
 msgstr "„Ois Kaiser aufmochn“"
 
-#: src/dialogs.c:1413
+#: src/dialogs.c:1488
 msgid "no root window"
 msgstr "ka Kaiser-Fensta"
 
-#: src/dialogs.c:1413
+#: src/dialogs.c:1488
 msgid "polkit, plus an authentication agent"
 msgstr "polkit, und wer, der noch'm Passwort frogt"
 
-#: src/dialogs.c:1414
+#: src/dialogs.c:1489
 msgid "the pictures saved in Blender (.blend) files"
 msgstr "de Büdln, de in Blender-Dinga (.blend) drinnen san"
 
-#: src/dialogs.c:1415
+#: src/dialogs.c:1490
 msgid ".blend files show their icon"
 msgstr ".blend-Dinga zeigen nur ihr Zeichn"
 
-#: src/dialogs.c:1415
+#: src/dialogs.c:1490
 msgid "Blender (it comes with it; also found in /opt/blender*)"
 msgstr "Blender (is eh dabei; i schau a in /opt/blender* noch)"
 
-#: src/dialogs.c:1416
+#: src/dialogs.c:1491
 msgid "Git actions in the right-click menu (inside a repository)"
 msgstr "Git-Sachn im Rechtsklick-Menü (in an Repository)"
 
-#: src/dialogs.c:1417
+#: src/dialogs.c:1492
 msgid "no Git actions"
 msgstr "ka Git-Sachn"
 
-#: src/dialogs.c:1417
+#: src/dialogs.c:1492
 msgid "git"
 msgstr "git"
 
-#: src/dialogs.c:1438
+#: src/dialogs.c:1513
 #, c-format
 msgid ""
 "✗ not installed: %s.\n"
@@ -548,25 +563,25 @@ msgstr ""
 "<small>Hau %s drauf\n"
 "für %s.</small>"
 
-#: src/dialogs.c:1456
+#: src/dialogs.c:1531
 #, c-format
 msgid "%s in %u thumbnail (%u deleted)"
 msgid_plural "%s in %u thumbnails (%u deleted)"
 msgstr[0] "%s in %u Büdl (%u weg)"
 msgstr[1] "%s in %u Büdln (%u weg)"
 
-#: src/dialogs.c:1458
+#: src/dialogs.c:1533
 #, c-format
 msgid "%s in %u thumbnail"
 msgid_plural "%s in %u thumbnails"
 msgstr[0] "%s in %u Büdl"
 msgstr[1] "%s in %u Büdln"
 
-#: src/dialogs.c:1468
+#: src/dialogs.c:1543
 msgid "Clear the thumbnail cache?"
 msgstr "De kloanen Büdln olle wegschmeißn?"
 
-#: src/dialogs.c:1469
+#: src/dialogs.c:1544
 msgid ""
 "All thumbnails in ~/.cache/thumbnails are deleted. Thunar and file dialogs "
 "use them too; everything is made again when it's needed."
@@ -574,52 +589,68 @@ msgstr ""
 "Olle Büdln in ~/.cache/thumbnails kumman weg. Da Thunar und de Dateidialoge "
 "brauchn des Zeugs a; des wird wieda neich gmocht, wenn ma's braucht."
 
-#: src/dialogs.c:1470
+#: src/dialogs.c:1545
 msgid "Clear"
 msgstr "Weg damit"
 
-#: src/dialogs.c:1472
+#: src/dialogs.c:1547
 msgid "clearing…"
 msgstr "am Putzn"
 
-#: src/dialogs.c:1510
-msgid "None. Right-click a folder → Show … to give it its own order or view."
-msgstr "Kana. Rechtsklick auf an Ordna → Oschaun … gibt eam a eigene Reihenfolge oder Ansicht."
+#: src/dialogs.c:1580
+#, c-format
+msgid "%u folder with its own order is sorted by name again."
+msgid_plural "%u folders with their own order are sorted by name again."
+msgstr[0] ""
+msgstr[1] ""
 
-#: src/dialogs.c:1526 src/netset.c:231 src/preview.c:1472 src/window.c:2278
+#: src/dialogs.c:1582
+msgid "All folders back to normal?"
+msgstr ""
+
+#: src/dialogs.c:1582
+msgid "All back to normal"
+msgstr ""
+
+#: src/dialogs.c:1601
+msgid "None. Right-click a folder → Sort … to give it its own order."
+msgstr ""
+
+#: src/dialogs.c:1617 src/netset.c:231 src/preview.c:1582 src/window.c:2289
 msgid "Name"
 msgstr "Nam"
 
-#: src/dialogs.c:1527
+#: src/dialogs.c:1618
 msgid "Date (newest first)"
 msgstr "Datum (Neichste z'erst)"
 
-#: src/dialogs.c:1528 src/window.c:2278
+#: src/dialogs.c:1619 src/window.c:2289
 msgid "Size (largest first)"
 msgstr "Größn (de Fettn z'erst)"
 
-#: src/dialogs.c:1531 src/window.c:2291
+#: src/dialogs.c:1622 src/window.c:2302
 msgid "Reversed"
 msgstr "Umkehrt"
 
-#: src/dialogs.c:1534 src/dialogs.c:1854 src/window.c:2298
-msgid "Gallery"
-msgstr "Galerie"
+#. all at once (one at a time: the ✕ on its row)
+#: src/dialogs.c:1642
+msgid "All back to normal…"
+msgstr ""
 
-#: src/dialogs.c:1535 src/window.c:2298
-msgid "Details"
-msgstr "Ois gnau"
+#: src/dialogs.c:1645
+msgid "Every folder here sorted by name again"
+msgstr ""
 
-#: src/dialogs.c:1593
+#: src/dialogs.c:1697
 msgid ""
 "None. When millerX asks before running something, “Trusted” adds it here."
 msgstr "Nix. Wann millerX vorm Rennenlossn frogt, gibt „Vertraut“ des do eine."
 
-#: src/dialogs.c:1607
+#: src/dialogs.c:1711
 msgid "Not trusted any more: it asks again"
 msgstr "Nimma vertraut: Es frogt wieder"
 
-#: src/dialogs.c:1669
+#: src/dialogs.c:1773
 #, c-format
 msgid ""
 "%s goes into ~/.config/gtk-3.0/gtk.css, in a block marked as millerX's; the "
@@ -630,7 +661,7 @@ msgstr ""
 "da Rest vo dem Ding bleibt, wia er is. GTK-3-Programme nehman des, wann's es "
 "nächste Moi aufwochn. Du kaunst es do wieda rausnehman."
 
-#: src/dialogs.c:1673
+#: src/dialogs.c:1777
 msgid ""
 "millerX's block is taken out of ~/.config/gtk-3.0/gtk.css; the rest of that "
 "file stays. GTK 3 programs use the theme's colour again the next time they "
@@ -639,117 +670,123 @@ msgstr ""
 "Da millerX-Block kummt aus ~/.config/gtk-3.0/gtk.css raus; da Rest bleibt. "
 "GTK-3-Programme nehman beim nächstn Start wieda de Farb vom Theme."
 
-#: src/dialogs.c:1676
+#: src/dialogs.c:1780
 msgid "Use this highlight in all GTK programs?"
 msgstr "De Farb in olle GTK-Programme einehaun?"
 
-#: src/dialogs.c:1676
+#: src/dialogs.c:1780
 msgid "Remove it from all GTK programs?"
 msgstr "Aus ollen GTK-Programmen wieda raus?"
 
-#: src/dialogs.c:1677
+#: src/dialogs.c:1781
 msgid "Use it"
 msgstr "Passt"
 
-#: src/dialogs.c:1677
+#: src/dialogs.c:1781
 msgid "Remove"
 msgstr "Raus damit"
 
-#: src/dialogs.c:1680
+#: src/dialogs.c:1784
 msgid "Couldn't write ~/.config/gtk-3.0/gtk.css"
 msgstr "~/.config/gtk-3.0/gtk.css lasst si ned schreibn"
 
-#: src/dialogs.c:1700
+#: src/dialogs.c:1804
 msgid "millerX settings"
 msgstr "millerX-Einstellungen"
 
-#: src/dialogs.c:1711
+#: src/dialogs.c:1815
 msgid "Look"
 msgstr "Wia's ausschaut"
 
 #. TRANSLATORS: a tab of the settings: how millerX behaves (clicks and drags, updates)
-#: src/dialogs.c:1719
+#: src/dialogs.c:1823
 msgid "Unleash"
 msgstr "Loslossn"
 
-#: src/dialogs.c:1720 src/dialogs.c:1856
+#: src/dialogs.c:1824 src/dialogs.c:1970
 msgid "Thumbnails"
 msgstr "Kloane Büdln"
 
-#: src/dialogs.c:1722
+#: src/dialogs.c:1826
 msgid "Programs"
 msgstr "Programm"
 
-#: src/dialogs.c:1723
+#: src/dialogs.c:1827
 msgid "Tools"
 msgstr "Werkzeig"
 
 #. TRANSLATORS: a tab of the settings: servers (sftp, smb, rsh) and their passwords
-#: src/dialogs.c:1725
+#: src/dialogs.c:1829
 msgid "Network"
 msgstr "Netz"
 
-#: src/dialogs.c:1739
+#. TRANSLATORS: a tab of the settings: where the trash shows and how it looks
+#. read by millerX itself: no GVfs needed
+#: src/dialogs.c:1832 src/dialogs.c:2126 src/places.c:238 src/window.c:410
+msgid "Trash"
+msgstr "Mistkübel"
+
+#: src/dialogs.c:1845
 msgid "Column dividers"
 msgstr "De Strichal zwischn de Spoitn"
 
-#: src/dialogs.c:1740
+#: src/dialogs.c:1846
 msgid "Follow the theme (20 % lighter / darker)"
 msgstr "Wia's Theme (20 % heller / dunkler)"
 
-#: src/dialogs.c:1741 src/dialogs.c:1769
+#: src/dialogs.c:1847 src/dialogs.c:1875
 msgid "Own colour"
 msgstr "Mei eigene Farb"
 
-#: src/dialogs.c:1758
+#: src/dialogs.c:1864
 msgid "Colour"
 msgstr "Farb"
 
-#: src/dialogs.c:1761
+#: src/dialogs.c:1867
 msgid "Width (px)"
 msgstr "Dicke (px)"
 
-#: src/dialogs.c:1763
+#: src/dialogs.c:1869
 msgid "Solid"
 msgstr "Durchgehend"
 
-#: src/dialogs.c:1764
+#: src/dialogs.c:1870
 msgid "Fading at the ends"
 msgstr "Zu de Endn hin blasser"
 
-#: src/dialogs.c:1766
+#: src/dialogs.c:1872
 msgid "Style"
 msgstr "Wia"
 
-#: src/dialogs.c:1767
+#: src/dialogs.c:1873
 msgid "Highlight colour"
 msgstr "Markierfarb"
 
-#: src/dialogs.c:1768
+#: src/dialogs.c:1874
 msgid "Follow the theme"
 msgstr "Wia's Theme"
 
-#: src/dialogs.c:1785 src/window.c:2857
+#: src/dialogs.c:1891 src/window.c:2919
 msgid "millerX"
 msgstr "millerX"
 
-#: src/dialogs.c:1786
+#: src/dialogs.c:1892
 msgid "Use for all GTK programs…"
 msgstr "Für olle GTK-Programme…"
 
-#: src/dialogs.c:1787
+#: src/dialogs.c:1893
 msgid "Remove from all"
 msgstr "Aus ollen raus"
 
-#: src/dialogs.c:1793 src/dialogs.c:1808
+#: src/dialogs.c:1899 src/dialogs.c:1914
 msgid "System"
 msgstr "System"
 
-#: src/dialogs.c:1795
+#: src/dialogs.c:1901
 msgid "Browsing"
 msgstr "Umadumschaun"
 
-#: src/dialogs.c:1798
+#: src/dialogs.c:1904
 msgid ""
 "Where new columns start. A column you drag keeps its own width; double-click "
 "its divider to bring it back to this one."
@@ -757,32 +794,32 @@ msgstr ""
 "Mit der Breitn faungan neiche Spoitn aun. A Spoitn, de du ziagst, b'hoit "
 "ihre Breitn; Doppelklick aufs Strichal, und sie is wieda wia do."
 
-#: src/dialogs.c:1800
+#: src/dialogs.c:1906
 msgid "Column width (px)"
 msgstr "Spoitnbreitn (px)"
 
-#: src/dialogs.c:1801
+#: src/dialogs.c:1907
 msgid "Folders first"
 msgstr "Ordna z'erst"
 
-#: src/dialogs.c:1803
+#: src/dialogs.c:1909
 msgid "Sort by name"
 msgstr "Noch'm Nam"
 
-#: src/dialogs.c:1804
+#: src/dialogs.c:1910
 msgid "Show hidden files when millerX starts"
 msgstr "Versteckte Dinga zeigen, wann millerX aufwocht"
 
-#: src/dialogs.c:1806
+#: src/dialogs.c:1912
 msgid "Hidden files"
 msgstr "Versteckte Dinga"
 
-#: src/dialogs.c:1809
+#: src/dialogs.c:1915
 msgid "English"
 msgstr "Englisch"
 
 #. its file is gone
-#: src/dialogs.c:1821
+#: src/dialogs.c:1927
 msgid ""
 "System: the language your computer is set to (English where there is no "
 "translation). Takes effect the next time millerX starts."
@@ -790,11 +827,11 @@ msgstr ""
 "Wia's System eingstöt is (Englisch, wo's ka Übersetzung gibt). Gilt ab'm "
 "nächstn Start vo millerX."
 
-#: src/dialogs.c:1826
+#: src/dialogs.c:1932
 msgid "Your own…"
 msgstr "A eigene …"
 
-#: src/dialogs.c:1827
+#: src/dialogs.c:1933
 #, c-format
 msgid ""
 "Add a language file (.po or .mo), for example one from millerX's extras on "
@@ -805,44 +842,64 @@ msgstr ""
 "millerX auf GitHub. Fia a eigene kopier %s und füll de msgstr-Zeün aus; wos "
 "laar bleibt, bleibt Englisch."
 
-#: src/dialogs.c:1835 src/dialogs.c:1837
+#: src/dialogs.c:1941 src/dialogs.c:1943
 msgid "Language"
 msgstr "Sproch"
 
-#: src/dialogs.c:1841
+#: src/dialogs.c:1947
 msgid "Takes effect after a restart."
 msgstr "Geht erst noch an Neistart."
 
-#: src/dialogs.c:1843 src/window.c:123
+#: src/dialogs.c:1949 src/window.c:123
 msgid "Restart now"
 msgstr "Jetzt neich startn"
 
-#: src/dialogs.c:1848
+#: src/dialogs.c:1954
 msgid "Preview"
 msgstr "Vuaschau"
 
-#: src/dialogs.c:1851
+#: src/dialogs.c:1957
 msgid "Minimum width (px)"
 msgstr "Mindestens so breit (px)"
 
 #. it takes the rest of the window
-#: src/dialogs.c:1852
+#: src/dialogs.c:1958
 msgid "Show names under thumbnails"
 msgstr "Nam unter de Büdln schreibn"
 
-#: src/dialogs.c:1858
+#. TRANSLATORS: the toggle on top of a folder's preview: its files as thumbnails …
+#: src/dialogs.c:1960 src/dialogs.c:1963 src/preview.c:898
+msgid "Gallery"
+msgstr "Galerie"
+
+#. TRANSLATORS: … or as a list with size, date and the rest
+#: src/dialogs.c:1964 src/preview.c:900
+msgid "Details"
+msgstr "Ois gnau"
+
+#: src/dialogs.c:1966
+msgid ""
+"How every folder shows its files in the preview. The bar on top of a "
+"folder's preview sets the same."
+msgstr ""
+
+#: src/dialogs.c:1968
+msgid "Folders show"
+msgstr ""
+
+#: src/dialogs.c:1972
 msgid "Always"
 msgstr "Imma"
 
-#: src/dialogs.c:1859
+#: src/dialogs.c:1973
 msgid "Not in network folders"
 msgstr "Ned in de Netzwerk-Ordna"
 
-#: src/dialogs.c:1860
+#: src/dialogs.c:1974
 msgid "Never (plain icons)"
 msgstr "Nie (nur Zeichn)"
 
-#: src/dialogs.c:1863
+#: src/dialogs.c:1977
 msgid ""
 "Pictures in the gallery under a folder. A file you click is always shown "
 "big. Network folders (NFS, Samba, sshfs) can be slow with them."
@@ -850,27 +907,27 @@ msgstr ""
 "Büdln in da Galerie unter an Ordna. A Ding, des du aunklickst, wird imma "
 "groß aungezeigt. Netzwerk-Ordna (NFS, Samba, sshfs) kennan do ur zach sein."
 
-#: src/dialogs.c:1865 src/places.c:995
+#: src/dialogs.c:1979 src/places.c:998
 msgid "Show"
 msgstr "Zeign"
 
-#: src/dialogs.c:1867
+#: src/dialogs.c:1981
 msgid "Tiny (about 64 px)"
 msgstr "Winzig (so 64 px)"
 
-#: src/dialogs.c:1868
+#: src/dialogs.c:1982
 msgid "Small (about 100 px)"
 msgstr "Kloa (so 100 px)"
 
-#: src/dialogs.c:1869
+#: src/dialogs.c:1983
 msgid "Medium (about 200 px)"
 msgstr "Mittel (so 200 px)"
 
-#: src/dialogs.c:1870
+#: src/dialogs.c:1984
 msgid "Large (about 400 px)"
 msgstr "Groß (so 400 px)"
 
-#: src/dialogs.c:1874
+#: src/dialogs.c:1988
 msgid ""
 "How big the gallery's pictures are. Large ones are made again the first time "
 "(bigger thumbnails, a bigger cache); a wide pane gets more of them per row, "
@@ -880,60 +937,59 @@ msgstr ""
 "(größere Büdln, mehr Plotz); a broads Fensta zeigt mehr davon nebanaund, ned "
 "größere."
 
-#: src/dialogs.c:1878
+#: src/dialogs.c:1992
 msgid "Cache (shared with Thunar)"
 msgstr "Büdl-Lager (des nutzt da Thunar a)"
 
-#: src/dialogs.c:1879
+#: src/dialogs.c:1993
 msgid "measuring…"
 msgstr "i mess no…"
 
-#: src/dialogs.c:1881
+#: src/dialogs.c:1995
 msgid "Clear…"
 msgstr "Weg damit…"
 
-#: src/dialogs.c:1885
+#: src/dialogs.c:1999
 msgid "Now"
 msgstr "Grod"
 
-#: src/dialogs.c:1888
+#: src/dialogs.c:2002
 msgid "Keep at most (MB)"
 msgstr "Höchstns b'haltn (MB)"
 
-#: src/dialogs.c:1891
+#: src/dialogs.c:2005
 msgid "Forget unused after (days)"
 msgstr "Wos kana braucht, vergessn noch (Tog)"
 
-#: src/dialogs.c:1892
+#: src/dialogs.c:2006
 msgid "Once a day when millerX starts"
 msgstr "Oamoi am Tog, wann millerX aufwocht"
 
-#: src/dialogs.c:1894
+#: src/dialogs.c:2008
 msgid "Clean up"
 msgstr "Zaumraman"
 
-#: src/dialogs.c:1896
+#: src/dialogs.c:2010
 msgid "Optional helpers (millerX works without them; untick to not use one)"
 msgstr "Hawara (millerX geht a ohne; Hakerl weg, wennst an ned wüst)"
 
-#: src/dialogs.c:1899
-msgid ""
-"Folders with their own order or view (all others: by name, as a gallery)"
-msgstr "Ordna mit ana eigenen Reihenfolge oder Ansicht (olle andern: nach Nam, ois Galerie)"
+#: src/dialogs.c:2013
+msgid "Folders sorted their own way (all others: by name)"
+msgstr ""
 
-#: src/dialogs.c:1909
+#: src/dialogs.c:2023
 msgid "Recognise files"
 msgstr "Dateien erkennen"
 
-#: src/dialogs.c:1911
+#: src/dialogs.c:2025
 msgid "By name, like other file managers"
 msgstr "Am Nam, wia de andern Dateimanager"
 
-#: src/dialogs.c:1912
+#: src/dialogs.c:2026
 msgid "By content, when you open a file"
 msgstr "Am Inhalt, wennst a Datei aufmochst"
 
-#: src/dialogs.c:1915
+#: src/dialogs.c:2029
 msgid ""
 "Other file managers go by the name: a “holiday.jpg” that is really a program "
 "shows as a picture and opens in the picture viewer. By content, millerX also "
@@ -951,20 +1007,20 @@ msgstr ""
 "und des Programm, des's aufmocht. De Symbole in de Listn bleibn beim Nam. Ka "
 "Virenscanner: Es dawischt verkleidete Dateien, ned jedn Schmäh."
 
-#: src/dialogs.c:1920
+#: src/dialogs.c:2034
 msgid "Recognise"
 msgstr "Erkennen"
 
-#: src/dialogs.c:1921 src/dialogs.c:1928 src/window.c:964 src/window.c:1005
+#: src/dialogs.c:2035 src/dialogs.c:2042 src/window.c:964 src/window.c:1005
 #: src/window.c:1056
 msgid "Run"
 msgstr "Rennen lossn"
 
-#: src/dialogs.c:1922
+#: src/dialogs.c:2036
 msgid "Ask before running programs, scripts and launchers"
 msgstr "Frogn, bevor Programm, Skripts und Starter rennen"
 
-#: src/dialogs.c:1925
+#: src/dialogs.c:2039
 msgid ""
 "On: a double-click on a program, a script or a launcher (.desktop) says what "
 "it is and asks first; what you trusted runs at once. Off: everything runs at "
@@ -974,11 +1030,11 @@ msgstr ""
 "wos des is, und frogt z'erst; wos du vertraust, rennt sofort. Aus: Ois rennt "
 "sofort, ohne Frog, a a „holiday.jpg“, des in Wirklichkeit a Programm is."
 
-#: src/dialogs.c:1929
+#: src/dialogs.c:2043
 msgid "Trust system programs (owned by root)"
 msgstr "System-Programm vertrauen (de vom root)"
 
-#: src/dialogs.c:1932
+#: src/dialogs.c:2046
 msgid ""
 "On: what your distribution installed runs without asking, also after "
 "updates: a program, script or launcher that belongs to root, in folders that "
@@ -995,15 +1051,15 @@ msgstr ""
 "eigenen Dateien (dei Home, Downloads, USB-Sticks) frogn weiterhin. Aus: De "
 "frogn a, und „Vertraut“ merkt si's, solang's de söbe Datei bleibt."
 
-#: src/dialogs.c:1940
+#: src/dialogs.c:2054
 msgid "Trusted (they run without asking while they stay the same file):"
 msgstr "Vertraut (de rennen ohne Frogn, solang's de söbe Datei bleibn):"
 
-#: src/dialogs.c:1946 src/dialogs.c:2250 src/window.c:2453 src/window.c:2516
+#: src/dialogs.c:2060 src/dialogs.c:2386 src/window.c:2451 src/window.c:2514
 msgid "Compare"
 msgstr "Vergleichn"
 
-#: src/dialogs.c:1949
+#: src/dialogs.c:2063
 msgid ""
 "Two files selected → Compare. \"auto\": meld, kdiff3, kompare or diffuse, "
 "whichever is there; none: the differences as text. Or your own command (the "
@@ -1013,11 +1069,11 @@ msgstr ""
 "diffuse, wos hoid do is; kans davon: de Unterschiede ois Text. Oder a "
 "eigener Befehl (de zwa Dateien kumman hintn dran)."
 
-#: src/dialogs.c:1952
+#: src/dialogs.c:2066
 msgid "Compare with"
 msgstr "Vergleichn mit"
 
-#: src/dialogs.c:1954
+#: src/dialogs.c:2068
 msgid ""
 "Tools are part of millerX, not something added from outside. Each is off "
 "until you switch it on."
@@ -1025,15 +1081,15 @@ msgstr ""
 "Werkzeig san a Teil vo millerX, nix vo draußn Dazuag'steckts. A jeds is aus, "
 "bis'd es einschoitst."
 
-#: src/dialogs.c:1960 src/git.c:479
+#: src/dialogs.c:2074 src/git.c:479
 msgid "Git"
 msgstr "Git"
 
-#: src/dialogs.c:1963
+#: src/dialogs.c:2077
 msgid "Colour file names by their Git state"
 msgstr "Dateinamen noch'm Git-Stand färbn"
 
-#: src/dialogs.c:1967
+#: src/dialogs.c:2081
 msgid ""
 "Inside a repository: green for new files, red for changed ones; a folder "
 "shows what's in it. millerX asks git about the folder you look at, and again "
@@ -1047,16 +1103,16 @@ msgstr ""
 "in ganz große. A Repository, des mit seine eigenen Einstellungen git "
 "Programm rennen lossn kunnt (Filter, Includes), bleibt ungfärbt."
 
-#: src/dialogs.c:1974
+#: src/dialogs.c:2088
 msgid "Devices"
 msgstr "Gerät"
 
-#: src/dialogs.c:1975
+#: src/dialogs.c:2089
 msgid "Automount: a stick plugged in mounts itself and opens a window"
 msgstr ""
 "Automount: A ang'steckter Stick hängt si söba ein und mocht a Fenster auf"
 
-#: src/dialogs.c:1978
+#: src/dialogs.c:2092
 msgid ""
 "Off: millerX only tells you what was plugged in (its name, device, file "
 "system and size), with a button to mount it; you see where it was mounted, "
@@ -1070,19 +1126,19 @@ msgstr ""
 "hängt's aus und draht's ob. Ein: Sticks, Kortn und Scheibn hängen si söba "
 "ein und gengan in an neichn Fenster auf. Verschlüsselte wortn oiwei auf di."
 
-#: src/dialogs.c:1988
+#: src/dialogs.c:2102
 msgid "Clicks and drags"
 msgstr "Klicks und Ziagn"
 
-#: src/dialogs.c:1990
+#: src/dialogs.c:2104
 msgid "Classic: right-click selects"
 msgstr "Klassisch: Rechtsklick wöhlt aus"
 
-#: src/dialogs.c:1991
+#: src/dialogs.c:2105
 msgid "Unleashed: right-click and drag only hold"
 msgstr "Losg'lossn: Rechtsklick und Ziagn hoidn nur"
 
-#: src/dialogs.c:1994
+#: src/dialogs.c:2108
 msgid ""
 "Classic: a right-click selects what it is on (and opens a folder); a drag "
 "carries the selection. Also the way for touch screens. Unleashed: a right-"
@@ -1098,15 +1154,15 @@ msgstr ""
 "host, ohne's auszuwöhln, und a Ordna, über dem'st beim Ziagn stad hoitst, "
 "geht auf, so kannst eine und drin fallen lossn."
 
-#: src/dialogs.c:2000
+#: src/dialogs.c:2114
 msgid "Updates"
 msgstr "Updates"
 
-#: src/dialogs.c:2001
+#: src/dialogs.c:2115
 msgid "Offer a restart when millerX was updated"
 msgstr "An Neustart anbietn, wann millerX aktualisiert wordn is"
 
-#: src/dialogs.c:2004
+#: src/dialogs.c:2118
 msgid ""
 "After a package upgrade the running millerX is still the old one. On: a bar "
 "says so, with “Restart now”, and your windows come back where they were. "
@@ -1117,46 +1173,75 @@ msgstr ""
 "Aus: Ka Leistn; de neiche Version startet, wannst millerX's nächste Moi "
 "startest."
 
-#: src/dialogs.c:2060
+#: src/dialogs.c:2127
+msgid "A trash button in the toolbar"
+msgstr ""
+
+#: src/dialogs.c:2129
+msgid "A click opens the trash, a right click empties it."
+msgstr ""
+
+#: src/dialogs.c:2131
+msgid "The trash in the bookmarks"
+msgstr ""
+
+#. TRANSLATORS: the trash's icon: a cat asleep when it's empty, a cat being sick when it's full
+#: src/dialogs.c:2136
+msgid "A cat"
+msgstr ""
+
+#: src/dialogs.c:2137
+msgid "A bin"
+msgstr ""
+
+#: src/dialogs.c:2139
+msgid "The cat sleeps while the trash is empty and is sick when it's full."
+msgstr ""
+
+#: src/dialogs.c:2140
+msgid "Icon"
+msgstr ""
+
+#: src/dialogs.c:2196
 msgid "Files in Miller columns, from / to where you are."
 msgstr "Dinga in Miller-Spoitn, vo / bis dorthin, wo du grod bist."
 
-#: src/dialogs.c:2147
+#: src/dialogs.c:2283
 msgid "✗ matches none of them"
 msgstr "✗ passt zu goar nix. Is do a Ganeff im Spü?"
 
-#: src/dialogs.c:2150
+#: src/dialogs.c:2286
 #, c-format
 msgid "✓ matches %s"
 msgstr "✓ passt zu %s, Masl ghobt"
 
-#: src/dialogs.c:2154
+#: src/dialogs.c:2290
 msgid "…when the file is read"
 msgstr "…wann des Ding glesn is"
 
-#: src/dialogs.c:2177
+#: src/dialogs.c:2313
 #, c-format
 msgid "✗ couldn't read the file: %s"
 msgstr "✗ des Ding kann i ned lesn: %s"
 
-#: src/dialogs.c:2220
+#: src/dialogs.c:2356
 #, c-format
 msgid "Checksums: %s"
 msgstr "Prüfsummen: %s"
 
-#: src/dialogs.c:2223
+#: src/dialogs.c:2359
 msgid "_Close"
 msgstr "_Zuamochn"
 
-#: src/dialogs.c:2235
+#: src/dialogs.c:2371
 msgid "reading…"
 msgstr "i les no…"
 
-#: src/dialogs.c:2243 src/window.c:2424 src/window.c:2506 src/window.c:2553
+#: src/dialogs.c:2379 src/window.c:2422 src/window.c:2504 src/window.c:2551
 msgid "Copy"
 msgstr "Kopiern"
 
-#: src/dialogs.c:2253
+#: src/dialogs.c:2389
 msgid "paste the checksum you were given"
 msgstr "de Prüfsumm, de's da gebn haum, do einepickn"
 
@@ -1641,7 +1726,7 @@ msgid "A new server"
 msgstr "A neicha Server"
 
 #: src/mount/millerx-mount.c:627 src/net.c:510 src/net.c:932 src/netset.c:214
-#: src/netset.c:510 src/netset.c:652 src/places.c:1136
+#: src/netset.c:510 src/netset.c:652 src/places.c:1139
 msgid "Connect"
 msgstr "Verbindn"
 
@@ -1797,7 +1882,7 @@ msgstr "De Passphrase hot ned passt."
 msgid "That password wasn't accepted."
 msgstr "Des Passwort hot ned passt."
 
-#: src/net.c:629 src/places.c:609
+#: src/net.c:629 src/places.c:612
 #, c-format
 msgid "Couldn't connect to %s"
 msgstr "Mit %s kriag i ka Verbindung"
@@ -1817,7 +1902,7 @@ msgstr ""
 msgid "Couldn't start millerx-mount"
 msgstr "millerx-mount lasst si ned startn"
 
-#: src/net.c:683 src/places.c:642
+#: src/net.c:683 src/places.c:645
 #, c-format
 msgid "Connecting to %s …"
 msgstr "I ruaf %s au …"
@@ -1852,7 +1937,7 @@ msgid "Key passphrase"
 msgstr "Passphrase vom Schlüssl"
 
 #. after the eye toggled it
-#: src/netset.c:109 src/netset.c:250 src/netset.c:271 src/window.c:1963
+#: src/netset.c:109 src/netset.c:250 src/netset.c:271 src/window.c:1964
 msgid "Password"
 msgstr "Passwort"
 
@@ -1909,7 +1994,7 @@ msgstr "Im Pfad vo da Schlüssldatei derf ka Beistrich und ka Zeilnumbruch sei."
 msgid "New connection"
 msgstr "Neiche Verbindung"
 
-#: src/netset.c:212 src/netset.c:325 src/netset.c:411 src/window.c:1671
+#: src/netset.c:212 src/netset.c:325 src/netset.c:411 src/window.c:1672
 msgid "Delete"
 msgstr "Weg damit"
 
@@ -2088,7 +2173,7 @@ msgstr " · Passphrase g'merkt"
 msgid " · password remembered"
 msgstr " · Passwort g'merkt"
 
-#: src/netset.c:510 src/places.c:1134
+#: src/netset.c:510 src/places.c:1137
 msgid "Disconnect"
 msgstr "Trennen"
 
@@ -2198,7 +2283,7 @@ msgstr ""
 "Netze, denen'st traust). De Adress vo ana g'speicherten Verbindung nimmt ihr "
 "g'speichertes Passwort."
 
-#: src/netset.c:706 src/places.c:640
+#: src/netset.c:706 src/places.c:643
 msgid "Not a server address"
 msgstr "Des is ka Server-Adress"
 
@@ -2320,32 +2405,27 @@ msgstr "„%s“ rausnehman"
 msgid "Bookmark “%s”"
 msgstr "„%s“ ois Lesezeichn"
 
-#. read by millerX itself: no GVfs needed
-#: src/places.c:236 src/window.c:410
-msgid "Trash"
-msgstr "Mistkübel"
-
-#: src/places.c:237
+#: src/places.c:239
 msgid "empty"
 msgstr "laar"
 
-#: src/places.c:378
+#: src/places.c:381
 msgid "File System"
 msgstr "Dateisystem"
 
-#: src/places.c:490 src/places.c:1144
+#: src/places.c:493 src/places.c:1147
 msgid "Connect to server…"
 msgstr "Mit an Server verbindn…"
 
-#: src/places.c:585
+#: src/places.c:588
 msgid "Not mounted: click to mount it."
 msgstr "Ned einghängt: klick drauf, dann häng i's ein."
 
-#: src/places.c:586
+#: src/places.c:589
 msgid "Encrypted: click to unlock it."
 msgstr "Verschlüsselt: Klick, zum Aufsperrn."
 
-#: src/places.c:587
+#: src/places.c:590
 msgid ""
 "sftp://, smb:// and rsh:// through millerx-mount; your saved connections are "
 "in Settings → Network. Click to enter an address."
@@ -2353,132 +2433,142 @@ msgstr ""
 "sftp://, smb:// und rsh:// üba millerx-mount; deine g'speicherten "
 "Verbindungen san in Einstellungen → Netz. Klick, dann gibst a Adress ei."
 
-#: src/places.c:589
+#: src/places.c:592
 msgid "Not connected: click to connect."
 msgstr "Ned verbundn: klick drauf, dann verbind i."
 
-#: src/places.c:640
+#: src/places.c:643
 msgid "Use sftp://, smb://, ftp://, dav:// or nfs:// in front of the server."
 msgstr "Schreib sftp://, smb://, ftp://, dav:// oder nfs:// vurn hin."
 
-#: src/places.c:734 src/places.c:831
+#: src/places.c:737 src/places.c:834
 #, c-format
 msgid "Couldn't mount %s"
 msgstr "%s lasst si ned einhängen"
 
-#: src/places.c:744 src/places.c:1172
+#: src/places.c:747 src/places.c:1175
 #, c-format
 msgid "Mounted: %s"
 msgstr "Einghängt: %s"
 
-#: src/places.c:759 src/places.c:853
+#: src/places.c:762 src/places.c:856
 #, c-format
 msgid "Mounting %s …"
 msgstr "I häng %s ein …"
 
-#: src/places.c:773
+#: src/places.c:776
 #, c-format
 msgid "Couldn't eject %s"
 msgstr "%s lasst si ned auswerfn"
 
-#: src/places.c:773 src/places.c:862
+#: src/places.c:776 src/places.c:865
 #, c-format
 msgid "Couldn't unmount %s"
 msgstr "%s lasst si ned aushängen"
 
-#: src/places.c:778 src/places.c:867
+#: src/places.c:781 src/places.c:870
 #, c-format
 msgid "%s: safe to remove"
 msgstr "%s: kaunst jetzt ausstecka"
 
-#: src/places.c:780 src/places.c:867
+#: src/places.c:783 src/places.c:870
 #, c-format
 msgid "%s unmounted"
 msgstr "%s is ausghängt"
 
-#: src/places.c:838
+#: src/places.c:841
 #, c-format
 msgid "Mounted %s at %s"
 msgstr "%s eing'hängt auf %s"
 
-#: src/places.c:862
+#: src/places.c:865
 #, c-format
 msgid "Couldn't make %s safe to remove"
 msgstr "%s hot ma ned sicher zum Entfernen mochn kennan"
 
-#: src/places.c:890
+#: src/places.c:893
 #, c-format
 msgid "Writing what is left to %s and unmounting …"
 msgstr "Schreib, wos no übrig is, auf %s und häng aus …"
 
-#: src/places.c:892
+#: src/places.c:895
 #, c-format
 msgid "Switching %s off …"
 msgstr "Draah %s ob …"
 
-#: src/places.c:985
+#: src/places.c:988
 #, c-format
 msgid "%s (%s) is mounted at %s"
 msgstr "%s (%s) is eing'hängt auf %s"
 
-#: src/places.c:987 src/window.c:961 src/window.c:1142 src/window.c:2407
-#: src/window.c:2410 src/window.c:2489 src/window.c:2491 src/window.c:2539
-#: src/window.c:2542
+#: src/places.c:990 src/window.c:961 src/window.c:1142 src/window.c:2405
+#: src/window.c:2408 src/window.c:2487 src/window.c:2489 src/window.c:2537
+#: src/window.c:2540
 msgid "Open"
 msgstr "Aufmochn"
 
-#: src/places.c:989
+#: src/places.c:992
 #, c-format
 msgid "%s plugged in (%s). It is encrypted."
 msgstr "%s ang'steckt (%s). Is verschlüsselt."
 
-#: src/places.c:990 src/places.c:1127
+#: src/places.c:993 src/places.c:1130
 msgid "Unlock…"
 msgstr "Aufsperrn…"
 
-#: src/places.c:992
+#: src/places.c:995
 #, c-format
 msgid "%s plugged in (%s)."
 msgstr "%s ang'steckt (%s)."
 
-#: src/places.c:993 src/places.c:1125
+#: src/places.c:996 src/places.c:1128
 msgid "Mount"
 msgstr "Einhängen"
 
-#: src/places.c:1074
+#: src/places.c:1077
 msgid "Hidden. Settings → Network shows it again."
 msgstr "Versteckt. Einstellungen → Netz zeigt's wieda."
 
-#: src/places.c:1117 src/window.c:2408 src/window.c:2540
+#: src/places.c:1120 src/window.c:2406 src/window.c:2538
 msgid "Open in new window"
 msgstr "In an neichn Fensta aufmochn"
 
-#: src/places.c:1129
+#: src/places.c:1132
 msgid "Unmount"
 msgstr "Aushängen"
 
-#: src/places.c:1131
+#: src/places.c:1134
 msgid "Safe to remove"
 msgstr "Sicher entfernen"
 
-#: src/places.c:1138
+#: src/places.c:1141
 msgid "Hide"
 msgstr "Versteckn"
 
-#: src/places.c:1140
+#: src/places.c:1143
 msgid "Edit connections…"
 msgstr "Verbindungen ändern…"
 
-#: src/places.c:1145
+#: src/places.c:1148
 msgid "Refresh (F5)"
 msgstr "Nomoi schaun (F5)"
 
-#: src/places.c:1185
+#: src/places.c:1188
 #, c-format
 msgid "Drive connected: %s (drive button to open)"
 msgstr "Laufwerk aungsteckt: %s (Laufwerksknopf zum Aufmochn)"
 
-#: src/preview.c:1794
+#. a button, not a round dot
+#: src/preview.c:904
+msgid "How every folder shows its files here"
+msgstr ""
+
+#: src/preview.c:954
+msgid ""
+"No gallery as root (no thumbnails made by root): Details shows the files."
+msgstr ""
+
+#: src/preview.c:1905
 #, c-format
 msgid ""
 "%llu entry:\n"
@@ -2493,7 +2583,7 @@ msgstr[1] ""
 "%llu Trümmer drin:\n"
 "%s… und no %llu"
 
-#: src/preview.c:1798
+#: src/preview.c:1909
 #, c-format
 msgid ""
 "%llu entry:\n"
@@ -2508,21 +2598,21 @@ msgstr[1] ""
 "%llu Trümmer drin:\n"
 "%s"
 
-#: src/preview.c:1820
+#: src/preview.c:1931
 #, c-format
 msgid "%llu here, %llu file in total%s"
 msgid_plural "%llu here, %llu files in total%s"
 msgstr[0] "%llu do, %llu Ding insgesamt%s"
 msgstr[1] "%llu do, %llu Dinga insgesamt%s"
 
-#: src/preview.c:1823
+#: src/preview.c:1934
 #, c-format
 msgid "%llu file in total%s"
 msgid_plural "%llu files in total%s"
 msgstr[0] "%llu Ding insgesamt%s"
 msgstr[1] "%llu Dinga insgesamt%s"
 
-#: src/preview.c:1937
+#: src/preview.c:2048
 #, c-format
 msgid "<b>%u item selected</b>"
 msgid_plural "<b>%u items selected</b>"
@@ -2530,40 +2620,40 @@ msgstr[0] "<b>%u Trumm ausgsucht</b>"
 msgstr[1] "<b>%u Trümmer ausgsucht</b>"
 
 #. on a server: its address
-#: src/preview.c:1993 src/preview.c:2139
+#: src/preview.c:2104 src/preview.c:2250
 msgid "Where"
 msgstr "Wo"
 
-#: src/preview.c:1995
+#: src/preview.c:2106
 msgid "Device"
 msgstr "Gerät"
 
-#: src/preview.c:1997
+#: src/preview.c:2108
 msgid "File system"
 msgstr "Dateisystem"
 
-#: src/preview.c:2006
+#: src/preview.c:2117
 #, c-format
 msgid "%s free of %s"
 msgstr "%s frei vo %s"
 
-#: src/preview.c:2007
+#: src/preview.c:2118
 msgid "Space"
 msgstr "Plotz"
 
-#: src/preview.c:2010
+#: src/preview.c:2121
 msgid "Used"
 msgstr "Belegt"
 
-#: src/preview.c:2080
+#: src/preview.c:2191
 msgid "Items"
 msgstr "Trümmer"
 
-#: src/preview.c:2124
+#: src/preview.c:2235
 msgid "Deleted from"
 msgstr "Weggschmissn aus"
 
-#: src/preview.c:2132
+#: src/preview.c:2243
 msgid "Deleted"
 msgstr "Weggschmissn am"
 
@@ -2615,106 +2705,111 @@ msgstr "Z'ruck zu de Spoitn (Escape)"
 msgid "Search in “%s” and the folders in it"
 msgstr "Wo is des Glump? In „%s“ und de Ordna drin"
 
-#: src/settings.c:349
+#: src/settings.c:360
 msgid "Pick a language file: a .po or .mo file."
 msgstr "Nimm a Sprochdatei: a .po- oda .mo-Datei."
 
-#: src/settings.c:356
+#: src/settings.c:367
 msgid ""
 "A .po file needs msgfmt (gettext) to be checked, and it isn't installed."
 msgstr ""
 "A .po-Datei braucht msgfmt (gettext) zum Prüfn, und des is ned installiert."
 
-#: src/settings.c:365
+#: src/settings.c:376
 msgid "Couldn't make a temporary file."
 msgstr "Konnt ka temporäre Datei anlegn."
 
-#: src/settings.c:652
+#: src/settings.c:663
 msgid "Drag to resize, double-click for the default width"
 msgstr "Ziagn für de Breitn, Doppelklick, und sie is wieda normal"
 
-#: src/sorting.c:151
+#: src/sorting.c:142
 msgid "date, oldest first"
 msgstr "Datum, des Ölteste z'erst"
 
-#: src/sorting.c:151
+#: src/sorting.c:142
 msgid "date, newest first"
 msgstr "Datum, des Neichste z'erst"
 
-#: src/sorting.c:152
+#: src/sorting.c:143
 msgid "size, smallest first"
 msgstr "Größn, de Kloan z'erst"
 
-#: src/sorting.c:152
+#: src/sorting.c:143
 msgid "size, largest first"
 msgstr "Größn, de Fettn z'erst"
 
-#: src/sorting.c:153
+#: src/sorting.c:144
 msgid "type, Z to A"
 msgstr "Sortn, Z bis A"
 
-#: src/sorting.c:153
+#: src/sorting.c:144
 msgid "type"
 msgstr "Sortn"
 
-#: src/sorting.c:154
+#: src/sorting.c:145
 msgid "name, Z to A"
 msgstr "Nam, Z bis A"
 
-#: src/trash.c:394 src/trash.c:453
+#: src/sorting.c:182
+#, c-format
+msgid "sorted by %s"
+msgstr "sortiert nach %s"
+
+#: src/trash.c:594 src/trash.c:653
 msgid "It doesn't say where it came from."
 msgstr "Es steht ned dabei, woher's kummt."
 
-#: src/trash.c:402
+#: src/trash.c:602
 msgid "Where it says it came from leads somewhere else (. or ..)."
 msgstr "Woher's angeblich kummt, führt woandershin (. oder ..)."
 
-#: src/trash.c:404 src/trash.c:408
+#: src/trash.c:604 src/trash.c:608
 msgid "Where it lies in the trash can't be found out."
 msgstr "Wo's im Mistkübel liegt, kriagt ma ned raus."
 
-#: src/trash.c:415 src/trash.c:423 src/trash.c:426 src/trash.c:429
+#: src/trash.c:615 src/trash.c:623 src/trash.c:626 src/trash.c:629
 msgid "The trash it lies in isn't yours."
 msgstr "Der Mistkübel, wo's drin liegt, g'hört ned dir."
 
-#: src/trash.c:433
+#: src/trash.c:633
 msgid "It says it came from another disk than the one its trash is on."
 msgstr "Es soi vo ana ondern Plattn kumman ois der, wo sei Mistkübel is."
 
-#: src/trash.c:454 src/trash.c:464
+#: src/trash.c:654 src/trash.c:664
 msgid "Not put back"
 msgstr "Ned zruckg'legt"
 
-#: src/trash.c:524
+#: src/trash.c:724
 msgid "Couldn't put it back"
 msgstr "Des kriag i ned z'ruck"
 
-#: src/trash.c:535
+#: src/trash.c:735
 #, c-format
 msgid "%u item put back where it was"
 msgid_plural "%u items put back where they were"
 msgstr[0] "%u Trumm wieda dort, wo's woa"
 msgstr[1] "%u Trümmer wieda dort, wo's woan"
 
-#: src/trash.c:588
+#: src/trash.c:788
 #, c-format
 msgid "Trash emptied: %u item deleted, %u couldn't be"
 msgid_plural "Trash emptied: %u items deleted, %u couldn't be"
 msgstr[0] "Mistkübel ausgleert: %u Trumm weg, %u wolln ned"
 msgstr[1] "Mistkübel ausgleert: %u Trümmer weg, %u wolln ned"
 
-#: src/trash.c:592
+#: src/trash.c:792
 #, c-format
 msgid "Trash emptied: %u item deleted"
 msgid_plural "Trash emptied: %u items deleted"
 msgstr[0] "Mistkübel ausgleert: %u Trumm weg"
 msgstr[1] "Mistkübel ausgleert: %u Trümmer weg"
 
-#: src/trash.c:603
+#: src/trash.c:803
 msgid "The trash is empty"
 msgstr "Mei, da Mistkübel is eh laar"
 
-#: src/trash.c:606
+#: src/trash.c:806
 #, c-format
 msgid ""
 "The %u item in the trash is deleted for good, on every disk. This can't be "
@@ -2729,27 +2824,27 @@ msgstr[1] ""
 "Olle %u Trümmer im Mistkübel kumman fia imma weg, auf ollen Plattn. Des "
 "kriagst nimma z'ruck, Oida."
 
-#: src/trash.c:610
+#: src/trash.c:810
 msgid "Empty the trash?"
 msgstr "Mistkübel ausleern?"
 
-#: src/trash.c:610
+#: src/trash.c:810
 msgid "Empty trash"
 msgstr "Mistkübel ausleern"
 
-#: src/trash.c:616
+#: src/trash.c:816
 msgid "Emptying the trash…"
 msgstr "I leer den Mistkübel aus…"
 
-#: src/trash.c:692
+#: src/trash.c:892
 msgid "Put back"
 msgstr "Z'ruckholn"
 
-#: src/trash.c:693 src/window.c:2437 src/window.c:2510 src/window.c:2564
+#: src/trash.c:893 src/window.c:2435 src/window.c:2508 src/window.c:2562
 msgid "Delete permanently…"
 msgstr "Fia imma weg…"
 
-#: src/trash.c:696
+#: src/trash.c:896 src/window.c:2856
 msgid "Empty trash…"
 msgstr "Mistkübel ausleern…"
 
@@ -2890,7 +2985,7 @@ msgstr ""
 "\n"
 "Do muasst scho da Kaiser sein."
 
-#: src/window.c:293 src/window.c:2456 src/window.c:2570
+#: src/window.c:293 src/window.c:2454 src/window.c:2568
 msgid "Open as root…"
 msgstr "Ois Kaiser aufmochn…"
 
@@ -3105,11 +3200,11 @@ msgid_plural "%u items deleted"
 msgstr[0] "%u Trumm weg"
 msgstr[1] "%u Trümmer weg"
 
-#: src/window.c:1626 src/window.c:1647
+#: src/window.c:1627 src/window.c:1648
 msgid "Can't move to trash"
 msgstr "Des geht ned in'n Mistkübel"
 
-#: src/window.c:1635
+#: src/window.c:1636
 #, c-format
 msgid ""
 "%s: %s\n"
@@ -3129,15 +3224,15 @@ msgstr ""
 "\n"
 "Stattdessen endgültig weg damit?"
 
-#: src/window.c:1639
+#: src/window.c:1640
 msgid "Root can't move this to a trash"
 msgstr "Da root kann des in kan Mistkübel tuan"
 
-#: src/window.c:1639 src/window.c:1647
+#: src/window.c:1640 src/window.c:1648
 msgid "Delete permanently"
 msgstr "Fia imma weg"
 
-#: src/window.c:1646
+#: src/window.c:1647
 #, c-format
 msgid ""
 "%s: %s\n"
@@ -3148,7 +3243,7 @@ msgstr ""
 "\n"
 "Dann glei fia imma weg?"
 
-#: src/window.c:1654
+#: src/window.c:1655
 #, c-format
 msgid "%u item moved to root's trash (/root/.local/share/Trash, not yours)"
 msgid_plural ""
@@ -3158,21 +3253,21 @@ msgstr[0] ""
 msgstr[1] ""
 "%u Sachn in'n Mistkübel vom root (/root/.local/share/Trash, ned dein)"
 
-#: src/window.c:1658
+#: src/window.c:1659
 #, c-format
 msgid "%u item moved to the trash"
 msgid_plural "%u items moved to the trash"
 msgstr[0] "%u Trumm in'n Mistkübel ghaut"
 msgstr[1] "%u Trümmer in'n Mistkübel ghaut"
 
-#: src/window.c:1669
+#: src/window.c:1670
 #, c-format
 msgid "Delete %u item permanently?"
 msgid_plural "Delete %u items permanently?"
 msgstr[0] "%u Trumm fia imma löschn?"
 msgstr[1] "%u Trümmer fia imma löschn?"
 
-#: src/window.c:1670
+#: src/window.c:1671
 #, c-format
 msgid ""
 "%s\n"
@@ -3183,79 +3278,79 @@ msgstr ""
 "\n"
 "Des kriagst nimma z'ruck, Oida."
 
-#: src/window.c:1738
+#: src/window.c:1739
 #, c-format
 msgid "%u item cut"
 msgid_plural "%u items cut"
 msgstr[0] "%u Trumm ausgschnittn"
 msgstr[1] "%u Trümmer ausgschnittn"
 
-#: src/window.c:1740
+#: src/window.c:1741
 #, c-format
 msgid "%u item copied"
 msgid_plural "%u items copied"
 msgstr[0] "%u Trumm kopiert"
 msgstr[1] "%u Trümmer kopiert"
 
-#: src/window.c:1786
+#: src/window.c:1787
 msgid "Nothing to paste"
 msgstr "Mei, do is nix zum Hinpicken"
 
-#: src/window.c:1815
+#: src/window.c:1816
 msgid "Extract to"
 msgstr "Auspackn nach"
 
-#: src/window.c:1838
+#: src/window.c:1839
 msgid "None"
 msgstr "Goa ned"
 
-#: src/window.c:1838
+#: src/window.c:1839
 msgid "Fast"
 msgstr "Gschwind"
 
-#: src/window.c:1838
+#: src/window.c:1839
 msgid "Normal"
 msgstr "Normal"
 
-#: src/window.c:1838
+#: src/window.c:1839
 msgid "Best"
 msgstr "Am bestn"
 
-#: src/window.c:1870
+#: src/window.c:1871
 msgid "Only zip files can have a password."
 msgstr "Nur Zip-Dateien kriagn a Passwort."
 
-#: src/window.c:1872
+#: src/window.c:1873
 msgid "This system's libarchive was built without encryption."
 msgstr "Des libarchive vo dem System kau ned vasperrn."
 
-#: src/window.c:1874
+#: src/window.c:1875
 msgid "The password needs at least 12 characters."
 msgstr "Des Passwort braucht mindestns 12 Zeichn."
 
 #. also only Repeat filled in: never an archive without the password meant
-#: src/window.c:1876
+#: src/window.c:1877
 msgid "The two passwords are not the same."
 msgstr "De zwa Passwörter san ned gleich."
 
-#: src/window.c:1921 src/window.c:1922
+#: src/window.c:1922 src/window.c:1923
 msgid "Compress"
 msgstr "Eipackn"
 
-#: src/window.c:1930
+#: src/window.c:1931
 #, c-format
 msgid "Pack “%s” into an archive:"
 msgstr "„%s“ in a Packerl eipackn:"
 
-#: src/window.c:1946 src/window.c:1948
+#: src/window.c:1947 src/window.c:1949
 msgid "Save in"
 msgstr "Ablegn in"
 
-#: src/window.c:1951
+#: src/window.c:1952
 msgid "Compression"
 msgstr "Zsammdruckn"
 
-#: src/window.c:1961
+#: src/window.c:1962
 msgid ""
 "Leave it empty for an archive without a password. The contents are locked; "
 "the names and sizes of the files inside stay visible."
@@ -3263,11 +3358,11 @@ msgstr ""
 "Loss es laar fia a Packerl ohne Passwort. Da Inhoit is vasperrt; de Nam und "
 "Größn vo de Dateien drin siagt ma oba."
 
-#: src/window.c:1966
+#: src/window.c:1967
 msgid "Repeat"
 msgstr "No amoi"
 
-#: src/window.c:1972
+#: src/window.c:1973
 msgid ""
 "AES-256 is the strong one. ZipCrypto is the old method that every zip "
 "program opens, also those built into other systems."
@@ -3275,215 +3370,246 @@ msgstr ""
 "AES-256 is des feste. ZipCrypto is des oide, des a jeds Zip-Programm "
 "aufmocht, a de, de in aundare Systeme eibaut san."
 
-#: src/window.c:1974
+#: src/window.c:1975
 msgid "Encryption"
 msgstr "Vasperrn"
 
-#: src/window.c:2001
+#: src/window.c:2002
 msgid "The name can't be empty or contain “/”."
 msgstr "Da Nam derf ned laar sei und ka „/“ hobn."
 
-#: src/window.c:2003
+#: src/window.c:2004
 msgid "The archive can't be saved inside what it packs. Pick another folder."
 msgstr "Des Packerl kau ned in des eini, wos's eipackt. Nimm an aundan Ordna."
 
-#: src/window.c:2005
+#: src/window.c:2006
 #, c-format
 msgid "“%s” already exists. Pick another name."
 msgstr "„%s“ gibt's eh scho. Nimm an aundan Nam."
 
-#: src/window.c:2070
+#: src/window.c:2071
 msgid "Couldn't tell what kind of file this is"
 msgstr "Wos des fia a Ding is? Ka Ahnung, a Schmonzes."
 
-#: src/window.c:2072
+#: src/window.c:2073
 msgid "Couldn't set the default program"
 msgstr "Des Standardprogramm lasst si ned setzn"
 
-#: src/window.c:2076
+#: src/window.c:2077
 #, c-format
 msgid "%s opens with %s now"
 msgstr "%s geht jetzt mit %s auf"
 
-#: src/window.c:2277
-msgid "Sort by"
-msgstr "Sortiern nach"
-
-#: src/window.c:2278
+#: src/window.c:2289
 msgid "Date modified (newest first)"
 msgstr "Zletzt grührt (Neichste z'erst)"
 
-#: src/window.c:2297
-msgid "View"
-msgstr "Oschaun ois"
-
-#: src/window.c:2310
+#: src/window.c:2308
 msgid "Back to normal"
 msgstr "Wieda normal"
 
-#: src/window.c:2311
-msgid "By name, as a gallery"
-msgstr "Nach Nam, ois Galerie"
-
-#: src/window.c:2317
+#: src/window.c:2315
 #, c-format
-msgid "Show “%s”"
-msgstr "„%s“ oschaun"
+msgid "Sort “%s”"
+msgstr ""
 
-#: src/window.c:2362
+#: src/window.c:2360
 msgid "Set default"
 msgstr "Ois Standard festlegn"
 
-#: src/window.c:2372
+#: src/window.c:2370
 msgid "Other application…"
 msgstr "A anders Programm…"
 
-#: src/window.c:2375
+#: src/window.c:2373
 msgid "Check file type"
 msgstr "Nochschaun, wos des wirklich is"
 
-#: src/window.c:2378
+#: src/window.c:2376
 msgid "Open with"
 msgstr "Aufmochn mit"
 
-#: src/window.c:2418 src/window.c:2500 src/window.c:2547
+#: src/window.c:2416 src/window.c:2498 src/window.c:2545
 msgid "Extract here"
 msgstr "Do auspackn"
 
-#: src/window.c:2419 src/window.c:2501 src/window.c:2548
+#: src/window.c:2417 src/window.c:2499 src/window.c:2546
 msgid "Extract to…"
 msgstr "Auspackn nach…"
 
-#: src/window.c:2421 src/window.c:2503 src/window.c:2550
+#: src/window.c:2419 src/window.c:2501 src/window.c:2548
 msgid "Compress…"
 msgstr "Eipackn…"
 
-#: src/window.c:2423 src/window.c:2505 src/window.c:2552
+#: src/window.c:2421 src/window.c:2503 src/window.c:2550
 msgid "Cut"
 msgstr "Ausschneidn"
 
-#: src/window.c:2427 src/window.c:2556
+#: src/window.c:2425 src/window.c:2554
 #, c-format
 msgid "Paste into “%s”"
 msgstr "Hinpicken in „%s“"
 
-#: src/window.c:2432 src/window.c:2440
+#: src/window.c:2430 src/window.c:2438
 msgid "Paste"
 msgstr "Hinpicken"
 
-#: src/window.c:2435 src/window.c:2508 src/window.c:2562
+#: src/window.c:2433 src/window.c:2506 src/window.c:2560
 msgid "Rename…"
 msgstr "Umtaufn…"
 
-#: src/window.c:2436 src/window.c:2509 src/window.c:2563
+#: src/window.c:2434 src/window.c:2507 src/window.c:2561
 msgid "Move to trash"
 msgstr "In'n Mistkübel haun"
 
-#: src/window.c:2443
+#: src/window.c:2441
 msgid "New folder…"
 msgstr "Neicher Ordna…"
 
-#: src/window.c:2444
+#: src/window.c:2442
 msgid "New file…"
 msgstr "Neiches Ding…"
 
 #. the highlighted folder, else this column's own
-#: src/window.c:2446 src/window.c:2567
+#: src/window.c:2444 src/window.c:2565
 msgid "Open terminal here"
 msgstr "Terminal do aufmochn"
 
 #. the held item, in its column's repository
-#: src/window.c:2449 src/window.c:2512 src/window.c:2575
+#: src/window.c:2447 src/window.c:2510 src/window.c:2573
 msgid "Copy path"
 msgstr "Pfad kopiern"
 
-#: src/window.c:2451 src/window.c:2514 src/window.c:2572
+#: src/window.c:2449 src/window.c:2512 src/window.c:2570
 msgid "Checksums…"
 msgstr "Prüfsummen…"
 
-#: src/window.c:2454 src/window.c:2568
+#: src/window.c:2452 src/window.c:2566
 msgid "Add to bookmarks"
 msgstr "Zu de Lesezeichn"
 
-#: src/window.c:2458 src/window.c:2517 src/window.c:2577
+#: src/window.c:2456 src/window.c:2515 src/window.c:2575
 msgid "Properties…"
 msgstr "Wos is des…"
 
-#: src/window.c:2460 src/window.c:2895
+#: src/window.c:2458 src/window.c:2962
 msgid "Show hidden files"
 msgstr "Versteckte Dinga zeign"
 
-#: src/window.c:2495
+#: src/window.c:2493
 msgid "Show in column"
 msgstr "In da Spoitn zeign"
 
-#: src/window.c:2512
+#: src/window.c:2510
 msgid "Copy paths"
 msgstr "Pfade kopiern"
 
-#: src/window.c:2866
+#: src/window.c:2853
+msgid "Open the trash"
+msgstr ""
+
+#: src/window.c:2880
+#, c-format
+msgid "Trash: %u item (right click: Empty trash…)"
+msgid_plural "Trash: %u items (right click: Empty trash…)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/window.c:2882
+msgid "Trash: empty"
+msgstr ""
+
+#: src/window.c:2928
 msgid "Parent folder (Backspace, Alt+Up)"
 msgstr "A Stockwerk aufe (Rücktaste, Alt+Auf)"
 
-#: src/window.c:2868
+#: src/window.c:2930
 msgid "Home (Alt+Home)"
 msgstr "Dahoam (Alt+Pos1)"
 
-#: src/window.c:2870
+#: src/window.c:2932
 msgid "Computer: disks, USB sticks, network (Alt+/)"
 msgstr "Kastl: Plattn, USB-Stickerl, Netzwerk (Alt+/)"
 
-#: src/window.c:2874
+#: src/window.c:2936
 msgid "Bookmarks (Ctrl+B; Ctrl+D adds this folder)"
 msgstr "Lesezeichn (Strg+B; Strg+D merkt si den Ordna)"
 
-#: src/window.c:2879
+#: src/window.c:2946
 msgid "New window"
 msgstr "Neiches Fensta"
 
-#: src/window.c:2885
+#: src/window.c:2952
 msgid "Open this folder as root…"
 msgstr "Den Ordna ois Kaiser aufmochn…"
 
-#: src/window.c:2891
+#: src/window.c:2958
 msgid "Search here…"
 msgstr "Wo is des Glump?…"
 
-#: src/window.c:2901
+#: src/window.c:2968
 msgid "Settings…"
 msgstr "Einstellungen…"
 
-#: src/window.c:2904
+#: src/window.c:2971
 msgid "About millerX"
 msgstr "Üba millerX"
 
-#: src/window.c:2954
+#: src/window.c:3022
 msgid ""
 "<b>You are root:</b> every change here is made as administrator. Be careful."
 msgstr ""
 "<b>Du bist da Kaiser:</b> ois, wos'd do mochst, mochst mit kaiserlicher "
 "Gwoit. Pass auf, Oida."
 
-#: src/window.c:3044 src/window.c:3052
+#: src/window.c:3120 src/window.c:3128
 msgid "Not now"
 msgstr "Jetzt ned"
 
-#: src/window.c:3044
+#: src/window.c:3120
 msgid ""
 "Files are still being copied, moved or packed. Restart when that is done."
 msgstr ""
 "Es wird no kopiert, verschobn oder eipackt. Start neich, wann des fertig is."
 
-#: src/window.c:3052
+#: src/window.c:3128
 msgid "Files are still being deleted. Restart when that is done."
 msgstr "Es wern no Dateien g'löscht. Start neu, wann des fertig is."
 
-#: src/window.c:3092
+#: src/window.c:3168
 msgid "Couldn't restart millerX"
 msgstr "millerX lasst si ned neich startn"
 
-#~ msgid "Sort by name again"
-#~ msgstr "Wieda noch'm Nam sortiern"
+#~ msgid "details"
+#~ msgstr "ois gnau"
+
+#~ msgid "Back to normal: by name, as a gallery"
+#~ msgstr "Wieda normal: nach Nam, ois Galerie"
+
+#~ msgid ""
+#~ "None. Right-click a folder → Show … to give it its own order or view."
+#~ msgstr ""
+#~ "Kana. Rechtsklick auf an Ordna → Oschaun … gibt eam a eigene Reihenfolge "
+#~ "oder Ansicht."
+
+#~ msgid ""
+#~ "Folders with their own order or view (all others: by name, as a gallery)"
+#~ msgstr ""
+#~ "Ordna mit ana eigenen Reihenfolge oder Ansicht (olle andern: nach Nam, "
+#~ "ois Galerie)"
+
+#~ msgid "Sort by"
+#~ msgstr "Sortiern nach"
+
+#~ msgid "View"
+#~ msgstr "Oschaun ois"
+
+#~ msgid "By name, as a gallery"
+#~ msgstr "Nach Nam, ois Galerie"
+
+#, c-format
+#~ msgid "Show “%s”"
+#~ msgstr "„%s“ oschaun"
 
 #, c-format
 #~ msgid "Pack “%s” into an archive in the same folder:"

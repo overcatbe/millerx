@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.8 (2026-12-09)
+
+- **The trash of network disks** (NFS, SMB, SSHFS …): what you delete there goes into that disk's
+  own trash, which millerX left out. Now it counts (the cat wakes up) and the trash window shows it.
+  Those disks are looked at in the background, so a server that stopped answering never holds a
+  window (thanks, brobr).
+- **The trash button's right click**: Open the trash and Empty trash… did nothing. They work now
+  (thanks, brobr).
+- **Compare**: the older of the two files is always the old one, whatever their order in the
+  column. **Swap** turns them round, **Save as .diff…** keeps the differences as a file to patch
+  with (thanks, brobr).
+- The SlackBuild follows SlackBuilds.org's new template (`PKGDOC`).
+
 ## 0.9.7 (2026-12-07)
 
 - **A trash button in the toolbar**, one click away and not only among the bookmarks: a click
