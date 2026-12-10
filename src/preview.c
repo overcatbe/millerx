@@ -29,12 +29,21 @@ typedef struct {
     GtkWidget *size_label, *count_label;   /* refs */
     GPtrArray *paths;
     gboolean single_dir;
+    int how;               /* sizes: COUNT_AUTO (the limits), COUNT_ALL, COUNT_HERE (only the items in it) */
     /* results */
     GdkPixbuf *pixbuf;
     char *text;
     guint64 total, files, items;
     gboolean running;
+    gboolean cut;          /* sizes: stopped at a limit (a huge folder) */
+    int other_disks;       /* sizes: disks mounted inside, left out */
 } Bg;
+
+/* how a folder's size is counted: by itself (huge ones stop at a limit, on its own disk only),
+ * everything (Count all), or just the names in it (where it isn't counted by itself) */
+enum { COUNT_AUTO, COUNT_ALL, COUNT_HERE };
+#define HUGE_SECONDS 2
+#define HUGE_ENTRIES 100000
 
 static Bg *bg_new(Preview *p, const char *path)
 {
@@ -133,6 +142,31 @@ static GtkWidget *row(Preview *p, int n, const char *key, const char *value)
     gtk_widget_set_hexpand(v, TRUE);
     gtk_grid_attach(GTK_GRID(p->details), k, 0, n, 1, 1);
     gtk_grid_attach(GTK_GRID(p->details), v, 1, n, 1, 1);
+    return v;
+}
+
+/* the Size row: its number, and beside it a button that's only there when wanted: Count (not
+ * counted by itself) or Count all (a huge folder stopped at the limit, or disks inside left out) */
+static void on_count(GtkButton *btn, Preview *p);
+
+static GtkWidget *size_row(Preview *p, int n, const char *value)
+{
+    GtkWidget *k = gtk_label_new(_("Size"));
+    gtk_label_set_xalign(GTK_LABEL(k), 1);
+    gtk_style_context_add_class(gtk_widget_get_style_context(k), "dim-label");
+    GtkWidget *box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
+    GtkWidget *v = wrap_label(value);
+    GtkWidget *btn = gtk_button_new_with_label(_("Count"));
+    gtk_widget_set_no_show_all(btn, TRUE);          /* show_all leaves it alone: shown when wanted */
+    gtk_widget_set_valign(btn, GTK_ALIGN_CENTER);
+    gtk_box_pack_start(GTK_BOX(box), v, FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(box), btn, FALSE, FALSE, 0);
+    gtk_widget_set_hexpand(box, TRUE);
+    gtk_grid_attach(GTK_GRID(p->details), k, 0, n, 1, 1);
+    gtk_grid_attach(GTK_GRID(p->details), box, 1, n, 1, 1);
+    g_object_set_data(G_OBJECT(v), "count-button", btn);
+    g_object_set_data(G_OBJECT(btn), "size-label", v);
+    g_signal_connect(btn, "clicked", G_CALLBACK(on_count), p);
     return v;
 }
 
@@ -1922,19 +1956,42 @@ static gboolean set_sizes(gpointer data)
 {
     Bg *b = data;
     if (bg_current(b) && b->gen == (guint) g_atomic_int_get((gint *) &b->p->sizes_gen)) {
-        char *size = format_size_full(b->total);
-        char *txt = g_strconcat(size, b->running ? " …" : "", NULL);
-        gtk_label_set_text(GTK_LABEL(b->size_label), txt);
-        g_free(txt);
-        g_free(size);
-        char *cnt = b->single_dir
-            ? g_strdup_printf(ngettext("%llu here, %llu file in total%s",
-                                       "%llu here, %llu files in total%s", b->files),
-                              (unsigned long long) b->items, (unsigned long long) b->files, b->running ? " …" : "")
-            : g_strdup_printf(ngettext("%llu file in total%s", "%llu files in total%s",
-                                       b->files), (unsigned long long) b->files, b->running ? " …" : "");
-        gtk_label_set_text(GTK_LABEL(b->count_label), cnt);
-        g_free(cnt);
+        GtkWidget *btn = g_object_get_data(G_OBJECT(b->size_label), "count-button");
+        if (b->how == COUNT_HERE) {     /* not counted by itself: the names in it, Count beside the size */
+            char *cnt = b->single_dir ? g_strdup_printf(ngettext("%llu here", "%llu here", b->items),
+                                                        (unsigned long long) b->items) : g_strdup("");
+            gtk_label_set_text(GTK_LABEL(b->count_label), cnt);
+            g_free(cnt);
+        } else {
+            char *size = format_size_full(b->total);
+            char *txt = b->cut && !b->running ? g_strdup_printf(_("Huge folder: %s so far"), size)
+                        : g_strconcat(size, b->running ? " …" : b->other_disks ? _(" (without the disks inside)") : "",
+                                      NULL);
+            gtk_label_set_text(GTK_LABEL(b->size_label), txt);
+            g_free(txt);
+            g_free(size);
+            const char *more = b->running ? " …" : "";
+            char *cnt = b->cut && !b->running
+                ? (b->single_dir ? g_strdup_printf(ngettext("%llu here, over %llu file in total",
+                                                            "%llu here, over %llu files in total", b->files),
+                                                   (unsigned long long) b->items, (unsigned long long) b->files)
+                                 : g_strdup_printf(ngettext("over %llu file in total", "over %llu files in total",
+                                                            b->files), (unsigned long long) b->files))
+                : b->single_dir
+                ? g_strdup_printf(ngettext("%llu here, %llu file in total%s",
+                                           "%llu here, %llu files in total%s", b->files),
+                                  (unsigned long long) b->items, (unsigned long long) b->files, more)
+                : g_strdup_printf(ngettext("%llu file in total%s", "%llu files in total%s",
+                                           b->files), (unsigned long long) b->files, more);
+            gtk_label_set_text(GTK_LABEL(b->count_label), cnt);
+            g_free(cnt);
+            if (btn && !b->running && (b->cut || b->other_disks)) {   /* the rest on request */
+                gtk_button_set_label(GTK_BUTTON(btn), _("Count all"));
+                gtk_widget_set_tooltip_text(btn, b->cut ? _("Count everything in it, however long it takes")
+                                                        : _("Count the disks mounted inside it too"));
+                gtk_widget_show(btn);
+            }
+        }
     }
     if (!b->running)
         bg_free(b);
@@ -1961,6 +2018,7 @@ static void post_sizes(Bg *b, gboolean running)
     u->files = b->files;
     u->items = b->items;
     u->running = TRUE;
+    u->how = b->how;
     /* set_sizes frees running updates too */
     g_idle_add((GSourceFunc) set_sizes, u);
 }
@@ -1968,6 +2026,7 @@ static void post_sizes(Bg *b, gboolean running)
 static gpointer sizes_thread(gpointer data)
 {
     Bg *b = data;
+    gint64 began = g_get_monotonic_time();
     if (b->single_dir) {
         DIR *d = opendir(b->path);
         if (d) {
@@ -1978,12 +2037,20 @@ static gpointer sizes_thread(gpointer data)
             closedir(d);
         }
     }
+    if (b->how == COUNT_HERE) {     /* the names in it, nothing below */
+        post_sizes(b, FALSE);
+        return NULL;
+    }
     GPtrArray *stack = g_ptr_array_new_with_free_func(g_free);
+    dev_t disk = 0;                 /* by itself: only on the disk of what's counted */
+    guint64 entries = 0;
     for (guint i = 0; i < b->paths->len; i++) {
         struct stat st;
         const char *p = g_ptr_array_index(b->paths, i);
         if (lstat(p, &st) != 0)
             continue;
+        if (!disk)
+            disk = st.st_dev;
         if (S_ISDIR(st.st_mode))
             g_ptr_array_add(stack, g_strdup(p));
         else {
@@ -1995,6 +2062,11 @@ static gpointer sizes_thread(gpointer data)
     while (stack->len) {
         if (!bg_current(b) || b->gen != (guint) g_atomic_int_get((gint *) &b->p->sizes_gen))
             break;
+        if (b->how == COUNT_AUTO && (entries > HUGE_ENTRIES ||
+                                     g_get_monotonic_time() - began > HUGE_SECONDS * G_USEC_PER_SEC)) {
+            b->cut = TRUE;          /* a huge one: what we have so far, and Count all */
+            break;
+        }
         char *dpath = g_ptr_array_steal_index(stack, stack->len - 1);
         DIR *d = opendir(dpath);
         if (d) {
@@ -2006,7 +2078,10 @@ static gpointer sizes_thread(gpointer data)
                 struct stat st;
                 if (fstatat(fd, e->d_name, &st, AT_SYMLINK_NOFOLLOW) != 0)
                     continue;
-                if (S_ISDIR(st.st_mode))
+                entries++;
+                if (S_ISDIR(st.st_mode) && b->how == COUNT_AUTO && st.st_dev != disk)
+                    b->other_disks++;       /* another disk mounted here: only with Count all */
+                else if (S_ISDIR(st.st_mode))
                     g_ptr_array_add(stack, g_build_filename(dpath, e->d_name, NULL));
                 else {
                     b->total += st.st_size;
@@ -2026,16 +2101,71 @@ static gpointer sizes_thread(gpointer data)
     return NULL;
 }
 
-static void start_sizes(Preview *p, GPtrArray *paths, GtkWidget *size_l, GtkWidget *count_l,
-                        const char *single_dir)
+/* counted by itself here? Settings → Look → Folder sizes */
+static gboolean counts_itself(const char *path)
 {
+    return LOOK.sizes == THUMBS_ALWAYS || (LOOK.sizes == THUMBS_LOCAL && !path_on_network(path));
+}
+
+static void start_sizes_how(Preview *p, GPtrArray *paths, GtkWidget *size_l, GtkWidget *count_l,
+                            const char *single_dir, int how)
+{
+    GtkWidget *btn = g_object_get_data(G_OBJECT(size_l), "count-button");
+    if (btn && how != COUNT_ALL) {   /* what Count (all) counts, when pressed */
+        GPtrArray *keep = g_ptr_array_new_with_free_func(g_free);
+        for (guint i = 0; i < paths->len; i++)
+            g_ptr_array_add(keep, g_strdup(g_ptr_array_index(paths, i)));
+        g_object_set_data_full(G_OBJECT(btn), "paths", keep, (GDestroyNotify) g_ptr_array_unref);
+        g_object_set_data_full(G_OBJECT(btn), "dir", g_strdup(single_dir), g_free);
+        g_object_set_data(G_OBJECT(btn), "count-label", count_l);
+    }
+    if (how == COUNT_HERE) {
+        gtk_label_set_text(GTK_LABEL(size_l), "");
+        if (btn) {
+            gtk_button_set_label(GTK_BUTTON(btn), _("Count"));
+            gtk_widget_set_tooltip_text(btn, _("Count its size and files (Settings → Look → Folder sizes)"));
+            gtk_widget_show(btn);
+        }
+        if (!single_dir || path_on_network(single_dir)) {      /* nothing read over the network unasked */
+            gtk_label_set_text(GTK_LABEL(count_l), "");
+            g_ptr_array_unref(paths);
+            return;
+        }
+    }
     Bg *b = bg_new(p, single_dir);
+    b->how = how;
     b->paths = paths;
     b->single_dir = single_dir != NULL;
     b->size_label = g_object_ref(size_l);
     b->count_label = g_object_ref(count_l);
     b->gen = (guint) g_atomic_int_add((gint *) &p->sizes_gen, 1) + 1;   /* older counts stop writing */
     spawn_bg(b, sizes_thread);
+}
+
+static void start_sizes(Preview *p, GPtrArray *paths, GtkWidget *size_l, GtkWidget *count_l,
+                        const char *single_dir)
+{
+    const char *first = paths->len ? g_ptr_array_index(paths, 0) : NULL;
+    start_sizes_how(p, paths, size_l, count_l, single_dir,
+                    first && counts_itself(single_dir ? single_dir : first) ? COUNT_AUTO : COUNT_HERE);
+}
+
+/* Count / Count all: everything, however long it takes (it still stops when you go elsewhere) */
+static void on_count(GtkButton *btn, Preview *p)
+{
+    GtkWidget *size_l = g_object_get_data(G_OBJECT(btn), "size-label");
+    GtkWidget *count_l = g_object_get_data(G_OBJECT(btn), "count-label");
+    GPtrArray *keep = g_object_get_data(G_OBJECT(btn), "paths");
+    const char *dir = g_object_get_data(G_OBJECT(btn), "dir");
+    if (!size_l || !count_l || !keep)
+        return;
+    GPtrArray *paths = g_ptr_array_new_with_free_func(g_free);
+    for (guint i = 0; i < keep->len; i++)
+        g_ptr_array_add(paths, g_strdup(g_ptr_array_index(keep, i)));
+    gtk_widget_hide(GTK_WIDGET(btn));
+    gtk_label_set_text(GTK_LABEL(size_l), "…");
+    gtk_label_set_text(GTK_LABEL(count_l), "…");
+    start_sizes_how(p, paths, size_l, count_l, dir, COUNT_ALL);
 }
 
 /* ---- public ------------------------------------------------------------------------ */
@@ -2049,7 +2179,7 @@ void preview_show_many(Preview *p, GList *files)
                               g_list_length(files));
     gtk_label_set_markup(GTK_LABEL(p->title), m);
     g_free(m);
-    GtkWidget *size_l = row(p, 0, _("Size"), "…");
+    GtkWidget *size_l = size_row(p, 0, "…");
     GtkWidget *count_l = row(p, 1, _("Files"), "…");
     gtk_widget_show_all(p->details);
     GPtrArray *paths = g_ptr_array_new_with_free_func(g_free);
@@ -2186,7 +2316,7 @@ void preview_show_file(Preview *p, GFile *f)
     row(p, r++, _("Type"), desc);
     g_free(desc);
     char *sz = isdir ? g_strdup("…") : format_size_full(g_file_info_get_size(info));
-    GtkWidget *size_l = row(p, r++, _("Size"), sz);
+    GtkWidget *size_l = size_row(p, r++, sz);
     g_free(sz);
     GtkWidget *count_l = isdir ? row(p, r++, _("Items"), "…") : NULL;
     GDateTime *mt = g_file_info_get_modification_date_time(info);

@@ -4,7 +4,12 @@ A small, native file browser with **Miller columns**: every folder from `/` down
 where you are sits in its own column, and the selected file is previewed on the right.
 Like a mind map of your disk. Written in C with GTK 3 and GIO.
 
-> **New in 0.9.8:** **the trash of network disks** (NFS, SMB, SSHFS) counts and shows, never
+> **New in 0.9.9:** **folder sizes on demand**: a huge folder stops counting after 2 seconds or
+> 100 000 files and offers **Count all**, disks mounted inside only count then, and Settings → Look →
+> **Folder sizes** says where it counts by itself · **F9** (or the button beside Menu) **folds the
+> columns** on the way to where you work into a narrow strip (thanks, random_guy)
+>
+> **0.9.8:** **the trash of network disks** (NFS, SMB, SSHFS) counts and shows, never
 > holding a window · the trash button's right click works · **Compare**: the older file is the old
 > one, **Swap**, **Save as .diff…** (thanks, brobr)
 >
@@ -15,10 +20,6 @@ Like a mind map of your disk. Written in C with GTK 3 and GIO.
 > **0.9.6:** **Details works in a root window** too (thanks, random_guy) · sorting
 > no longer reloads the whole preview, only its files · 0.9.5.3: the
 > **Details list** reaches the preview's edges, without a dark frame.
->
-> **0.9.5.2:** **Gallery or Details for all folders**: a bar on top of a folder's preview,
-> one click and it's remembered, and the same in **Settings → Look → Folders show** (thanks,
-> random_guy).
 >
 > Older releases, and all the details: [CHANGELOG](CHANGELOG.md).
 
@@ -278,6 +279,7 @@ fast and clear, it leaves some things out on purpose:
 | Ctrl+N | new window at this folder |
 | Ctrl+, | settings |
 | F5 | reload |
+| F9 | fold the columns on the way here into a strip (also the toggle beside Menu); F9, a click on it or ← out of the first column: all back |
 | Ctrl+Q, Ctrl+W | close |
 
 Middle-click a folder (or right-click → Open in new window) to open it in a second window;

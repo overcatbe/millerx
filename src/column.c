@@ -618,6 +618,7 @@ static gboolean on_focus(GtkWidget *w, GdkEvent *ev, Column *c)
 {
     (void) w; (void) ev;
     c->win->focused = c;
+    win_fold_follow(c->win);
     return FALSE;
 }
 

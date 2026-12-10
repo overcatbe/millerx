@@ -65,6 +65,7 @@ typedef struct {
     gboolean cache_auto;    /* clean once a day when millerX starts */
     int column_width;       /* start width of folder columns, 120-600 */
     int thumbs;             /* gallery thumbnails: THUMBS_ALWAYS, _LOCAL (not on network folders), _NEVER */
+    int sizes;              /* a folder's size counted by itself: the same three (else a Count button) */
     int detect;             /* DETECT_NAME (default, like other file managers) or DETECT_CONTENT */
     gboolean trust_system;  /* root's own programs (owned by root, only root can change them) run unasked */
     gboolean ask_programs;  /* a program, script or launcher asks before it runs (default; trust.c) */
@@ -257,6 +258,10 @@ struct Win {
     Preview *preview;
     GList *columns;            /* Column*, left to right */
     Column *focused;
+    gboolean folded;           /* F9: the columns left of the focused one folded into a strip */
+    GtkWidget *fold_strip;     /* that strip, in front of the columns ("‹ 5 folders"); a click unfolds */
+    GtkWidget *fold_button;    /* the toolbar's toggle for the same, beside Menu */
+    gboolean fold_quiet;       /* setting the toggle ourselves: no "toggled" back */
     gboolean show_hidden;
     gboolean resizing;
     double pv_start;
@@ -295,6 +300,7 @@ char *win_ask_name(Win *w, const char *title, const char *initial, gboolean sele
 void win_open_path(Win *w, GFile *f);
 void win_chain_finished(Win *w);
 Column *win_last_column(Win *w);
+void win_fold_follow(Win *w);   /* folded: the focused column moved, the fold follows it */
 void win_column_selected(Win *w, Column *c);
 void win_column_status(Win *w, Column *c);   /* just the status line's count */
 void win_focus_next(Win *w, Column *c);

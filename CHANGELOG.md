@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.9.9 (2026-12-10)
+
+- **Folder sizes on demand** (thanks, random_guy): a folder's size and file count in the preview are
+  counted by themselves only as far as it makes sense. A huge folder stops after 2 seconds or
+  100 000 files, says "Huge folder: … so far" and offers **Count all**; disks mounted inside a
+  folder (a USB stick, a NAS) are only counted with Count all. Settings → Look → **Folder sizes**:
+  Always, Not in network folders (the default), or Never, where a **Count** button does it.
+- **F9 folds the columns on the way here** (thanks, random_guy): working deep down, every column left
+  of the one you're in folds into a narrow strip ("‹ 5 folders") and the fold follows as you go
+  deeper. F9 again, a click on the strip, or ← out of the first column shown: all back. The same
+  as a toggle button beside Menu, pressed while folded.
+
 ## 0.9.8 (2026-12-09)
 
 - **The trash of network disks** (NFS, SMB, SSHFS …): what you delete there goes into that disk's

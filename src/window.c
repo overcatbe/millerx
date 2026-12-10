@@ -421,6 +421,71 @@ static void update_location(Win *w, GFile *f)
     g_free(p);
 }
 
+/* ---- folding (random_guy, LQ): working deep down, the columns on the way there out of sight ----
+ * F9 folds every column left of the focused one into a narrow strip in front ("‹ 5 folders"); the
+ * fold follows as you go deeper. F9 again, a click on the strip, or Left out of the first column
+ * shown: all back. Off unless pressed; each window starts unfolded. */
+static void idle_scroll_end(Win *w);
+
+static void fold_apply(Win *w)
+{
+    Column *cur = g_list_find(w->columns, w->focused) ? w->focused : win_last_column(w);
+    int idx = 0, n = 0;
+    for (GList *l = w->columns; l; l = l->next, n++)
+        if (l->data == cur)
+            idx = n;
+    int hide = w->folded ? idx : 0;
+    n = 0;
+    for (GList *l = w->columns; l; l = l->next, n++) {
+        Column *c = l->data;
+        gtk_widget_set_visible(c->frame, n >= hide);
+        gtk_widget_set_visible(c->divider, n >= hide);
+    }
+    if (!w->fold_strip)
+        return;
+    if (hide > 0) {
+        char *t = g_strdup_printf(ngettext("‹  %d folder", "‹  %d folders", hide), hide);
+        gtk_button_set_label(GTK_BUTTON(w->fold_strip), t);
+        GtkWidget *lab = gtk_bin_get_child(GTK_BIN(w->fold_strip));
+        if (GTK_IS_LABEL(lab))
+            gtk_label_set_angle(GTK_LABEL(lab), 90);    /* along the strip, like a book's spine */
+        g_free(t);
+        gtk_widget_show(w->fold_strip);
+    } else {
+        gtk_widget_hide(w->fold_strip);
+    }
+}
+
+void win_fold_follow(Win *w)
+{
+    if (w->folded)
+        fold_apply(w);
+}
+
+static void win_fold(Win *w, gboolean on)
+{
+    w->folded = on;
+    if (w->fold_button) {           /* the toolbar's toggle in step (F9, the strip, ←) */
+        w->fold_quiet = TRUE;
+        gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(w->fold_button), on);
+        w->fold_quiet = FALSE;
+    }
+    fold_apply(w);
+    idle_scroll_end(w);
+}
+
+static void on_fold_button(GtkToggleButton *b, Win *w)
+{
+    if (!w->fold_quiet)
+        win_fold(w, gtk_toggle_button_get_active(b));
+}
+
+static void on_fold_strip(GtkButton *b, Win *w)
+{
+    (void) b;
+    win_fold(w, FALSE);
+}
+
 static void drop_column(Win *w, Column *c)
 {
     column_close(c);
@@ -487,6 +552,7 @@ static Column *add_column(Win *w, GFile *f, GPtrArray *chain)
     gtk_box_pack_start(GTK_BOX(w->colbox), c->divider, FALSE, FALSE, 0);
     gtk_widget_show_all(c->frame);
     gtk_widget_show(c->divider);
+    win_fold_follow(w);
     idle_scroll_end(w);
     return c;
 }
@@ -681,6 +747,8 @@ void win_focus_prev(Win *w, Column *c)
     GList *l = g_list_find(w->columns, c);
     if (l && l->prev) {
         Column *pv = l->prev->data;
+        if (w->folded && !gtk_widget_get_visible(pv->frame))   /* Left into the fold: all back */
+            win_fold(w, FALSE);
         gtk_widget_grab_focus(pv->view);
         win_column_selected(w, pv);
     }
@@ -2614,6 +2682,10 @@ static gboolean on_key(GtkWidget *win, GdkEventKey *ev, Win *w)
         win_toggle_hidden(w);
         return TRUE;
     }
+    if (k == GDK_KEY_F9 && !ctrl && !alt && !shift) {      /* fold the columns on the way here */
+        win_fold(w, !w->folded);
+        return TRUE;
+    }
     if (ctrl && !shift && (k == GDK_KEY_b || k == GDK_KEY_B) && w->bm_button) {   /* the bookmarks menu */
         gtk_button_clicked(GTK_BUTTON(w->bm_button));
         return TRUE;
@@ -2973,6 +3045,15 @@ Win *win_new(GtkApplication *app, GFile *start)
     gtk_menu_shell_append(GTK_MENU_SHELL(main_menu), mi);
     gtk_widget_show_all(main_menu);
     GtkWidget *menu_btn = menu_button(main_menu, "open-menu", "Menu");
+    /* Fold, beside Menu: the same as F9, lit while folded */
+    static const char *const FOLD_ICONS[] = { "view-left-close", "go-first", "pan-start-symbolic", NULL };
+    GIcon *fic = g_themed_icon_new_from_names((char **) FOLD_ICONS, -1);
+    w->fold_button = gtk_toggle_button_new();
+    gtk_button_set_image(GTK_BUTTON(w->fold_button), gtk_image_new_from_gicon(fic, GTK_ICON_SIZE_BUTTON));
+    g_object_unref(fic);
+    gtk_widget_set_tooltip_text(w->fold_button, _("Fold the columns on the way here (F9)"));
+    gtk_widget_set_focus_on_click(w->fold_button, FALSE);     /* the keys stay in the columns */
+    g_signal_connect(w->fold_button, "toggled", G_CALLBACK(on_fold_button), w);
 
     GtkWidget *bar = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 4);
     g_object_set(bar, "margin", 4, NULL);
@@ -2980,9 +3061,15 @@ Win *win_new(GtkApplication *app, GFile *start)
     for (guint i = 0; i < G_N_ELEMENTS(btns); i++)
         gtk_box_pack_start(GTK_BOX(bar), btns[i], FALSE, FALSE, 0);
     gtk_box_pack_start(GTK_BOX(bar), w->location, TRUE, TRUE, 0);
+    gtk_box_pack_start(GTK_BOX(bar), w->fold_button, FALSE, FALSE, 0);
     gtk_box_pack_start(GTK_BOX(bar), menu_btn, FALSE, FALSE, 0);
 
     w->colbox = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
+    w->fold_strip = gtk_button_new_with_label("");      /* in front of every column: F9's fold */
+    gtk_widget_set_no_show_all(w->fold_strip, TRUE);
+    gtk_widget_set_tooltip_text(w->fold_strip, _("The folders on the way here, folded (F9). Click: all back"));
+    g_signal_connect(w->fold_strip, "clicked", G_CALLBACK(on_fold_strip), w);
+    gtk_box_pack_start(GTK_BOX(w->colbox), w->fold_strip, FALSE, FALSE, 0);
     w->hscroll = gtk_scrolled_window_new(NULL, NULL);
     gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(w->hscroll), GTK_POLICY_AUTOMATIC, GTK_POLICY_NEVER);
     /* the columns take what they need; the preview gets the rest of the window */

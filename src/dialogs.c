@@ -1247,7 +1247,7 @@ typedef struct {
     Win *w;
     GtkWidget *auto_rb, *own_rb, *colour, *width, *style, *pw, *cw, *ff, *sh;
     GtkWidget *cache_size, *cache_clear, *cache_mb, *cache_days, *cache_auto;
-    GtkWidget *sort_list, *names, *fview, *thumbs, *tsize, *lang, *lang_note, *detect, *clicks, *upd;
+    GtkWidget *sort_list, *names, *fview, *fsizes, *thumbs, *tsize, *lang, *lang_note, *detect, *clicks, *upd;
     GtkWidget *ask, *trust_sys, *trust_list;    /* Ask before running programs, root's own, the trusted ones */
     GtkWidget *use[5];         /* the optional helpers, when installed; NULL when not */
     GtkWidget *compare;        /* what compares two files */
@@ -1319,6 +1319,8 @@ static void settings_changed(GtkWidget *any, Set *s)
     nl.trust_system = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(s->trust_sys));
     gtk_widget_set_sensitive(s->trust_sys, nl.ask_programs);
     gtk_widget_set_sensitive(s->trust_list, nl.ask_programs);
+    const char *sid = gtk_combo_box_get_active_id(GTK_COMBO_BOX(s->fsizes));
+    nl.sizes = !g_strcmp0(sid, "local") ? THUMBS_LOCAL : !g_strcmp0(sid, "never") ? THUMBS_NEVER : THUMBS_ALWAYS;
     const char *tid = gtk_combo_box_get_active_id(GTK_COMBO_BOX(s->thumbs));
     nl.thumbs = !g_strcmp0(tid, "local") ? THUMBS_LOCAL : !g_strcmp0(tid, "never") ? THUMBS_NEVER : THUMBS_ALWAYS;
     const char *zid = gtk_combo_box_get_active_id(GTK_COMBO_BOX(s->tsize));
@@ -1966,6 +1968,18 @@ void dialog_settings(Win *w)
     gtk_widget_set_tooltip_text(s->fview, _("How every folder shows its files in the preview. The bar on top of a "
                                             "folder's preview sets the same."));
     srow(grid, &r, _("Folders show"), s->fview);
+    /* random_guy (LQ): counting a huge folder's size by itself isn't always wanted */
+    s->fsizes = gtk_combo_box_text_new();
+    gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(s->fsizes), "always", _("Always"));
+    gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(s->fsizes), "local", _("Not in network folders"));
+    gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(s->fsizes), "never", _("Never (a Count button)"));
+    gtk_combo_box_set_active_id(GTK_COMBO_BOX(s->fsizes), LOOK.sizes == THUMBS_LOCAL ? "local"
+                                                          : LOOK.sizes == THUMBS_NEVER ? "never" : "always");
+    gtk_widget_set_tooltip_text(s->fsizes, _("A folder's size and file count in the preview, counted by itself. "
+                                             "A huge folder stops after 2 seconds or 100 000 files and offers "
+                                             "Count all; disks mounted inside it are only counted then. Where it "
+                                             "isn't counted by itself, a Count button does it."));
+    srow(grid, &r, _("Folder sizes"), s->fsizes);
     new_column(thumbs_tab);
     section(&grid, &r, _("Thumbnails"));
     s->thumbs = gtk_combo_box_text_new();
@@ -2154,6 +2168,7 @@ void dialog_settings(Win *w)
     g_signal_connect(s->fview, "changed", G_CALLBACK(settings_changed), s);
     g_signal_connect(s->compare, "changed", G_CALLBACK(settings_changed), s);
     g_signal_connect(s->thumbs, "changed", G_CALLBACK(settings_changed), s);
+    g_signal_connect(s->fsizes, "changed", G_CALLBACK(settings_changed), s);
     g_signal_connect(s->detect, "changed", G_CALLBACK(settings_changed), s);
     g_signal_connect(s->ask, "toggled", G_CALLBACK(settings_changed), s);
     g_signal_connect(s->trust_sys, "toggled", G_CALLBACK(settings_changed), s);

@@ -10,7 +10,7 @@
 Look LOOK = { NULL, 2, FALSE, PREVIEW_DEFAULT, TRUE, FALSE, .column_width = COL_DEFAULT,
               .use_ffmpeg = TRUE, .use_pdftoppm = TRUE, .use_pkexec = TRUE, .use_blender = TRUE, .use_git = FALSE, .git_colours = FALSE, .automount = FALSE, .clicks = CLICKS_CLASSIC, .update_notice = TRUE,
               .thumb_size = TSIZE_MEDIUM,
-              .thumbs = THUMBS_LOCAL, .detect = DETECT_NAME, .ask_programs = TRUE, .trust_system = TRUE,
+              .thumbs = THUMBS_LOCAL, .sizes = THUMBS_LOCAL, .detect = DETECT_NAME, .ask_programs = TRUE, .trust_system = TRUE,
               .trash_button = TRUE, .trash_bookmark = TRUE, .trash_cat = TRUE };
 
 static char *config_file(void)
@@ -187,6 +187,9 @@ void look_load(void)
     char *th = get_str(kf, "thumbnails", "show");
     LOOK.thumbs = !g_strcmp0(th, "always") ? THUMBS_ALWAYS : !g_strcmp0(th, "never") ? THUMBS_NEVER : THUMBS_LOCAL;
     g_free(th);
+    char *fs = get_str(kf, "preview", "sizes");       /* folder sizes: not on network folders unless asked */
+    LOOK.sizes = !g_strcmp0(fs, "always") ? THUMBS_ALWAYS : !g_strcmp0(fs, "never") ? THUMBS_NEVER : THUMBS_LOCAL;
+    g_free(fs);
     char *dt = get_str(kf, "look", "recognise");      /* by name unless asked for */
     LOOK.detect = !g_strcmp0(dt, "content") ? DETECT_CONTENT : DETECT_NAME;
     g_free(dt);
@@ -266,6 +269,8 @@ gboolean look_save(GError **err)
     set_free(kf, "helpers", "compare", LOOK.compare ? LOOK.compare : "auto");
     g_key_file_set_string(kf, "thumbnails", "show",
                           LOOK.thumbs == THUMBS_LOCAL ? "local" : LOOK.thumbs == THUMBS_NEVER ? "never" : "always");
+    g_key_file_set_string(kf, "preview", "sizes",
+                          LOOK.sizes == THUMBS_LOCAL ? "local" : LOOK.sizes == THUMBS_NEVER ? "never" : "always");
     g_key_file_set_string(kf, "look", "recognise", LOOK.detect == DETECT_CONTENT ? "content" : "name");
     g_key_file_set_string(kf, "thumbnails", "size",
                           LOOK.thumb_size == TSIZE_TINY ? "tiny" : LOOK.thumb_size == TSIZE_SMALL ? "small"
