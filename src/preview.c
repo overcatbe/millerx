@@ -2381,6 +2381,19 @@ void preview_show_file(Preview *p, GFile *f)
         g_free(where);
         g_clear_object(&parent);
     }
+    if (path) {                     /* a link: where it points, and whether that's still there (brobr) */
+        char to[PATH_MAX];
+        ssize_t k = readlink(path, to, sizeof to - 1);
+        if (k >= 0) {
+            to[k] = 0;
+            struct stat ts;
+            char *shown = g_filename_display_name(to);
+            char *v = g_strconcat(shown, stat(path, &ts) != 0 ? _(" (missing)") : "", NULL);
+            row(p, r++, _("Points to"), v);
+            g_free(v);
+            g_free(shown);
+        }
+    }
     /* a trashed file is a real file on disk (…/Trash/files/…): its picture or text shows as any */
     g_free(orig);
     g_free(when);

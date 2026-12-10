@@ -81,15 +81,18 @@ static gboolean is_held(Column *c, GtkTreeModel *m, GtkTreeIter *it)
 static void name_func(GtkTreeViewColumn *col, GtkCellRenderer *r, GtkTreeModel *m, GtkTreeIter *it, gpointer d)
 {
     (void) col;
-    gboolean link = FALSE, held = is_held(d, m, it);
+    gboolean link = FALSE, dead = FALSE, held = is_held(d, m, it);
     int git = GIT_CLEAN;
-    gtk_tree_model_get(m, it, C_LINK, &link, C_GIT, &git, -1);
+    gtk_tree_model_get(m, it, C_LINK, &link, C_GIT, &git, C_DEAD, &dead, -1);
     g_object_set(r, "style", link ? PANGO_STYLE_ITALIC : PANGO_STYLE_NORMAL,
                  "underline", held ? PANGO_UNDERLINE_SINGLE : PANGO_UNDERLINE_NONE,
                  "weight", held ? PANGO_WEIGHT_BOLD : PANGO_WEIGHT_NORMAL, NULL);
     /* Git colours (git.c): green new, red changed; readable on light and dark themes */
     static const GdkRGBA green = { 0.22, 0.66, 0.30, 1 }, red = { 0.88, 0.30, 0.27, 1 };
-    if (git == GIT_NEW)
+    static const GdkRGBA grey = { 0.5, 0.5, 0.5, 0.75 };   /* a link to nothing: greyed, on light and dark */
+    if (dead)
+        g_object_set(r, "foreground-rgba", &grey, NULL);
+    else if (git == GIT_NEW)
         g_object_set(r, "foreground-rgba", &green, NULL);
     else if (git == GIT_CHANGED)
         g_object_set(r, "foreground-rgba", &red, NULL);
@@ -165,12 +168,14 @@ static GtkTreeIter *append_info(Column *c, GFileInfo *info, GFile *child, GtkTre
         g_date_time_unref(mt);
     /* a link: its target's icon with the link emblem, and (see name_func) its name in italics */
     gboolean link = g_file_info_get_is_symlink(info);
+    /* followed, a link still says "link": its target is gone (brobr): greyed, a warning emblem */
+    gboolean dead = link && g_file_info_get_file_type(info) == G_FILE_TYPE_SYMBOLIC_LINK;
     GIcon *icon = g_file_info_get_icon(info);
-    GIcon *shown = link && icon ? link_icon(icon) : (icon ? g_object_ref(icon) : NULL);
+    GIcon *shown = dead && icon ? dead_link_icon(icon) : link && icon ? link_icon(icon) : (icon ? g_object_ref(icon) : NULL);
     gtk_list_store_insert_with_values(c->store, out, -1, C_ICON, shown,
                                       C_NAME, name, C_ISDIR, isdir, C_FILE, child, C_SORT, key,
                                       C_MTIME, mtime, C_SIZE, (guint64) g_file_info_get_size(info),
-                                      C_EXT, ext, C_LINK, link, -1);
+                                      C_EXT, ext, C_LINK, link, C_DEAD, dead, -1);
     if (shown)
         g_object_unref(shown);
     g_free(ext);
@@ -1471,7 +1476,7 @@ Column *column_new(Win *w, GFile *gfile, GPtrArray *chain)
     c->drag_start = -1;
     c->store = gtk_list_store_new(C_N, G_TYPE_ICON, G_TYPE_STRING, G_TYPE_BOOLEAN, G_TYPE_FILE,
                                   G_TYPE_STRING, G_TYPE_INT64, G_TYPE_UINT64, G_TYPE_STRING, G_TYPE_BOOLEAN,
-                                  G_TYPE_INT);
+                                  G_TYPE_INT, G_TYPE_BOOLEAN);
     char *own = g_file_get_path(gfile);
     c->custom = sorting_get(own, &c->sort);
     g_free(own);

@@ -270,6 +270,17 @@ GIcon *link_icon(GIcon *icon)
     return out;
 }
 
+GIcon *dead_link_icon(GIcon *icon)
+{
+    static const char *const NAMES[] = { "emblem-important", "dialog-warning", "emblem-symbolic-link", NULL };
+    GIcon *mark = g_themed_icon_new_from_names((char **) NAMES, -1);
+    GEmblem *em = g_emblem_new(mark);
+    GIcon *out = g_emblemed_icon_new(icon, em);
+    g_object_unref(em);
+    g_object_unref(mark);
+    return out;
+}
+
 /* ---- walking a folder tree (permissions for everything inside) ----------------------------- */
 static void walk_dir(int dfd, const char *rel, dev_t dev, TreeFn fn, TreeFail fail, gpointer data,
                      GCancellable *cancel)

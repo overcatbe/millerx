@@ -45,7 +45,8 @@ enum { TSIZE_SMALL, TSIZE_MEDIUM, TSIZE_LARGE, TSIZE_TINY };  /* gallery tiles: 
 
 /* list store columns */
 GIcon *link_icon(GIcon *icon);
-enum { C_ICON, C_NAME, C_ISDIR, C_FILE, C_SORT, C_MTIME, C_SIZE, C_EXT, C_LINK, C_GIT, C_N };
+GIcon *dead_link_icon(GIcon *icon);   /* a link to nothing: a warning emblem instead of the arrow */
+enum { C_ICON, C_NAME, C_ISDIR, C_FILE, C_SORT, C_MTIME, C_SIZE, C_EXT, C_LINK, C_GIT, C_DEAD, C_N };
 enum { GIT_CLEAN, GIT_NEW, GIT_CHANGED };   /* C_GIT: a name's colour (git.c) */
 
 /* ---- settings (settings.c) --------------------------------------------- */

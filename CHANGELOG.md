@@ -1,5 +1,10 @@
 # Changelog
 
+## Next
+
+- **Links to nothing are shown as such** (thanks, brobr): a link whose target is gone or moved has a
+  greyed name and a warning emblem, and the preview says where it pointed ("Points to: … (missing)").
+
 ## 0.9.9 (2026-12-10)
 
 - **Folder sizes on demand** (thanks, random_guy): a folder's size and file count in the preview are
