@@ -4,7 +4,11 @@ A small, native file browser with **Miller columns**: every folder from `/` down
 where you are sits in its own column, and the selected file is previewed on the right.
 Like a mind map of your disk. Written in C with GTK 3 and GIO.
 
-> **New in 0.9.9:** **folder sizes on demand**: a huge folder stops counting after 2 seconds or
+> **New in 0.9.9.1:** **sizes short** ("122.5 GB", the exact bytes on hover) · **Count all can be
+> stopped** (thanks, random_guy) · **links to nothing** greyed with a warning emblem, and a link or a
+> paste onto their name no longer fails · Keep both: "name (2).ext" (thanks, brobr)
+>
+> **0.9.9:** **folder sizes on demand**: a huge folder stops counting after 2 seconds or
 > 100 000 files and offers **Count all**, disks mounted inside only count then, and Settings → Look →
 > **Folder sizes** says where it counts by itself · **F9** (or the button beside Menu) **folds the
 > columns** on the way to where you work into a narrow strip (thanks, random_guy)
@@ -16,10 +20,6 @@ Like a mind map of your disk. Written in C with GTK 3 and GIO.
 > **0.9.7:** **a trash button in the toolbar** with **a cat** for an icon: asleep while
 > the trash is empty, being sick when it's full (thanks, brobr) · **Settings → Trash** · Settings →
 > Folders → **All back to normal…**
->
-> **0.9.6:** **Details works in a root window** too (thanks, random_guy) · sorting
-> no longer reloads the whole preview, only its files · 0.9.5.3: the
-> **Details list** reaches the preview's edges, without a dark frame.
 >
 > Older releases, and all the details: [CHANGELOG](CHANGELOG.md).
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## Next
+## 0.9.9.1 (2026-12-11)
 
 - **Sizes short, exact on hover** (thanks, random_guy): the preview says "122.5 GB" instead of
   "122.5 GB (122 456 789 012 bytes)", so the line doesn't wrap beside Count all; the exact number of

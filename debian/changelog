@@ -1,3 +1,14 @@
+millerx (0.9.9.1) unstable; urgency=medium
+
+  * Sizes in the preview short ("122.5 GB"), the exact bytes on hover.
+  * Count all can be stopped: the button says Stop while it counts, what's
+    counted so far stays.
+  * Links to nothing: greyed with a warning emblem, and they count as there
+    (a link or a paste onto their name no longer fails or goes over them).
+  * Keep both and links onto a taken name: "name (2).ext".
+
+ -- overcatbe <1771834+overcatbe@users.noreply.github.com>  Fri, 11 Dec 2026 08:50:14 +0200
+
 millerx (0.9.9) unstable; urgency=medium
 
   * Folder sizes on demand: huge folders stop at 2 seconds or 100 000 files

@@ -66,6 +66,11 @@
   </keywords>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.9.9.1" date="2026-12-11">
+      <description>
+        <p>Sizes in the preview are short ("122.5 GB"), the exact bytes on hover. Count all can be stopped: its button says Stop while it counts, and what's counted so far stays. Links to nothing are greyed with a warning emblem and count as there: a link or a paste onto their name no longer fails or goes over them unasked. Keep both names it "name (2).ext".</p>
+      </description>
+    </release>
     <release version="0.9.9" date="2026-12-10">
       <description>
         <p>Folder sizes on demand: a huge folder stops counting after 2 seconds or 100 000 files and offers Count all; disks mounted inside are only counted then; Settings → Look → Folder sizes (Always, Not in network folders, Never). F9, or the button beside Menu, folds the columns on the way to where you work into a narrow strip.</p>

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: millerx\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 17:29+0200\n"
+"POT-Creation-Date: 2026-12-11 08:38+0200\n"
 "PO-Revision-Date: 2026-11-23 08:30+0200\n"
 "Last-Translator: overcatbe\n"
 "Language-Team: LOLCAT\n"
@@ -63,46 +63,46 @@ msgstr "%s: IT CHANGD WHILE IT WUZ PACKD"
 msgid "Finishing the archive"
 msgstr "CLOSIN TEH TREAT TIN"
 
-#: src/column.c:189 src/column.c:382 src/window.c:679
+#: src/column.c:194 src/column.c:387 src/window.c:679
 #, c-format
 msgid "%s: %d item"
 msgid_plural "%s: %d items"
 msgstr[0] "%s: %d FING"
 msgstr[1] "%s: %d FINGZ"
 
-#: src/column.c:872
+#: src/column.c:877
 #, c-format
 msgid "Jump: %s"
 msgstr "POUNCIN TO: %s"
 
-#: src/column.c:874
+#: src/column.c:879
 #, c-format
 msgid "Jump: %s (no match)"
 msgstr "POUNCIN TO: %s (NOTHIN DERE. BAP AIR.)"
 
-#: src/column.c:931
+#: src/column.c:936
 msgid "Inside a trashed folder: delete the whole folder, or put it back first"
 msgstr ""
 "DIS BOX IZ IN TEH LITTERBOX. DELETE TEH WHOLE BOX FUREVER, OR BRING IT BACK "
 "FURST."
 
-#: src/column.c:1190
+#: src/column.c:1200
 msgid "Couldn't make the link"
 msgstr "CANT MAEK TEH SHORTCUT. IT RAN AWAY."
 
-#: src/column.c:1216
+#: src/column.c:1226
 msgid "Copy here"
 msgstr "COPY HERE PLZ"
 
-#: src/column.c:1216
+#: src/column.c:1226
 msgid "Move here"
 msgstr "MOOV HERE"
 
-#: src/column.c:1216
+#: src/column.c:1226
 msgid "Link here"
 msgstr "SHORTCUT HERE"
 
-#: src/column.c:1224 src/dialogs.c:28 src/dialogs.c:90 src/dialogs.c:469
+#: src/column.c:1234 src/dialogs.c:28 src/dialogs.c:90 src/dialogs.c:469
 #: src/dialogs.c:1410 src/git.c:190 src/net.c:509 src/net.c:931 src/netset.c:45
 #: src/netset.c:215 src/netset.c:651 src/netstore.c:222 src/udisks.c:561
 #: src/window.c:306 src/window.c:317 src/window.c:1028 src/window.c:1071
@@ -111,29 +111,29 @@ msgstr "SHORTCUT HERE"
 msgid "Cancel"
 msgstr "DO NOT WANT"
 
-#: src/column.c:1349 src/sorting.c:145
+#: src/column.c:1359 src/sorting.c:145
 msgid "name"
 msgstr "name"
 
-#: src/column.c:1350
+#: src/column.c:1360
 msgid "size"
 msgstr "chonk"
 
 #. largest first
-#: src/column.c:1351
+#: src/column.c:1361
 msgid "newest"
 msgstr "newest"
 
 #. deleted last first
-#: src/column.c:1352
+#: src/column.c:1362
 msgid "oldest"
 msgstr "oldest"
 
-#: src/column.c:1380
+#: src/column.c:1390
 msgid "Sort:"
 msgstr "LINE UP BY:"
 
-#: src/column.c:1524 src/dialogs.c:1628 src/preview.c:948 src/window.c:2377
+#: src/column.c:1534 src/dialogs.c:1628 src/preview.c:949 src/window.c:2377
 msgid "Sort by name again"
 msgstr "BACK TO NAMEZ"
 
@@ -240,7 +240,7 @@ msgstr "CHANGE IT"
 
 #. folders as the folder is; files the same without x (a folder needs x to be entered, a file
 #. * usually shouldn't have it) and without setuid, setgid, sticky
-#: src/dialogs.c:478 src/preview.c:2183
+#: src/dialogs.c:478 src/preview.c:2206
 msgid "Files"
 msgstr "FILEZ"
 
@@ -282,7 +282,7 @@ msgstr "SNIFFIN %s"
 msgid "Close"
 msgstr "KTHXBYE"
 
-#: src/dialogs.c:606 src/dialogs.c:1622 src/preview.c:1632 src/preview.c:2316
+#: src/dialogs.c:606 src/dialogs.c:1622 src/preview.c:1633 src/preview.c:2339
 #: src/window.c:2358
 msgid "Type"
 msgstr "KIND"
@@ -297,7 +297,7 @@ msgstr "DOOR TO"
 
 #. the folders' contents counted in the background, the files' added
 #: src/dialogs.c:621 src/dialogs.c:646 src/dialogs.c:1170 src/dialogs.c:1182
-#: src/dialogs.c:2005 src/preview.c:154 src/preview.c:1631
+#: src/dialogs.c:2005 src/preview.c:155 src/preview.c:1632
 msgid "Size"
 msgstr "CHONK"
 
@@ -309,7 +309,7 @@ msgstr "COUNTIN TEH FINGZ …"
 msgid "Free space"
 msgstr "ROOM LEFT FOR MOAR"
 
-#: src/dialogs.c:649 src/preview.c:1633 src/preview.c:2326
+#: src/dialogs.c:649 src/preview.c:1634 src/preview.c:2354
 msgid "Modified"
 msgstr "LAST POKED"
 
@@ -322,7 +322,7 @@ msgid "Created"
 msgstr "BORNED"
 
 #: src/dialogs.c:665 src/dialogs.c:682 src/dialogs.c:1186 src/dialogs.c:1194
-#: src/preview.c:1635 src/preview.c:2355
+#: src/preview.c:1636 src/preview.c:2383
 msgid "Owner"
 msgstr "HOOMAN"
 
@@ -366,7 +366,7 @@ msgstr "EVRYTHING INSIDE…"
 msgid "Set the permissions of all files and folders in this folder"
 msgstr "SET WHO CAN HAZ FOR ALL FILEZ AN BOXEZ IN DIS BOX"
 
-#: src/dialogs.c:726 src/dialogs.c:1238 src/preview.c:1634 src/preview.c:2346
+#: src/dialogs.c:726 src/dialogs.c:1238 src/preview.c:1635 src/preview.c:2374
 msgid "Permissions"
 msgstr "WHO CAN HAZ"
 
@@ -616,7 +616,7 @@ msgstr ""
 msgid "None. Right-click a folder → Sort … to give it its own order."
 msgstr ""
 
-#: src/dialogs.c:1619 src/netset.c:231 src/preview.c:1616 src/window.c:2357
+#: src/dialogs.c:1619 src/netset.c:231 src/preview.c:1617 src/window.c:2357
 msgid "Name"
 msgstr "NAME"
 
@@ -869,12 +869,12 @@ msgid "Show names under thumbnails"
 msgstr "PUT NAMEZ UNDER TEH TINY PIX"
 
 #. TRANSLATORS: the toggle on top of a folder's preview: its files as thumbnails …
-#: src/dialogs.c:1962 src/dialogs.c:1965 src/preview.c:932
+#: src/dialogs.c:1962 src/dialogs.c:1965 src/preview.c:933
 msgid "Gallery"
 msgstr "PIX PARADE"
 
 #. TRANSLATORS: … or as a list with size, date and the rest
-#: src/dialogs.c:1966 src/preview.c:934
+#: src/dialogs.c:1966 src/preview.c:935
 msgid "Details"
 msgstr "DETAILZ"
 
@@ -2552,22 +2552,22 @@ msgstr "LOOK AGAIN (F5)"
 msgid "Drive connected: %s (drive button to open)"
 msgstr "DRIVE ARRIVED: %s (DRIVE BUTTON OPENS IT)"
 
-#: src/preview.c:159 src/preview.c:2125
+#: src/preview.c:160 src/preview.c:2140
 #, fuzzy
 msgid "Count"
 msgstr "MOUNT"
 
 #. a button, not a round dot
-#: src/preview.c:938
+#: src/preview.c:939
 msgid "How every folder shows its files here"
 msgstr ""
 
-#: src/preview.c:988
+#: src/preview.c:989
 msgid ""
 "No gallery as root (no thumbnails made by root): Details shows the files."
 msgstr ""
 
-#: src/preview.c:1939
+#: src/preview.c:1940
 #, c-format
 msgid ""
 "%llu entry:\n"
@@ -2582,7 +2582,7 @@ msgstr[1] ""
 "%llu FINGZ INSIDE:\n"
 "%s… AND %llu MOAR"
 
-#: src/preview.c:1943
+#: src/preview.c:1944
 #, c-format
 msgid ""
 "%llu entry:\n"
@@ -2598,44 +2598,49 @@ msgstr[1] ""
 "%s"
 
 #. not counted by itself: the names in it, Count beside the size
-#: src/preview.c:1961
+#: src/preview.c:1962
 #, fuzzy, c-format
 msgid "%llu here"
 msgid_plural "%llu here"
 msgstr[0] "%llu BOX"
 msgstr[1] "%llu BOXEZ"
 
-#: src/preview.c:1967
+#: src/preview.c:1970
+#, c-format
+msgid "Stopped: %s so far"
+msgstr ""
+
+#: src/preview.c:1971
 #, c-format
 msgid "Huge folder: %s so far"
 msgstr ""
 
-#: src/preview.c:1968
+#: src/preview.c:1972
 msgid " (without the disks inside)"
 msgstr ""
 
-#: src/preview.c:1975
+#: src/preview.c:1979
 #, fuzzy, c-format
 msgid "%llu here, over %llu file in total"
 msgid_plural "%llu here, over %llu files in total"
 msgstr[0] "%llu HERE, %llu FILE TOTAL%s"
 msgstr[1] "%llu HERE, %llu FILEZ TOTAL%s"
 
-#: src/preview.c:1978
+#: src/preview.c:1982
 #, fuzzy, c-format
 msgid "over %llu file in total"
 msgid_plural "over %llu files in total"
 msgstr[0] "%llu FILE TOTAL%s"
 msgstr[1] "%llu FILEZ TOTAL%s"
 
-#: src/preview.c:1981
+#: src/preview.c:1985
 #, c-format
 msgid "%llu here, %llu file in total%s"
 msgid_plural "%llu here, %llu files in total%s"
 msgstr[0] "%llu HERE, %llu FILE TOTAL%s"
 msgstr[1] "%llu HERE, %llu FILEZ TOTAL%s"
 
-#: src/preview.c:1984
+#: src/preview.c:1988
 #, c-format
 msgid "%llu file in total%s"
 msgid_plural "%llu files in total%s"
@@ -2643,24 +2648,32 @@ msgstr[0] "%llu FILE TOTAL%s"
 msgstr[1] "%llu FILEZ TOTAL%s"
 
 #. the rest on request
-#: src/preview.c:1989
+#: src/preview.c:1999
 #, fuzzy
 msgid "Count all"
 msgstr "FORGET ALL"
 
-#: src/preview.c:1990
+#: src/preview.c:2000
 msgid "Count everything in it, however long it takes"
 msgstr ""
 
-#: src/preview.c:1991
+#: src/preview.c:2001
 msgid "Count the disks mounted inside it too"
 msgstr ""
 
-#: src/preview.c:2126
+#: src/preview.c:2141
 msgid "Count its size and files (Settings → Look → Folder sizes)"
 msgstr ""
 
-#: src/preview.c:2178
+#: src/preview.c:2186 src/search.c:311
+msgid "Stop"
+msgstr "STAHP"
+
+#: src/preview.c:2187
+msgid "Stop counting: what's counted so far stays"
+msgstr ""
+
+#: src/preview.c:2201
 #, c-format
 msgid "<b>%u item selected</b>"
 msgid_plural "<b>%u items selected</b>"
@@ -2668,42 +2681,50 @@ msgstr[0] "<b>%u FING CLAIMED</b>"
 msgstr[1] "<b>%u FINGZ CLAIMED</b>"
 
 #. on a server: its address
-#: src/preview.c:2234 src/preview.c:2380
+#: src/preview.c:2257 src/preview.c:2408
 msgid "Where"
 msgstr "WHERE IT HIDES"
 
-#: src/preview.c:2236
+#: src/preview.c:2259
 msgid "Device"
 msgstr "DEVICE"
 
-#: src/preview.c:2238
+#: src/preview.c:2261
 msgid "File system"
 msgstr "FILE SYSTEM"
 
-#: src/preview.c:2247
+#: src/preview.c:2270
 #, c-format
 msgid "%s free of %s"
 msgstr "%s FREE OF %s"
 
-#: src/preview.c:2248
+#: src/preview.c:2271
 msgid "Space"
 msgstr "ROOM"
 
-#: src/preview.c:2251
+#: src/preview.c:2274
 msgid "Used"
 msgstr "TAKEN"
 
-#: src/preview.c:2321
+#: src/preview.c:2349
 msgid "Items"
 msgstr "FINGZ"
 
-#: src/preview.c:2365
+#: src/preview.c:2393
 msgid "Deleted from"
 msgstr "DUMPED FROM"
 
-#: src/preview.c:2373
+#: src/preview.c:2401
 msgid "Deleted"
 msgstr "DUMPED ON"
+
+#: src/preview.c:2419
+msgid " (missing)"
+msgstr ""
+
+#: src/preview.c:2420
+msgid "Points to"
+msgstr ""
 
 #: src/search.c:153
 msgid "in "
@@ -2739,10 +2760,6 @@ msgstr "ONLY BOXEZ ON DIS COMPUTR CAN BE SEARCHED"
 #: src/search.c:224
 msgid "searching…"
 msgstr "SNIFFIN…"
-
-#: src/search.c:311
-msgid "Stop"
-msgstr "STAHP"
 
 #: src/search.c:314
 msgid "Back to the columns (Escape)"
@@ -2932,17 +2949,14 @@ msgstr "IT NOT THAR NO MOAR."
 msgid "The system runs from this disk: it can't be switched off."
 msgstr "TEH SYSTEM RUNS FROM DIS DISK: CANT SWITCH IT OFF."
 
-#: src/util.c:49
+#: src/util.c:112
 #, c-format
-msgid "%s (copy)%s"
-msgstr "%s (COPY CAT)%s"
+msgid "%s byte"
+msgid_plural "%s bytes"
+msgstr[0] ""
+msgstr[1] ""
 
-#: src/util.c:50
-#, c-format
-msgid "%s (copy %d)%s"
-msgstr "%s (COPY CAT %d)%s"
-
-#: src/util.c:100
+#: src/util.c:130
 #, c-format
 msgid "%s (%s bytes)"
 msgstr "%s (%s bytes)"
@@ -3636,6 +3650,14 @@ msgstr "FILEZ IZ STILL BEIN DELETD. RESTART WEN DAT IZ DONE."
 #: src/window.c:3255
 msgid "Couldn't restart millerX"
 msgstr "millerX NO COME BAK. FOOD BOWL EMPTY."
+
+#, c-format
+#~ msgid "%s (copy)%s"
+#~ msgstr "%s (COPY CAT)%s"
+
+#, c-format
+#~ msgid "%s (copy %d)%s"
+#~ msgstr "%s (COPY CAT %d)%s"
 
 #~ msgid "details"
 #~ msgstr "TEH DETAILZ"
