@@ -2,6 +2,11 @@
 
 ## Next
 
+- **Links onto a link to nothing** (thanks, brobr): a link whose target is gone made its name look
+  free, so a new link of that name failed ("File exists"), and a paste or Put back could go over it
+  without asking. A dead link counts as there now: a new link gets "name (2).ext", a paste asks.
+- **"Keep both" names it "name (2).ext"**, then (3) …, as other programs do; it was "name (copy).ext".
+  A link made where the name is taken gets the same.
 - **Links to nothing are shown as such** (thanks, brobr): a link whose target is gone or moved has a
   greyed name and a warning emblem, and the preview says where it pointed ("Points to: … (missing)").
 

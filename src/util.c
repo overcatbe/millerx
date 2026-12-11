@@ -33,7 +33,21 @@ gboolean device_of(GFile *f, dev_t *dev)
     return ok;
 }
 
-/* name (copy).ext, name (copy 2).ext, ... that doesn't exist yet in folder */
+/* a name is taken when anything has it, a link too, even one that points to nothing:
+ * g_file_query_exists() follows links, so a dead link looked free and a link, copy or rename
+ * onto its name failed or went over it without asking */
+gboolean file_taken(GFile *f)
+{
+    GFileInfo *i = g_file_query_info(f, G_FILE_ATTRIBUTE_STANDARD_TYPE, G_FILE_QUERY_INFO_NOFOLLOW_SYMLINKS,
+                                     NULL, NULL);
+    if (!i)
+        return FALSE;
+    g_object_unref(i);
+    return TRUE;
+}
+
+/* name (2).ext, name (3).ext, ... that doesn't exist yet in folder (the number before the extension,
+ * so the file keeps its type) */
 GFile *unique_child(GFile *folder, const char *name)
 {
     const char *dot = strrchr(name, '.');
@@ -45,12 +59,11 @@ GFile *unique_child(GFile *folder, const char *name)
         base = g_strndup(name, dot - name);
         ext = g_strdup(dot);
     }
-    for (int n = 1;; n++) {
-        char *cand = n == 1 ? g_strdup_printf(_("%s (copy)%s"), base, ext)
-                            : g_strdup_printf(_("%s (copy %d)%s"), base, n, ext);
+    for (int n = 2;; n++) {
+        char *cand = g_strdup_printf("%s (%d)%s", base, n, ext);
         GFile *child = g_file_get_child(folder, cand);
         g_free(cand);
-        if (!g_file_query_exists(child, NULL)) {
+        if (!file_taken(child)) {
             g_free(base);
             g_free(ext);
             return child;

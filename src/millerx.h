@@ -123,6 +123,8 @@ char *file_path(GFile *f);                       /* path, or uri for non-local f
 gboolean is_dir(GFile *f, gboolean follow);
 gboolean device_of(GFile *f, dev_t *dev);
 GFile *unique_child(GFile *folder, const char *name);
+gboolean file_taken(GFile *f);                  /* something has that name, a link to nothing too */
+GFile *free_child(GFile *folder, const char *name);   /* "name", else "name (2)" … (job.c; folders) */
 gboolean delete_tree(GFile *f, GCancellable *cancel, GError **err);
 char *format_size_full(guint64 n);              /* "1.2 MB (1 234 567 bytes)" */
 gboolean is_archive_type(const char *ct);

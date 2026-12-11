@@ -335,7 +335,7 @@ static gboolean copy_tree(Job *j, GFile *src, GFile *dst, gboolean replace, GErr
     }
     GFileCopyFlags flags = COPY_FLAGS;
     GFile *target = g_object_ref(dst);
-    if (g_file_query_exists(dst, NULL)) {
+    if (file_taken(dst)) {
         if (!replace) {
             Choice c = ask(j, src, dst, FALSE);
             if (c == CH_SKIP) {
@@ -391,7 +391,7 @@ static gboolean one(Job *j, GFile *src, GError **err)
     }
     GFile *target = g_file_get_child(dest, base);
     gboolean replace = FALSE;
-    if (g_file_query_exists(target, NULL)) {
+    if (file_taken(target)) {
         gboolean both_dirs = is_dir(src, FALSE) && is_dir(target, FALSE);
         Choice c = ask(j, src, target, both_dirs);
         if (c == CH_SKIP || c == CH_CANCEL) {
@@ -488,10 +488,10 @@ static const char *arc_password(gpointer data, gboolean again)
 }
 
 /* "name", or "name (2)", "name (3)", … whichever is free in folder */
-static GFile *free_child(GFile *folder, const char *name)
+GFile *free_child(GFile *folder, const char *name)
 {
     GFile *f = g_file_get_child(folder, name);
-    for (int n = 2; g_file_query_exists(f, NULL); n++) {
+    for (int n = 2; file_taken(f); n++) {
         g_object_unref(f);
         char *cand = g_strdup_printf("%s (%d)", name, n);
         f = g_file_get_child(folder, cand);

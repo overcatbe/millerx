@@ -674,7 +674,7 @@ void win_restore(Win *w, GList *files)
             g_file_make_directory_with_parents(parent, NULL, NULL);
         gboolean go = TRUE;
         GFile *aside = NULL;                /* Replace: the old one waits here until the new one is in */
-        if (g_file_query_exists(dest, NULL)) {
+        if (file_taken(dest)) {
             Choice ch = for_all ? all : dialog_conflict(w, l->data, dest, FALSE, &for_all);
             if (for_all)
                 all = ch;

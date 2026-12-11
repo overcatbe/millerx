@@ -1172,7 +1172,8 @@ static void drop_free(Drop *d)
     g_free(d);
 }
 
-/* symbolic links in the target, one per item, pointing at where it is */
+/* symbolic links in the target, one per item, pointing at where it is; a name already there (a
+ * link to nothing too): "name (2).ext" */
 static void link_into(Win *w, GList *srcs, GFile *target)
 {
     int failed = 0;
@@ -1180,6 +1181,10 @@ static void link_into(Win *w, GList *srcs, GFile *target)
     for (GList *l = srcs; l; l = l->next) {
         char *src = g_file_get_path(l->data), *base = g_file_get_basename(l->data);
         GFile *dest = g_file_get_child(target, base);
+        if (file_taken(dest)) {
+            g_object_unref(dest);
+            dest = unique_child(target, base);
+        }
         GError *err = NULL;
         if (!src || !g_file_make_symbolic_link(dest, src, NULL, &err)) {
             failed++;

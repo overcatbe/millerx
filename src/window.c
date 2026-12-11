@@ -1545,7 +1545,7 @@ static GFile *rename_file(Win *w, GFile *f)
     char *name = win_ask_name(w, _("Rename"), old, TRUE);
     if (name && strcmp(name, old)) {
         GFile *parent = g_file_get_parent(f), *exist = g_file_get_child(parent, name);
-        if (g_file_query_exists(exist, NULL)) {
+        if (file_taken(exist)) {
             char *msg = g_strdup_printf(_("“%s” already exists."), name);
             win_error(w, _("Couldn't rename"), msg);
             g_free(msg);
@@ -2070,7 +2070,7 @@ static void compress_dialog(Win *w, GList *files)
             problem = g_strdup(_("The name can't be empty or contain “/”."));
         else if (inside_sources(to, files))
             problem = g_strdup(_("The archive can't be saved inside what it packs. Pick another folder."));
-        else if (g_file_query_exists(out, NULL))
+        else if (file_taken(out))
             problem = g_strdup_printf(_("“%s” already exists. Pick another name."), full);
         if (problem) {
             gtk_label_set_text(GTK_LABEL(k.hint), problem);
