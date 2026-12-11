@@ -2,6 +2,11 @@
 
 ## Next
 
+- **Sizes short, exact on hover** (thanks, random_guy): the preview says "122.5 GB" instead of
+  "122.5 GB (122 456 789 012 bytes)", so the line doesn't wrap beside Count all; the exact number of
+  bytes shows when the mouse rests on it.
+- **Count all can be stopped** (thanks, random_guy): while it counts, its button says Stop; what's
+  counted so far stays ("Stopped: 8.1 GB so far"), and Count all is there again.
 - **Links onto a link to nothing** (thanks, brobr): a link whose target is gone made its name look
   free, so a new link of that name failed ("File exists"), and a paste or Put back could go over it
   without asking. A dead link counts as there now: a new link gets "name (2).ext", a paste asks.

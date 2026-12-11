@@ -127,6 +127,7 @@ gboolean file_taken(GFile *f);                  /* something has that name, a li
 GFile *free_child(GFile *folder, const char *name);   /* "name", else "name (2)" … (job.c; folders) */
 gboolean delete_tree(GFile *f, GCancellable *cancel, GError **err);
 char *format_size_full(guint64 n);              /* "1.2 MB (1 234 567 bytes)" */
+char *format_bytes_exact(guint64 n);            /* "1 234 567 bytes" */
 gboolean is_archive_type(const char *ct);
 /* the gate: g_file_query_info, with the type corrected by the content when Recognise files says so */
 GFileInfo *mx_query_info(GFile *f, const char *attrs, GFileQueryInfoFlags flags, GCancellable *cancel, GError **err);
@@ -234,6 +235,7 @@ struct Preview {
     guint grid_refresh;
     GtkWidget *dir_size_l, *dir_count_l;   /* the shown folder's Size and Items rows (refs) */
     guint sizes_gen;                 /* only the newest count may write the rows */
+    gint sizes_stop;                 /* Stop pressed: the count with this number ends, its result stays */
     gboolean header_narrow;          /* icon above the details (narrow pane) instead of beside */
     guint header_idle;
     char *drag_path;                 /* thumbnail pressed with button 1, until it drags or lets go */

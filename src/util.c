@@ -97,6 +97,23 @@ gboolean delete_tree(GFile *f, GCancellable *cancel, GError **err)
     return g_file_delete(f, cancel, err);
 }
 
+/* the exact count, thousands apart: "122 456 789 012 bytes" (the preview's sizes on hover) */
+char *format_bytes_exact(guint64 n)
+{
+    char digits[32];
+    g_snprintf(digits, sizeof digits, "%" G_GUINT64_FORMAT, n);
+    GString *s = g_string_new(NULL);
+    int len = strlen(digits);
+    for (int i = 0; i < len; i++) {
+        if (i && (len - i) % 3 == 0)
+            g_string_append_c(s, ' ');
+        g_string_append_c(s, digits[i]);
+    }
+    char *r = g_strdup_printf(ngettext("%s byte", "%s bytes", n), s->str);
+    g_string_free(s, TRUE);
+    return r;
+}
+
 char *format_size_full(guint64 n)
 {
     char *h = g_format_size(n);

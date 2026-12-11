@@ -36,6 +36,7 @@ typedef struct {
     guint64 total, files, items;
     gboolean running;
     gboolean cut;          /* sizes: stopped at a limit (a huge folder) */
+    gboolean stopped;      /* sizes: stopped by Stop: what's counted so far stays */
     int other_disks;       /* sizes: disks mounted inside, left out */
 } Bg;
 
@@ -1963,8 +1964,11 @@ static gboolean set_sizes(gpointer data)
             gtk_label_set_text(GTK_LABEL(b->count_label), cnt);
             g_free(cnt);
         } else {
-            char *size = format_size_full(b->total);
-            char *txt = b->cut && !b->running ? g_strdup_printf(_("Huge folder: %s so far"), size)
+            char *size = g_format_size(b->total), *exact = format_bytes_exact(b->total);
+            gtk_widget_set_tooltip_text(b->size_label, exact);     /* short on the row, exact on hover */
+            g_free(exact);
+            char *txt = b->stopped && !b->running ? g_strdup_printf(_("Stopped: %s so far"), size)
+                        : b->cut && !b->running ? g_strdup_printf(_("Huge folder: %s so far"), size)
                         : g_strconcat(size, b->running ? " …" : b->other_disks ? _(" (without the disks inside)") : "",
                                       NULL);
             gtk_label_set_text(GTK_LABEL(b->size_label), txt);
@@ -1985,6 +1989,12 @@ static gboolean set_sizes(gpointer data)
                                            b->files), (unsigned long long) b->files, more);
             gtk_label_set_text(GTK_LABEL(b->count_label), cnt);
             g_free(cnt);
+            if (btn && !b->running) {       /* counted (or stopped): Stop is Count all again, or gone */
+                g_object_set_data(G_OBJECT(btn), "counting", NULL);
+                gtk_widget_set_sensitive(btn, TRUE);
+                if (!b->cut && !b->other_disks)
+                    gtk_widget_hide(btn);
+            }
             if (btn && !b->running && (b->cut || b->other_disks)) {   /* the rest on request */
                 gtk_button_set_label(GTK_BUTTON(btn), _("Count all"));
                 gtk_widget_set_tooltip_text(btn, b->cut ? _("Count everything in it, however long it takes")
@@ -2062,6 +2072,11 @@ static gpointer sizes_thread(gpointer data)
     while (stack->len) {
         if (!bg_current(b) || b->gen != (guint) g_atomic_int_get((gint *) &b->p->sizes_gen))
             break;
+        if ((guint) g_atomic_int_get(&b->p->sizes_stop) == b->gen) {   /* Stop: what we have stays */
+            b->cut = TRUE;
+            b->stopped = TRUE;
+            break;
+        }
         if (b->how == COUNT_AUTO && (entries > HUGE_ENTRIES ||
                                      g_get_monotonic_time() - began > HUGE_SECONDS * G_USEC_PER_SEC)) {
             b->cut = TRUE;          /* a huge one: what we have so far, and Count all */
@@ -2150,9 +2165,15 @@ static void start_sizes(Preview *p, GPtrArray *paths, GtkWidget *size_l, GtkWidg
                     first && counts_itself(single_dir ? single_dir : first) ? COUNT_AUTO : COUNT_HERE);
 }
 
-/* Count / Count all: everything, however long it takes (it still stops when you go elsewhere) */
+/* Count / Count all: everything, however long it takes (it still stops when you go elsewhere);
+ * while it counts the button says Stop (random_guy): it ends there, what's counted so far stays */
 static void on_count(GtkButton *btn, Preview *p)
 {
+    if (g_object_get_data(G_OBJECT(btn), "counting")) {
+        g_atomic_int_set(&p->sizes_stop, (gint) p->sizes_gen);
+        gtk_widget_set_sensitive(GTK_WIDGET(btn), FALSE);      /* until the count says it stopped */
+        return;
+    }
     GtkWidget *size_l = g_object_get_data(G_OBJECT(btn), "size-label");
     GtkWidget *count_l = g_object_get_data(G_OBJECT(btn), "count-label");
     GPtrArray *keep = g_object_get_data(G_OBJECT(btn), "paths");
@@ -2162,7 +2183,9 @@ static void on_count(GtkButton *btn, Preview *p)
     GPtrArray *paths = g_ptr_array_new_with_free_func(g_free);
     for (guint i = 0; i < keep->len; i++)
         g_ptr_array_add(paths, g_strdup(g_ptr_array_index(keep, i)));
-    gtk_widget_hide(GTK_WIDGET(btn));
+    gtk_button_set_label(btn, _("Stop"));
+    gtk_widget_set_tooltip_text(GTK_WIDGET(btn), _("Stop counting: what's counted so far stays"));
+    g_object_set_data(G_OBJECT(btn), "counting", GINT_TO_POINTER(1));
     gtk_label_set_text(GTK_LABEL(size_l), "…");
     gtk_label_set_text(GTK_LABEL(count_l), "…");
     start_sizes_how(p, paths, size_l, count_l, dir, COUNT_ALL);
@@ -2315,9 +2338,14 @@ void preview_show_file(Preview *p, GFile *f)
     char *desc = *ct ? g_content_type_get_description(ct) : g_strdup("?");
     row(p, r++, _("Type"), desc);
     g_free(desc);
-    char *sz = isdir ? g_strdup("…") : format_size_full(g_file_info_get_size(info));
+    char *sz = isdir ? g_strdup("…") : g_format_size(g_file_info_get_size(info));
     GtkWidget *size_l = size_row(p, r++, sz);
     g_free(sz);
+    if (!isdir) {                          /* short on the row, exact on hover */
+        char *exact = format_bytes_exact(g_file_info_get_size(info));
+        gtk_widget_set_tooltip_text(size_l, exact);
+        g_free(exact);
+    }
     GtkWidget *count_l = isdir ? row(p, r++, _("Items"), "…") : NULL;
     GDateTime *mt = g_file_info_get_modification_date_time(info);
     if (mt) {
