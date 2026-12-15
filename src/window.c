@@ -3046,6 +3046,14 @@ Win *win_new(GtkApplication *app, GFile *start)
     gtk_menu_shell_append(GTK_MENU_SHELL(main_menu), mi);
     gtk_widget_show_all(main_menu);
     GtkWidget *menu_btn = menu_button(main_menu, "open-menu", "Menu");
+    /* Search, after the location: the same as Ctrl+F and ☰ → Search here… */
+    static const char *const FIND_ICONS[] = { "edit-find", "system-search", NULL };
+    GIcon *sic = g_themed_icon_new_from_names((char **) FIND_ICONS, -1);
+    GtkWidget *find = gtk_button_new();
+    gtk_button_set_image(GTK_BUTTON(find), gtk_image_new_from_gicon(sic, GTK_ICON_SIZE_BUTTON));
+    g_object_unref(sic);
+    gtk_widget_set_tooltip_text(find, _("Search here (Ctrl+F)"));
+    g_signal_connect_swapped(find, "clicked", G_CALLBACK(search_open), w);
     /* Fold, beside Menu: the same as F9, lit while folded */
     static const char *const FOLD_ICONS[] = { "view-left-close", "go-first", "pan-start-symbolic", NULL };
     GIcon *fic = g_themed_icon_new_from_names((char **) FOLD_ICONS, -1);
@@ -3062,6 +3070,7 @@ Win *win_new(GtkApplication *app, GFile *start)
     for (guint i = 0; i < G_N_ELEMENTS(btns); i++)
         gtk_box_pack_start(GTK_BOX(bar), btns[i], FALSE, FALSE, 0);
     gtk_box_pack_start(GTK_BOX(bar), w->location, TRUE, TRUE, 0);
+    gtk_box_pack_start(GTK_BOX(bar), find, FALSE, FALSE, 0);
     gtk_box_pack_start(GTK_BOX(bar), w->fold_button, FALSE, FALSE, 0);
     gtk_box_pack_start(GTK_BOX(bar), menu_btn, FALSE, FALSE, 0);
 
