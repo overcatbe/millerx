@@ -4,7 +4,10 @@ A small, native file browser with **Miller columns**: every folder from `/` down
 where you are sits in its own column, and the selected file is previewed on the right.
 Like a mind map of your disk. Written in C with GTK 3 and GIO.
 
-> **New in 0.9.9.1:** **sizes short** ("122.5 GB", the exact bytes on hover) · **Count all can be
+> **New in 0.9.9.2:** a **Search button** after the location bar · the **location bar suggests**
+> what's on disk as you type a path, **Tab** fills in as a shell does (thanks, random_guy)
+>
+> **0.9.9.1:** **sizes short** ("122.5 GB", the exact bytes on hover) · **Count all can be
 > stopped** (thanks, random_guy) · **links to nothing** greyed with a warning emblem, and a link or a
 > paste onto their name no longer fails · Keep both: "name (2).ext" (thanks, brobr)
 >
@@ -16,10 +19,6 @@ Like a mind map of your disk. Written in C with GTK 3 and GIO.
 > **0.9.8:** **the trash of network disks** (NFS, SMB, SSHFS) counts and shows, never
 > holding a window · the trash button's right click works · **Compare**: the older file is the old
 > one, **Swap**, **Save as .diff…** (thanks, brobr)
->
-> **0.9.7:** **a trash button in the toolbar** with **a cat** for an icon: asleep while
-> the trash is empty, being sick when it's full (thanks, brobr) · **Settings → Trash** · Settings →
-> Folders → **All back to normal…**
 >
 > Older releases, and all the details: [CHANGELOG](CHANGELOG.md).
 
@@ -103,7 +102,7 @@ millerX carries his name.
   Settings → **Trash** takes the button or the bookmark line away, or gives you a plain bin. It opens in a window of its own (close it and you are back) with the trash of
   every disk, read by millerX itself (no GVfs needed), sorted by name or with its buttons by size, newest or oldest deleted; the preview says where each item came from and when it was deleted, right-click puts items
   back, deletes them for good or empties the trash.
-- **Search** (Ctrl+F): names with the typed text in, in this folder and every folder below it,
+- **Search** (Ctrl+F, or the button after the location bar): names with the typed text in, in this folder and every folder below it,
   upper/lower case alike, nearest first. Pick one to see it in the preview, Enter opens it in the
   columns, Escape goes back. Hidden files only when they are shown.
 - **Computer column** (the computer button, Alt+/): all your disks with free space and a fill bar,
@@ -272,7 +271,7 @@ fast and clear, it leaves some things out on purpose:
 | Ctrl+B | the bookmarks menu (the Trash is its last line; it has a toolbar button too) |
 | Ctrl+D | bookmark this folder |
 | Ctrl+H | show hidden files (also ☰ → Show hidden files); a folder you type or bookmark shows even when they are hidden |
-| Ctrl+L | location bar |
+| Ctrl+L | location bar (what's on disk shows as you type; Tab fills in) |
 | Ctrl+F | search here (Escape: back to the columns) |
 | Esc | unselect everything in this column |
 | Alt+Enter | properties |

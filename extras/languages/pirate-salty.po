@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: millerx\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 08:38+0200\n"
+"POT-Creation-Date: 2026-12-15 05:33+0200\n"
 "PO-Revision-Date: 2026-11-23 08:30+0200\n"
 "Last-Translator: overcatbe\n"
 "Language-Team: Pirate (salty)\n"
@@ -108,7 +108,7 @@ msgstr "Lash a line here"
 #: src/netset.c:215 src/netset.c:651 src/netstore.c:222 src/udisks.c:561
 #: src/window.c:306 src/window.c:317 src/window.c:1028 src/window.c:1071
 #: src/window.c:1120 src/window.c:1208 src/window.c:1885 src/window.c:1991
-#: src/window.c:3096
+#: src/window.c:3106
 msgid "Cancel"
 msgstr "Belay that!"
 
@@ -3590,7 +3590,7 @@ msgstr "Mark this port"
 msgid "Properties…"
 msgstr "Inspect…"
 
-#: src/window.c:2526 src/window.c:3034
+#: src/window.c:2526 src/window.c:3035
 msgid "Show hidden files"
 msgstr "Reveal stashed charts"
 
@@ -3617,73 +3617,78 @@ msgstr[1] ""
 msgid "Trash: empty"
 msgstr ""
 
-#: src/window.c:3000
+#. what's on disk under it as you type; Tab fills in
+#: src/window.c:3001
 msgid "Parent folder (Backspace, Alt+Up)"
 msgstr "Up to the parent hold (Backspace, Alt+Up)"
 
-#: src/window.c:3002
+#: src/window.c:3003
 msgid "Home (Alt+Home)"
 msgstr "Home port (Alt+Home)"
 
-#: src/window.c:3004
+#: src/window.c:3005
 msgid "Computer: disks, USB sticks, network (Alt+/)"
 msgstr "The fleet: disks, USB sticks, network (Alt+/)"
 
-#: src/window.c:3008
+#: src/window.c:3009
 msgid "Bookmarks (Ctrl+B; Ctrl+D adds this folder)"
 msgstr "Marked ports (Ctrl+B; Ctrl+D marks this hold)"
 
-#: src/window.c:3018
+#: src/window.c:3019
 msgid "New window"
 msgstr "Fresh window"
 
-#: src/window.c:3024
+#: src/window.c:3025
 msgid "Open this folder as root…"
 msgstr "Open this hold as Captain…"
 
-#: src/window.c:3030
+#: src/window.c:3031
 msgid "Search here…"
 msgstr "Ransack here…"
 
-#: src/window.c:3040
+#: src/window.c:3041
 msgid "Settings…"
 msgstr "Captain's orders…"
 
-#: src/window.c:3043
+#: src/window.c:3044
 msgid "About millerX"
 msgstr "The tale o' millerX"
 
-#: src/window.c:3054
+#: src/window.c:3055
+msgid "Search here (Ctrl+F)"
+msgstr "Ransack here (Ctrl+F)"
+
+#: src/window.c:3063
 msgid "Fold the columns on the way here (F9)"
 msgstr ""
 
-#: src/window.c:3070
+#: src/window.c:3080
 msgid "The folders on the way here, folded (F9). Click: all back"
 msgstr ""
 
-#: src/window.c:3109
+#: src/window.c:3119
 msgid ""
 "<b>You are root:</b> every change here is made as administrator. Be careful."
 msgstr ""
 "<b>Ye be the Captain:</b> every change here uses administrator powers. Mind "
 "what ye're doing, ye reckless bastard."
 
-#: src/window.c:3207 src/window.c:3215
+#: src/window.c:3217 src/window.c:3225
 msgid "Not now"
 msgstr "Not now, ye impatient sod"
 
-#: src/window.c:3207
+#: src/window.c:3217
 msgid ""
 "Files are still being copied, moved or packed. Restart when that is done."
 msgstr ""
 "Cargo's still bein' copied, hauled or packed. Set sail again when the lazy "
 "bastards are done."
 
-#: src/window.c:3215
+#: src/window.c:3225
 msgid "Files are still being deleted. Restart when that is done."
 msgstr "Files are still bein' sunk. Restart when that's done."
 
-#: src/window.c:3255
+#: src/window.c:3265
 msgid "Couldn't restart millerX"
 msgstr "millerX won't set sail again. Bloody mutiny."
 

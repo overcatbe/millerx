@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.9.2 (2026-12-15)
+
+- **A Search button** in the toolbar, after the location bar (thanks, random_guy): the same search
+  as Ctrl+F and ☰ → Search here….
+- **The location bar suggests as you type** (thanks, random_guy): type a path (`/…` or `~/…`) and what's on disk shows
+  in a list under it, folders with their `/` at the end; names in the case you typed come first,
+  hidden ones once you type the dot. **Tab** fills in as far as all of them agree, as a shell does;
+  a folder picked shows what's in it next, Enter goes there. Folders on network disks are never
+  read for it, so a server that stopped answering can't hold the window.
+
 ## 0.9.9.1 (2026-12-11)
 
 - **Sizes short, exact on hover** (thanks, random_guy): the preview says "122.5 GB" instead of

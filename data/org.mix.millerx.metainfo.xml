@@ -66,6 +66,11 @@
   </keywords>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.9.9.2" date="2026-12-15">
+      <description>
+        <p>A Search button after the location bar, the same as Ctrl+F. The location bar suggests what's on disk as you type a path: folders with their / at the end, hidden ones once the dot is typed; Tab fills in as far as the names agree, as a shell does. Folders on network disks are never read for it.</p>
+      </description>
+    </release>
     <release version="0.9.9.1" date="2026-12-11">
       <description>
         <p>Sizes in the preview are short ("122.5 GB"), the exact bytes on hover. Count all can be stopped: its button says Stop while it counts, and what's counted so far stays. Links to nothing are greyed with a warning emblem and count as there: a link or a paste onto their name no longer fails or goes over them unasked. Keep both names it "name (2).ext".</p>

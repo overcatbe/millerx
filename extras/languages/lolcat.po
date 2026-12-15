@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: millerx\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 08:38+0200\n"
+"POT-Creation-Date: 2026-12-15 05:33+0200\n"
 "PO-Revision-Date: 2026-11-23 08:30+0200\n"
 "Last-Translator: overcatbe\n"
 "Language-Team: LOLCAT\n"
@@ -107,7 +107,7 @@ msgstr "SHORTCUT HERE"
 #: src/netset.c:215 src/netset.c:651 src/netstore.c:222 src/udisks.c:561
 #: src/window.c:306 src/window.c:317 src/window.c:1028 src/window.c:1071
 #: src/window.c:1120 src/window.c:1208 src/window.c:1885 src/window.c:1991
-#: src/window.c:3096
+#: src/window.c:3106
 msgid "Cancel"
 msgstr "DO NOT WANT"
 
@@ -3556,7 +3556,7 @@ msgstr "MARK FAVRIT SPOT"
 msgid "Properties…"
 msgstr "SNIFF…"
 
-#: src/window.c:2526 src/window.c:3034
+#: src/window.c:2526 src/window.c:3035
 msgid "Show hidden files"
 msgstr "SHOW SECRET FILEZ"
 
@@ -3583,71 +3583,76 @@ msgstr[1] ""
 msgid "Trash: empty"
 msgstr ""
 
-#: src/window.c:3000
+#. what's on disk under it as you type; Tab fills in
+#: src/window.c:3001
 msgid "Parent folder (Backspace, Alt+Up)"
 msgstr "UP TO TEH PARENT BOX (Backspace, Alt+Up)"
 
-#: src/window.c:3002
+#: src/window.c:3003
 msgid "Home (Alt+Home)"
 msgstr "HOME. MAH TERRITORY. (Alt+Home)"
 
-#: src/window.c:3004
+#: src/window.c:3005
 msgid "Computer: disks, USB sticks, network (Alt+/)"
 msgstr "TEH COMPUTR: DISKS, USB STICKS, NETWORK (Alt+/)"
 
-#: src/window.c:3008
+#: src/window.c:3009
 msgid "Bookmarks (Ctrl+B; Ctrl+D adds this folder)"
 msgstr "FAVRIT SPOTZ (Ctrl+B; Ctrl+D MARKS DIS BOX)"
 
-#: src/window.c:3018
+#: src/window.c:3019
 msgid "New window"
 msgstr "NU WINDOW"
 
-#: src/window.c:3024
+#: src/window.c:3025
 msgid "Open this folder as root…"
 msgstr "OPEN DIS BOX AS BOSS CAT…"
 
-#: src/window.c:3030
+#: src/window.c:3031
 msgid "Search here…"
 msgstr "SNIFF HERE…"
 
-#: src/window.c:3040
+#: src/window.c:3041
 msgid "Settings…"
 msgstr "CAT RULEZ…"
 
-#: src/window.c:3043
+#: src/window.c:3044
 msgid "About millerX"
 msgstr "ABOUT millerX"
 
-#: src/window.c:3054
+#: src/window.c:3055
+msgid "Search here (Ctrl+F)"
+msgstr "SNIFF HERE (Ctrl+F)"
+
+#: src/window.c:3063
 msgid "Fold the columns on the way here (F9)"
 msgstr ""
 
-#: src/window.c:3070
+#: src/window.c:3080
 msgid "The folders on the way here, folded (F9). Click: all back"
 msgstr ""
 
-#: src/window.c:3109
+#: src/window.c:3119
 msgid ""
 "<b>You are root:</b> every change here is made as administrator. Be careful."
 msgstr ""
 "<b>U IZ BOSS CAT:</b> EVERY CHANGE HERE HAZ ADMINISTRATOR POWERZ. WATCH UR "
 "PAWZ."
 
-#: src/window.c:3207 src/window.c:3215
+#: src/window.c:3217 src/window.c:3225
 msgid "Not now"
 msgstr "NOT NAO"
 
-#: src/window.c:3207
+#: src/window.c:3217
 msgid ""
 "Files are still being copied, moved or packed. Restart when that is done."
 msgstr "FILEZ STILL BEIN COPIED, MOVED OR PACKED. NOM NOM WEN DAT IZ DUN."
 
-#: src/window.c:3215
+#: src/window.c:3225
 msgid "Files are still being deleted. Restart when that is done."
 msgstr "FILEZ IZ STILL BEIN DELETD. RESTART WEN DAT IZ DONE."
 
-#: src/window.c:3255
+#: src/window.c:3265
 msgid "Couldn't restart millerX"
 msgstr "millerX NO COME BAK. FOOD BOWL EMPTY."
 

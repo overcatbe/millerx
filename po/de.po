@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: millerx\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 08:38+0200\n"
+"POT-Creation-Date: 2026-12-15 05:33+0200\n"
 "PO-Revision-Date: 2026-11-23 08:30+0200\n"
 "Last-Translator: overcatbe\n"
 "Language-Team: German\n"
@@ -108,7 +108,7 @@ msgstr "Hier verknüpfen"
 #: src/netset.c:215 src/netset.c:651 src/netstore.c:222 src/udisks.c:561
 #: src/window.c:306 src/window.c:317 src/window.c:1028 src/window.c:1071
 #: src/window.c:1120 src/window.c:1208 src/window.c:1885 src/window.c:1991
-#: src/window.c:3096
+#: src/window.c:3106
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -3635,7 +3635,7 @@ msgstr "Zu den Lesezeichen"
 msgid "Properties…"
 msgstr "Eigenschaften …"
 
-#: src/window.c:2526 src/window.c:3034
+#: src/window.c:2526 src/window.c:3035
 msgid "Show hidden files"
 msgstr "Versteckte Dateien anzeigen"
 
@@ -3662,73 +3662,78 @@ msgstr[1] "Papierkorb: %u Einträge (Rechtsklick: Papierkorb leeren …)"
 msgid "Trash: empty"
 msgstr "Papierkorb: leer"
 
-#: src/window.c:3000
+#. what's on disk under it as you type; Tab fills in
+#: src/window.c:3001
 msgid "Parent folder (Backspace, Alt+Up)"
 msgstr "Übergeordneter Ordner (Rücktaste, Alt+Pfeil hoch)"
 
-#: src/window.c:3002
+#: src/window.c:3003
 msgid "Home (Alt+Home)"
 msgstr "Persönlicher Ordner (Alt+Pos1)"
 
-#: src/window.c:3004
+#: src/window.c:3005
 msgid "Computer: disks, USB sticks, network (Alt+/)"
 msgstr "Computer: Laufwerke, USB-Sticks, Netzwerk (Alt+/)"
 
-#: src/window.c:3008
+#: src/window.c:3009
 msgid "Bookmarks (Ctrl+B; Ctrl+D adds this folder)"
 msgstr "Lesezeichen (Strg+B; Strg+D fügt diesen Ordner hinzu)"
 
-#: src/window.c:3018
+#: src/window.c:3019
 msgid "New window"
 msgstr "Neues Fenster"
 
-#: src/window.c:3024
+#: src/window.c:3025
 msgid "Open this folder as root…"
 msgstr "Diesen Ordner als root öffnen …"
 
-#: src/window.c:3030
+#: src/window.c:3031
 msgid "Search here…"
 msgstr "Hier suchen …"
 
-#: src/window.c:3040
+#: src/window.c:3041
 msgid "Settings…"
 msgstr "Einstellungen …"
 
-#: src/window.c:3043
+#: src/window.c:3044
 msgid "About millerX"
 msgstr "Über millerX"
 
-#: src/window.c:3054
+#: src/window.c:3055
+msgid "Search here (Ctrl+F)"
+msgstr "Hier suchen (Strg+F)"
+
+#: src/window.c:3063
 msgid "Fold the columns on the way here (F9)"
 msgstr "Die Spalten auf dem Weg hierher falten (F9)"
 
-#: src/window.c:3070
+#: src/window.c:3080
 msgid "The folders on the way here, folded (F9). Click: all back"
 msgstr "Die Ordner auf dem Weg hierher, gefaltet (F9). Klick: alle wieder da"
 
-#: src/window.c:3109
+#: src/window.c:3119
 msgid ""
 "<b>You are root:</b> every change here is made as administrator. Be careful."
 msgstr ""
 "<b>Du bist root:</b> Jede Änderung hier geschieht als Administrator. "
 "Vorsicht."
 
-#: src/window.c:3207 src/window.c:3215
+#: src/window.c:3217 src/window.c:3225
 msgid "Not now"
 msgstr "Gerade nicht"
 
-#: src/window.c:3207
+#: src/window.c:3217
 msgid ""
 "Files are still being copied, moved or packed. Restart when that is done."
 msgstr ""
 "Es werden noch Dateien kopiert, verschoben oder gepackt. Starte neu, wenn "
 "das fertig ist."
 
-#: src/window.c:3215
+#: src/window.c:3225
 msgid "Files are still being deleted. Restart when that is done."
 msgstr "Es werden noch Dateien gelöscht. Starte neu, wenn das fertig ist."
 
-#: src/window.c:3255
+#: src/window.c:3265
 msgid "Couldn't restart millerX"
 msgstr "millerX konnte nicht neu gestartet werden"
 

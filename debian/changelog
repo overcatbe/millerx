@@ -1,3 +1,11 @@
+millerx (0.9.9.2) unstable; urgency=medium
+
+  * A Search button after the location bar, the same as Ctrl+F.
+  * The location bar suggests what's on disk as you type a path; Tab fills
+    in as far as the names agree. Network disks are never read for it.
+
+ -- overcatbe <1771834+overcatbe@users.noreply.github.com>  Tue, 15 Dec 2026 06:12:44 +0200
+
 millerx (0.9.9.1) unstable; urgency=medium
 
   * Sizes in the preview short ("122.5 GB"), the exact bytes on hover.
