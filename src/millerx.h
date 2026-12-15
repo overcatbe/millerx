@@ -509,6 +509,8 @@ void search_build(Win *w, GtkWidget *bar_box, GtkWidget *pane);
 void search_open(Win *w);
 void search_close(Win *w);
 void search_free(Win *w);
+/* location.c: what is on disk listed under the location bar as you type, Tab fills in */
+void location_suggest(GtkWidget *entry);
 
 /* ---- the trash (trash.c) ------------------------------------------------------------------------ */
 gboolean file_in_trash(GFile *f);

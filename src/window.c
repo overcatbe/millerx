@@ -2997,6 +2997,7 @@ Win *win_new(GtkApplication *app, GFile *start)
     w->location = gtk_entry_new();
     gtk_widget_set_hexpand(w->location, TRUE);
     g_signal_connect(w->location, "activate", G_CALLBACK(on_location), w);
+    location_suggest(w->location);       /* what's on disk under it as you type; Tab fills in */
     GtkWidget *up = tool_button("go-up", _("Parent folder (Backspace, Alt+Up)"));
     g_signal_connect(up, "clicked", G_CALLBACK(on_up), w);
     GtkWidget *home = tool_button("go-home", _("Home (Alt+Home)"));
