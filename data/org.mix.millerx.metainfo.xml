@@ -66,6 +66,11 @@
   </keywords>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.9.9.3" date="2026-12-17">
+      <description>
+        <p>Files on a FRITZ!Box share open again: smb shares are mounted with noserverino, so a server whose file numbers don't stay put no longer makes opening a file fail with "Stale file handle".</p>
+      </description>
+    </release>
     <release version="0.9.9.2" date="2026-12-15">
       <description>
         <p>A Search button after the location bar, the same as Ctrl+F. The location bar suggests what's on disk as you type a path: folders with their / at the end, hidden ones once the dot is typed; Tab fills in as far as the names agree, as a shell does. Folders on network disks are never read for it.</p>

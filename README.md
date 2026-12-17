@@ -4,7 +4,10 @@ A small, native file browser with **Miller columns**: every folder from `/` down
 where you are sits in its own column, and the selected file is previewed on the right.
 Like a mind map of your disk. Written in C with GTK 3 and GIO.
 
-> **New in 0.9.9.2:** a **Search button** after the location bar · the **location bar suggests**
+> **New in 0.9.9.3:** files on a **FRITZ!Box share** open again instead of "Stale file handle"
+> (thanks, brobr)
+>
+> **0.9.9.2:** a **Search button** after the location bar · the **location bar suggests**
 > what's on disk as you type a path, **Tab** fills in as a shell does (thanks, random_guy)
 >
 > **0.9.9.1:** **sizes short** ("122.5 GB", the exact bytes on hover) · **Count all can be
@@ -15,10 +18,6 @@ Like a mind map of your disk. Written in C with GTK 3 and GIO.
 > 100 000 files and offers **Count all**, disks mounted inside only count then, and Settings → Look →
 > **Folder sizes** says where it counts by itself · **F9** (or the button beside Menu) **folds the
 > columns** on the way to where you work into a narrow strip (thanks, random_guy)
->
-> **0.9.8:** **the trash of network disks** (NFS, SMB, SSHFS) counts and shows, never
-> holding a window · the trash button's right click works · **Compare**: the older file is the old
-> one, **Swap**, **Save as .diff…** (thanks, brobr)
 >
 > Older releases, and all the details: [CHANGELOG](CHANGELOG.md).
 

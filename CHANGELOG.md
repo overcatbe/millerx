@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.9.3 (2026-12-17)
+
+- **Files on a FRITZ!Box share open again** (thanks, brobr): smb shares are mounted with
+  noserverino now. Some servers, the FRITZ!Box among them, hand out file numbers that don't stay
+  put: folders listed fine, but opening a file failed with "Stale file handle".
+
 ## 0.9.9.2 (2026-12-15)
 
 - **A Search button** in the toolbar, after the location bar (thanks, random_guy): the same search

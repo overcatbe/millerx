@@ -1,3 +1,10 @@
+millerx (0.9.9.3) unstable; urgency=medium
+
+  * smb shares are mounted with noserverino: files on a FRITZ!Box share
+    no longer fail to open with "Stale file handle".
+
+ -- overcatbe <1771834+overcatbe@users.noreply.github.com>  Thu, 17 Dec 2026 08:24:00 +0200
+
 millerx (0.9.9.2) unstable; urgency=medium
 
   * A Search button after the location bar, the same as Ctrl+F.
