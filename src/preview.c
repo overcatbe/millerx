@@ -1507,7 +1507,18 @@ static void on_list_picked(GtkTreeSelection *sel, Preview *p)
     g_list_free_full(files, g_object_unref);
 }
 
-/* double-click (or Enter): go to that file, as in the gallery */
+/* double-click (or Enter) in the gallery or the Details list, as in a column: a folder is gone
+ * to, a file opens in its program (questions included); Show in column is in the right-click menu */
+static void open_item(Preview *p, const char *path)
+{
+    GFile *f = g_file_new_for_path(path);
+    if (g_file_query_file_type(f, G_FILE_QUERY_INFO_NONE, NULL) == G_FILE_TYPE_DIRECTORY)
+        win_open_path(p->win, f);
+    else
+        win_open_default(p->win, f);
+    g_object_unref(f);
+}
+
 static void on_list_activated(GtkTreeView *tv, GtkTreePath *tp, GtkTreeViewColumn *col, Preview *p)
 {
     (void) col;
@@ -1515,11 +1526,8 @@ static void on_list_activated(GtkTreeView *tv, GtkTreePath *tp, GtkTreeViewColum
     char *path = NULL;
     if (gtk_tree_model_get_iter(gtk_tree_view_get_model(tv), &it, tp))
         gtk_tree_model_get(gtk_tree_view_get_model(tv), &it, DL_PATH, &path, -1);
-    if (path) {
-        GFile *f = g_file_new_for_path(path);
-        win_open_path(p->win, f);
-        g_object_unref(f);
-    }
+    if (path)
+        open_item(p, path);
     g_free(path);
 }
 
@@ -1728,13 +1736,11 @@ static void on_pane_size(GtkWidget *wid, GdkRectangle *a, Preview *p)
     }
 }
 
-/* double-click (or Enter) on a thumbnail: go to that file */
+/* double-click (or Enter) on a thumbnail: as in a column (open_item) */
 static void on_thumb_activated(GtkFlowBox *box, GtkFlowBoxChild *child, Preview *p)
 {
     (void) box;
-    GFile *f = g_file_new_for_path(g_object_get_data(G_OBJECT(child), "path"));
-    win_open_path(p->win, f);
-    g_object_unref(f);
+    open_item(p, g_object_get_data(G_OBJECT(child), "path"));
 }
 
 /* double-click on the picture (or video frame, cover, PDF page): open the file with its default
