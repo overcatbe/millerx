@@ -1,3 +1,10 @@
+millerx (0.9.9.4) unstable; urgency=medium
+
+  * A double-click or Enter in the gallery or Details opens the file in
+    its program, as in a column, instead of only going to it.
+
+ -- overcatbe <1771834+overcatbe@users.noreply.github.com>  Fri, 18 Dec 2026 09:02:00 +0200
+
 millerx (0.9.9.3) unstable; urgency=medium
 
   * smb shares are mounted with noserverino: files on a FRITZ!Box share

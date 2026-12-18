@@ -4,7 +4,10 @@ A small, native file browser with **Miller columns**: every folder from `/` down
 where you are sits in its own column, and the selected file is previewed on the right.
 Like a mind map of your disk. Written in C with GTK 3 and GIO.
 
-> **New in 0.9.9.3:** files on a **FRITZ!Box share** open again instead of "Stale file handle"
+> **New in 0.9.9.4:** a **double-click in the gallery or Details opens the file** in its program,
+> as in a column (thanks, random_guy)
+>
+> **0.9.9.3:** files on a **FRITZ!Box share** open again instead of "Stale file handle"
 > (thanks, brobr)
 >
 > **0.9.9.2:** a **Search button** after the location bar · the **location bar suggests**
@@ -13,11 +16,6 @@ Like a mind map of your disk. Written in C with GTK 3 and GIO.
 > **0.9.9.1:** **sizes short** ("122.5 GB", the exact bytes on hover) · **Count all can be
 > stopped** (thanks, random_guy) · **links to nothing** greyed with a warning emblem, and a link or a
 > paste onto their name no longer fails · Keep both: "name (2).ext" (thanks, brobr)
->
-> **0.9.9:** **folder sizes on demand**: a huge folder stops counting after 2 seconds or
-> 100 000 files and offers **Count all**, disks mounted inside only count then, and Settings → Look →
-> **Folder sizes** says where it counts by itself · **F9** (or the button beside Menu) **folds the
-> columns** on the way to where you work into a narrow strip (thanks, random_guy)
 >
 > Older releases, and all the details: [CHANGELOG](CHANGELOG.md).
 
@@ -293,8 +291,8 @@ middle-click a file to open it.
   so you can go down and drop inside. This was millerX Unleashed until 0.8.8; its settings, sort
   orders and trusted programs are taken over the first time, if millerX had none of its own.
 
-In the gallery: Ctrl/Shift+click selects several thumbnails, Ctrl+A all. Enter opens one in its
-column; Delete / Shift+Delete, Ctrl+C / Ctrl+X, F2, the Menu key and Alt+Enter work as in a column.
+In the gallery: Ctrl/Shift+click selects several thumbnails, Ctrl+A all. Enter or a double-click opens
+one in its program; Delete / Shift+Delete, Ctrl+C / Ctrl+X, F2, the Menu key and Alt+Enter work as in a column.
 
 ## What it needs
 

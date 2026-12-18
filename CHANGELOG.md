@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.9.4 (2026-12-18)
+
+- **A double-click in the gallery or Details opens the file** (thanks, random_guy), as a
+  double-click in its column does: a Markdown file in your editor, a spreadsheet in LibreOffice; a
+  program or a script asks first. Enter does the same. Before, it only went to the file in the
+  columns, so the preview showed a text file's text, an .ods its zip. Right-click → Show in column
+  still does that.
+
 ## 0.9.9.3 (2026-12-17)
 
 - **Files on a FRITZ!Box share open again** (thanks, brobr): smb shares are mounted with
