@@ -4,7 +4,9 @@ A small, native file browser with **Miller columns**: every folder from `/` down
 where you are sits in its own column, and the selected file is previewed on the right.
 Like a mind map of your disk. Written in C with GTK 3 and GIO.
 
-> **New in 0.9.9.4:** a **double-click in the gallery or Details opens the file** in its program,
+> **New in 1.0:** millerX is 1.0, the same as 0.9.9.4, called finished
+>
+> **0.9.9.4:** a **double-click in the gallery or Details opens the file** in its program,
 > as in a column (thanks, random_guy)
 >
 > **0.9.9.3:** files on a **FRITZ!Box share** open again instead of "Stale file handle"
@@ -12,10 +14,6 @@ Like a mind map of your disk. Written in C with GTK 3 and GIO.
 >
 > **0.9.9.2:** a **Search button** after the location bar · the **location bar suggests**
 > what's on disk as you type a path, **Tab** fills in as a shell does (thanks, random_guy)
->
-> **0.9.9.1:** **sizes short** ("122.5 GB", the exact bytes on hover) · **Count all can be
-> stopped** (thanks, random_guy) · **links to nothing** greyed with a warning emblem, and a link or a
-> paste onto their name no longer fails · Keep both: "name (2).ext" (thanks, brobr)
 >
 > Older releases, and all the details: [CHANGELOG](CHANGELOG.md).
 

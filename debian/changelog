@@ -1,3 +1,9 @@
+millerx (1.0) unstable; urgency=medium
+
+  * 1.0: nothing new since 0.9.9.4, the same millerX, called finished.
+
+ -- overcatbe <1771834+overcatbe@users.noreply.github.com>  Mon, 21 Dec 2026 05:56:24 +0200
+
 millerx (0.9.9.4) unstable; urgency=medium
 
   * A double-click or Enter in the gallery or Details opens the file in

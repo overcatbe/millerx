@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0 (2026-12-21)
+
+- **1.0.** Nothing new since 0.9.9.4: this is the same millerX, called finished. Thanks to everyone
+  on LinuxQuestions who helped make it better, random_guy and brobr above all.
+
 ## 0.9.9.4 (2026-12-18)
 
 - **A double-click in the gallery or Details opens the file** (thanks, random_guy), as a

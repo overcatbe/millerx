@@ -66,6 +66,11 @@
   </keywords>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.0" date="2026-12-21">
+      <description>
+        <p>Nothing new since 0.9.9.4: this is the same millerX, called finished. Thanks to everyone on LinuxQuestions who helped make it better.</p>
+      </description>
+    </release>
     <release version="0.9.9.4" date="2026-12-18">
       <description>
         <p>A double-click (or Enter) in the gallery or Details opens the file in its program, as in a column; a program or a script asks first. Before, it only went to the file in the columns.</p>
